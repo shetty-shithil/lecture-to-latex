@@ -85,15 +85,22 @@ def make_loader(dataset, sampler, cfg_t, device) -> DataLoader:
 
 
 def build_datasets(cfg: dict, vocab_size: int):
-    """-> (train_set, val_set or None). ``data.source: fake`` is the stand-in data."""
+    """-> (train_set, val_set or None). ``data.source: fake`` gives the stand-in data;
+    otherwise Person 1's ``build_dataset`` is used (``data.split`` = train | synthetic)."""
     d = cfg.get("data", {})
     if d.get("source") == "fake":
         from src.training.standin import FakeDataset
         return (FakeDataset(d.get("train_size", 64), vocab_size, seed=cfg["seed"]),
                 FakeDataset(d.get("val_size", 16), vocab_size, seed=cfg["seed"] + 1))
-    raise NotImplementedError(
-        "Real MathWritingDataset is not wired in yet (waiting on the Person 1 dataset API). "
-        "Use --standin, or pass datasets directly to train().")
+    if d.get("augment"):
+        raise NotImplementedError("Photo-like augmentation is not merged yet; set data.augment: false.")
+    from src.data.dataset import build_dataset
+    kw = {k: d[k] for k in ("processed_dir", "mathwriting_root") if d.get(k)}
+    kw.update(vocab_path=d.get("vocab_path") or cfg["vocab_path"], seed=d.get("seed", 0),
+              max_tokens=d.get("max_tokens"))
+    train = build_dataset(d["split"], d["n"], **kw)
+    val = build_dataset("valid", d["val_n"], **kw) if d.get("val_n") else None
+    return train, val
 
 
 def build_model(cfg: dict, vocab_size: int) -> torch.nn.Module:
@@ -394,7 +401,7 @@ def main(argv=None):
 
     if args.benchmark:
         print(json.dumps(benchmark(cfg, model, train_set, args.benchmark,
-                                   cfg.get("data", {}).get("subset_size")), indent=2))
+                                   cfg.get("data", {}).get("n")), indent=2))
         return
     print(json.dumps(train(cfg, model, train_set, val_set, vocab, resume=args.resume), indent=2))
 
