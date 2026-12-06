@@ -1,7 +1,6 @@
-"""Contract tests. Unimplemented modules show as xfail; they must pass once implemented."""
+"""Contract tests for docs/interfaces.md."""
 import math
 
-import pytest
 import torch
 
 from src.data.batch import collate_fn
@@ -11,7 +10,6 @@ from src.models.encoder import DenseNetEncoder
 from src.models.model import HMERModel
 
 V, H, D = 120, 128, 256
-pending = pytest.mark.xfail(raises=NotImplementedError, reason="not implemented yet")
 
 
 def make_batch():
@@ -31,7 +29,6 @@ def test_collate():
     assert b.tokens[1].tolist() == [SOS_ID, 10, EOS_ID, PAD_ID, PAD_ID]
 
 
-@pending
 def test_encoder_shapes_and_mask():
     b = make_batch()
     memory, mask = DenseNetEncoder(D)(b.images, b.image_widths)
@@ -43,7 +40,6 @@ def test_encoder_shapes_and_mask():
     assert not mask[0].any()
 
 
-@pending
 def test_decoder_shapes_and_causality():
     b = make_batch()
     S = 8 * 16
@@ -58,7 +54,6 @@ def test_decoder_shapes_and_causality():
     assert torch.allclose(out[0, :3], out2[0, :3], atol=1e-5)
 
 
-@pending
 def test_model_train_step_and_predict():
     b = make_batch()
     model = HMERModel(V, D)
