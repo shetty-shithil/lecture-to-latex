@@ -6,7 +6,7 @@ __pycache__/
 /checkpoints/
 .DS_Store
 
-# Local planning docs (not part of the deliverable)
+# Local planning docs
 /PROJECT_BRIEF.md
 /lecture_to_latex_project_plan.md
 
@@ -15,14 +15,14 @@ __pycache__/
 .pytest_cache/
 .env
 
-# Large artifacts (keep in Drive / cloud storage, not git)
+# Large artifacts
 *.pth
 *.pt
 *.ckpt
 *.tgz
 wandb/
 
-# Local notes and task docs (shared with the team outside git)
+# Local notes and task docs
 /docs/tasks.md
 /IMPLEMENTATION_BRIEF.md
 
