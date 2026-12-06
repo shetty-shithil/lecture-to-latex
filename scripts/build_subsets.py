@@ -1,7 +1,7 @@
 """Build the annotation index and stratified training subsets (labels only, no rendering).
 
 Usage:
-    python scripts/build_subsets.py --human 10000 --synthetic 30000 [--seed 0]
+    python scripts/build_subsets.py --human 10000 --synthetic 30000 --valid 1000 [--seed 0]
                                     [--exclude-labels data/test_labels.txt]
 
 Writes to data/processed/: index_<split>.jsonl (cache), subset_<split>_<n>_seed<s>.json
@@ -33,6 +33,7 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--human", type=int, default=10000)
     p.add_argument("--synthetic", type=int, default=30000)
+    p.add_argument("--valid", type=int, default=1000, help="size of the validation subset (valid/ split)")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--exclude-labels", type=Path)
     a = p.parse_args()
@@ -42,7 +43,7 @@ def main() -> None:
         print(f"Leakage filter on: {len(tests)} test labels")
     else:
         print("WARNING: no --exclude-labels given, subsets are NOT filtered against the test set")
-    for split, n in (("train", a.human), ("synthetic", a.synthetic)):
+    for split, n in (("train", a.human), ("synthetic", a.synthetic), ("valid", a.valid)):
         records = get_index(MW, split, OUT)
         print(f"{split}: {len(records):,} indexed")
         pool, removed = (filter_records(records, tests) if tests else (records, []))

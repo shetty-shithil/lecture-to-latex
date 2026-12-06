@@ -3,6 +3,7 @@
 Usage:
     python scripts/render_cache.py train 10000 [--seed 0] [--workers N]
     python scripts/render_cache.py synthetic 30000
+    python scripts/render_cache.py valid 1000
 PNGs go to data/processed/rendered/<split>/h128_w1024/ (git-ignored; upload this folder to Drive).
 """
 import argparse
@@ -24,7 +25,7 @@ OUT = ROOT / "data" / "processed"
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("split", choices=["train", "synthetic"])
+    p.add_argument("split", choices=["train", "synthetic", "valid"])
     p.add_argument("n", type=int)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--workers", type=int)
