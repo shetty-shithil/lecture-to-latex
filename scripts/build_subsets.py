@@ -6,8 +6,11 @@ Usage:
 
 Writes to data/processed/: index_<split>.jsonl (cache), subset_<split>_<n>_seed<s>.json
 (list of sample ids) and coverage_<split>_<n>.md. ``--exclude-labels`` is a text file with
-one normalized LaTeX label per line (the frozen test expressions); matching training
-labels are removed before sampling.
+one normalized LaTeX label per line (the frozen test expressions, e.g.
+src/evaluation/test_set/test_labels.txt). Training labels whose token sequence matches a test
+label are removed before sampling, the final subset is re-checked, and what was removed is
+written to data/processed/leakage_<split>.json. Without the flag NO leakage filtering happens
+(a warning is printed): always pass it for subsets used in reported experiments.
 """
 import argparse
 import json
@@ -19,6 +22,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.data.coverage import coverage_report, to_markdown  # noqa: E402
 from src.data.index import get_index  # noqa: E402
+from src.data.leakage import assert_no_leakage, filter_records, load_test_labels, write_report  # noqa: E402
 from src.data.sampler import select_subset  # noqa: E402
 
 MW = ROOT / "data" / "raw" / "mathwriting" / "mathwriting-2024"
@@ -32,20 +36,26 @@ def main() -> None:
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--exclude-labels", type=Path)
     a = p.parse_args()
-    exclude = set()
+    tests = []
     if a.exclude_labels:
-        exclude = {l.strip() for l in a.exclude_labels.read_text(encoding="utf-8").splitlines() if l.strip()}
-        print(f"Excluding {len(exclude)} test labels")
+        tests = load_test_labels(a.exclude_labels)
+        print(f"Leakage filter on: {len(tests)} test labels")
+    else:
+        print("WARNING: no --exclude-labels given, subsets are NOT filtered against the test set")
     for split, n in (("train", a.human), ("synthetic", a.synthetic)):
         records = get_index(MW, split, OUT)
         print(f"{split}: {len(records):,} indexed")
-        removed = sum(r["label"] in exclude for r in records)
-        sub = select_subset(records, n, seed=a.seed, exclude_labels=exclude)
+        pool, removed = (filter_records(records, tests) if tests else (records, []))
+        if tests:
+            write_report(OUT / f"leakage_{split}.json", split, removed, len(records), len(tests))
+        sub = select_subset(pool, n, seed=a.seed)
+        if tests:
+            assert_no_leakage(sub, tests)
         ids_path = OUT / f"subset_{split}_{len(sub)}_seed{a.seed}.json"
         ids_path.write_text(json.dumps([r["id"] for r in sub]))
         md = to_markdown(coverage_report(sub, records), f"{split}: {len(sub):,} selected (seed {a.seed})")
         (OUT / f"coverage_{split}_{len(sub)}.md").write_text(md, encoding="utf-8")
-        print(f"  selected {len(sub):,} (removed {removed} excluded labels from pool) -> {ids_path.name}")
+        print(f"  selected {len(sub):,} (removed {len(removed)} matching records from the pool) -> {ids_path.name}")
         print(md)
 
 
