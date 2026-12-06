@@ -5,11 +5,13 @@ out_dir: checkpoints/synthetic        # on Colab override to the Drive folder: -
 vocab_path: configs/vocab.json
 init_from: null
 model: {name: hmer, d_model: 256}
-data:                               # read by the dataset code once wired in (Person 1)
-  source: synthetic
-  subset_size: 30000
-  subset_seed: 0
-  height: 128
+data:                               # passed to build_dataset (src/data/dataset.py)
+  split: synthetic # train (human) | synthetic
+  n: 30000                         # must match an existing subset_<split>_<n>_seed<seed>.json
+  val_n: 1000
+  seed: 0
+  max_tokens: 150                   # longer expressions are dropped, not truncated
+  processed_dir: data/processed     # on Colab: --override data.processed_dir=/content/ltl_data/lecture_to_latex_data/processed
   augment: false
 train:
   epochs: 10
