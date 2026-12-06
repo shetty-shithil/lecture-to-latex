@@ -5,3 +5,42 @@ __pycache__/
 /data/
 /checkpoints/
 .DS_Store
+
+# Local planning docs (not part of the deliverable)
+/PROJECT_BRIEF.md
+/lecture_to_latex_project_plan.md
+
+# Tooling / editor local state
+.claude/
+.pytest_cache/
+.env
+
+# Large artifacts (keep in Drive / cloud storage, not git)
+*.pth
+*.pt
+*.ckpt
+*.tgz
+wandb/
+
+# Local notes and task docs (shared with the team outside git)
+/docs/tasks.md
+/IMPLEMENTATION_BRIEF.md
+
+# Editor / OS clutter
+.idea/
+.vscode/
+*.swp
+*.tmp
+*.log
+Thumbs.db
+
+# Python tooling caches and build output
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Archives
+*.zip
+*.tar.gz
