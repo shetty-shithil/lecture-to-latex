@@ -1,0 +1,61 @@
+# Annotation guide for the phone-photo test set
+
+Each photo shows **one expression** from `test_expressions.csv`. The ground-truth label is
+the LaTeX in that file. Write the expression by hand, photograph it, and add a row to your
+local `data/test_photos/manifest.csv`. These rules keep our labels in the same style as the
+MathWriting `normalizedLabel` the model was trained on. Anything else will count as an error
+or turn into `<unk>`.
+
+## Rules for the LaTeX
+
+1. **Always brace scripts and arguments:** `x^{2}`, `a_{n}`, `\frac{1}{2}`, `\sqrt{x}`, never `x^2` or `\frac12`.
+2. **No `\left` / `\right`.** Write plain brackets: `(`, `)`, `[`, `]`, `|`, `\{`, `\}`, `\langle`, `\rangle`.
+3. **Function names are plain letters:** `sinx`, `lnx`, `lim_{x\rightarrow0}`. There are no `\sin` / `\lim` tokens.
+4. **Short relation names:** `\le`, `\ge`, `\ne`, `\rightarrow` (not `\leq`, `\geq`, `\neq`, `\to`).
+5. **Matrices:** `(\begin{matrix}1&2\\3&4\end{matrix})`: the brackets are written separately around `\begin{matrix}`.
+6. **No spacing commands** (`\,`, `\;`, `\!`, `\quad`) and no `\text{...}`.
+7. **Spaces do not matter.** The tokenizer drops them. The CSV stores the canonical form (a space only where a command word would swallow the next letter, e.g. `\alpha x`).
+8. **Do not change the expression to make it "easier".** Write exactly what the label says. If you think a label is wrong, tell Person 4; do not fix it locally.
+
+## What to photograph
+
+- One expression per photo, written on paper in your normal handwriting, large enough to read.
+- Vary the conditions across your 50 photos and record them in the manifest:
+  - `lighting`: `bright`, `normal`, `dim`, `shadow`, `uneven` (pick one word each; stay consistent).
+  - `camera_angle`: `top_down`, `slight_angle`, `strong_angle`.
+  - Paper: plain, lined or grid is fine; note it in the file name if it matters.
+- Use the phone camera as it is: no filters, no cropping, no editing.
+- Name the file by `image_id` (e.g. `W1_001.jpg`) and put it in `data/test_photos/` (git-ignored).
+
+## Manifest columns (exactly these)
+
+`image_id, writer_id, expression_type, lighting, camera_angle, ground_truth`
+
+- `writer_id`: `W1`..`W4` (Person 1..4).
+- `expression_type`: copy it from `test_expressions.csv`.
+- `ground_truth`: copy the label from `test_expressions.csv` unchanged.
+
+## Checks
+
+```bash
+python -m src.evaluation.frozen_list check                         # the frozen list itself
+python -m src.evaluation.frozen_list manifest data/test_photos/manifest.csv --photos-dir data/test_photos
+```
+
+The manifest check reports `<unk>` tokens, labels that are not on the frozen list, missing image
+files and expressions without a photo yet.
+
+## Second-person verification
+
+Every label is checked by someone other than the writer, using `verification_sheet.csv`
+(`verifier` = the next writer: W1 is checked by W2, ..., W4 by W1). The verifier compares the
+**photo** with the label and writes `yes` in `verified` (or a note in `notes` if the handwriting
+does not match the label). The test set is not final until every row says `yes`.
+
+## Rules for the test set
+
+- The photos are used **only for final testing**, never for training, fine-tuning, augmentation
+  choices, hyperparameter tuning or picking checkpoints.
+- Changing the list after it is frozen needs the whole team's agreement; re-run
+  `python -m src.evaluation.frozen_list freeze` and tell Person 1, who filters training data
+  against it (`python -m src.evaluation.frozen_list labels` prints the normalized labels).
