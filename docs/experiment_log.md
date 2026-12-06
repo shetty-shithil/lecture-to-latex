@@ -26,10 +26,10 @@ Empty tables mean "not run yet".
 
 | Item | Status |
 |---|---|
-| Expression list | Draft v1: 200 expressions, 50 per writer, 9 types. Hash recorded in `FROZEN.txt`. **Needs team review before the hash means "frozen".** |
+| Expression list | v1: 200 expressions, 50 per writer, 9 types. Approved (reported by Suruthe, 2026-12-05) and frozen: hash in `FROZEN.txt`, enforced by `tests/test_frozen_list.py`. |
 | Vocabulary check | All 200 labels encode with no `<unk>` (`python -m src.evaluation.frozen_list check`). |
-| Leakage filter input | `python -m src.evaluation.frozen_list labels` (normalized labels, one per line) for Person 1. |
-| Photos collected | 0 / 200 (nothing is photographed until the list is approved). |
+| Leakage filter input | `src/evaluation/test_set/test_labels.txt` (200 normalized labels, one per line) for Person 1. Regenerate with `python -m src.evaluation.frozen_list labels`. |
+| Photos collected | 0 / 200. Starter manifest (local, git-ignored) at `data/test_photos/manifest.csv`; photos are named by expression id (`E017.jpg`). |
 | Labels verified by a second person | 0 / 200 (`verification_sheet.csv`). |
 
 Types in the list: linear 20, script 30, fraction 30, nested fraction 15, sqrt 20, integral 20,
@@ -60,6 +60,13 @@ MathWriting; the filter removes those training samples rather than the test item
   If the team wants it, add a second run at a larger height and report both; do not pick the better one
   silently.
 
+## 4b. Pipeline smoke test (not a result)
+
+On 2026-12-05 the evaluation pipeline was run end to end on **synthetic stand-ins**: the 200 real
+labels with randomly corrupted "predictions" and fake photos. It confirmed that the manifest check,
+scoring, breakdowns, error categories and plots all run together. These numbers say nothing about any
+model and are not in the table below.
+
 ## 5. Runs
 
 | Date | Model | Command | Output | NED | Exact match | Notes |
@@ -68,9 +75,9 @@ MathWriting; the filter removes those training samples rather than the test item
 
 ## 6. Open items
 
-1. Team reviews the draft expression list, then re-run `python -m src.evaluation.frozen_list freeze`.
-2. Send the normalized labels to Person 1 for the leakage filter.
-3. Take the photos, build `data/test_photos/manifest.csv`, run the manifest check.
+1. ~~Approve the expression list~~ (done).
+2. Send `test_labels.txt` to Person 1 for the leakage filter.
+3. Take the photos, fill in `lighting` and `camera_angle` in each person's manifest, merge, run the manifest check.
 4. Second-person verification of every label.
 5. Once Persons 2 and 3 have a checkpoint: build the model, `load_weights`, `predict_photos`, write
    `results/predictions/<name>.csv`, run `evaluate`.

@@ -25,12 +25,24 @@ or turn into `<unk>`.
   - `camera_angle`: `top_down`, `slight_angle`, `strong_angle`.
   - Paper: plain, lined or grid is fine; note it in the file name if it matters.
 - Use the phone camera as it is: no filters, no cropping, no editing.
-- Name the file by `image_id` (e.g. `W1_001.jpg`) and put it in `data/test_photos/` (git-ignored).
+- **Name each photo after its expression id**: the photo of `E017` is `E017.jpg`. Put it in `data/test_photos/` (git-ignored). You only photograph the ids assigned to you (your `W` number in `test_expressions.csv`).
+
+## Manifest
+
+Create a starter manifest (one row per expression, `image_id` = expression id), then fill in
+`lighting` and `camera_angle` as you photograph:
+
+```bash
+python -m src.evaluation.frozen_list make-manifest --writer W4     # your own rows (use your W number)
+```
+
+Each person keeps their own file and the four are merged into one `manifest.csv` for evaluation.
 
 ## Manifest columns (exactly these)
 
 `image_id, writer_id, expression_type, lighting, camera_angle, ground_truth`
 
+- `image_id`: the expression id, e.g. `E017` (the file is `E017.jpg`).
 - `writer_id`: `W1`..`W4` (Person 1..4).
 - `expression_type`: copy it from `test_expressions.csv`.
 - `ground_truth`: copy the label from `test_expressions.csv` unchanged.

@@ -116,3 +116,27 @@ def test_manifest_check_missing_columns_and_files(rows, tmp_path):
 def test_export_labels_matches_list(rows):
     labels = ts.export_labels(rows)
     assert len(labels) == 200 and labels[0] == rows[0]["ground_truth"]
+
+
+def test_starter_manifest_one_row_per_expression(rows):
+    full = ts.make_starter_manifest(rows)
+    assert len(full) == 200
+    assert [r["image_id"] for r in full] == [r["expression_id"] for r in rows]
+    assert list(full[0]) == ts.MANIFEST_COLUMNS
+    mine = ts.make_starter_manifest(rows, "W4")
+    assert len(mine) == 50 and {r["writer_id"] for r in mine} == {"W4"}
+    # empty lighting/angle are reported until the photographer fills them in
+    problems = ts.check_manifest(full, rows, TOK)
+    assert problems and all("empty" in p for p in problems)
+    for r in full:
+        r["lighting"], r["camera_angle"] = "normal", "top_down"
+    assert ts.check_manifest(full, rows, TOK) == []
+
+
+def test_make_manifest_cli_refuses_to_overwrite(tmp_path):
+    out = tmp_path / "m.csv"
+    assert ts.main(["make-manifest", "--writer", "W4", "--out", str(out)]) == 0
+    out.write_text(out.read_text().replace("E004,W4", "E004,W4"))  # file exists now
+    assert ts.main(["make-manifest", "--out", str(out)]) == 1      # would erase edits
+    assert ts.main(["make-manifest", "--out", str(out), "--force"]) == 0
+    assert len(ts.read_csv(out)) == 200

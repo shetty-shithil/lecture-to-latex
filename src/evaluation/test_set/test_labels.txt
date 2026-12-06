@@ -1,0 +1,200 @@
+3x+7=22
+5a-2b=14
+12-4y=3y+5
+2(x+3)=5x-9
+8m+3n-6=0
+4(2t-1)+3=7t
+x+y+z=100
+15\times4=60
+72\div9=8
+3.5+2.75=6.25
+7p-3q+2r=0
+(x+2)(x+5)=0
+5(k-4)<3k+8
+a\ge2b+1
+x\ne y
+9-3(w+1)=w
+6x-4>2x+10
+u+v=w-1
+\pm3x=12
+2x+5y\le40
+x^{2}+y^{2}=r^{2}
+a_{n+1}=a_{n}+d
+e^{-x^{2}}
+x_{i}^{2}
+(a+b)^{3}
+2^{n}-1
+a^{2}+2ab+b^{2}=(a+b)^{2}
+x_{1}+x_{2}+x_{3}
+y=ax^{2}+bx+c
+T_{n}=T_{n-1}+n
+e^{i\pi}+1=0
+10^{-6}
+x^{y^{z}}
+A_{ij}=B_{ji}
+v^{2}=u^{2}+2as
+\alpha_{k}\beta^{k}
+z^{*}=x-iy
+f_{n}=f_{n-1}+f_{n-2}
+P_{0}e^{rt}
+(x_{1}-x_{2})^{2}
+3^{x+1}=81
+a^{m}a^{n}=a^{m+n}
+b_{n}^{2}-4ac
+x^{2}-5x+6=(x-2)(x-3)
+\sigma^{2}=E(X^{2})-\mu^{2}
+m_{1}v_{1}=m_{2}v_{2}
+y_{t}=\beta_{0}+\beta_{1}x_{t}
+2^{10}=1024
+\theta_{n}^{m}
+x^{2k+1}
+\frac{1}{2}+\frac{1}{3}=\frac{5}{6}
+\frac{x+1}{x-1}
+\frac{a}{b}=\frac{c}{d}
+y=\frac{2x+3}{5}
+\frac{dy}{dx}
+\frac{\partial f}{\partial x}
+\frac{3}{4}\times\frac{2}{9}
+\frac{x^{2}-1}{x+1}=x-1
+\frac{-b}{2a}
+\frac{\pi}{4}
+\frac{n(n+1)}{2}
+\frac{1}{x}+\frac{1}{y}=\frac{x+y}{xy}
+\frac{a+b}{c+d}
+p=\frac{m}{V}
+\frac{7}{8}-\frac{1}{4}
+\frac{sinx}{x}
+\frac{\Delta y}{\Delta x}
+\frac{x}{2}+\frac{x}{3}=5
+\frac{1}{2}mv^{2}
+\frac{a_{1}}{a_{2}}
+\frac{2\pi r}{360}
+\frac{q_{1}q_{2}}{r^{2}}
+\frac{x-3}{4}=\frac{x+1}{2}
+\frac{5}{x+2}
+\frac{u-v}{t}
+\frac{e^{x}+e^{-x}}{2}
+\frac{\lambda}{\mu}
+\frac{1-x^{2}}{1+x^{2}}
+\frac{12}{18}=\frac{2}{3}
+\frac{ab}{c}
+\frac{1}{1+\frac{1}{x}}
+\frac{\frac{a}{b}}{\frac{c}{d}}
+\frac{x}{\frac{y}{z}}
+1+\frac{1}{1+\frac{1}{2}}
+\frac{1}{\frac{1}{a}+\frac{1}{b}}
+\frac{\frac{1}{2}+\frac{1}{3}}{\frac{1}{4}}
+\frac{a}{b+\frac{c}{d}}
+\frac{1}{\frac{x+1}{x-1}}
+\frac{\frac{x}{2}-1}{\frac{x}{2}+1}
+2+\frac{3}{4+\frac{5}{6}}
+\frac{\frac{dy}{dx}}{2}
+\frac{1}{1-\frac{1}{1-\frac{1}{x}}}
+\frac{p}{q}=\frac{\frac{p}{2}}{\frac{q}{2}}
+\frac{3}{\frac{x}{y}+1}
+\frac{\frac{1}{x}-\frac{1}{y}}{x-y}
+\sqrt{2}
+\sqrt{x^{2}+y^{2}}
+\sqrt{a^{2}+b^{2}}=c
+\sqrt{3}\times\sqrt{12}=6
+\sqrt[3]{27}=3
+x=\sqrt{\frac{2h}{g}}
+\sqrt{1-x^{2}}
+\sqrt{b^{2}-4ac}
+\frac{-b\pm\sqrt{b^{2}-4ac}}{2a}
+\sqrt{\sqrt{x}+1}
+\sqrt[n]{a^{n}}=a
+\sqrt{x+5}=7
+2\sqrt{18}=6\sqrt{2}
+\sqrt{\frac{a}{b}}
+\sqrt{x_{1}^{2}+x_{2}^{2}}
+\sqrt{5}+\sqrt{20}
+d=\sqrt{(x_{2}-x_{1})^{2}+(y_{2}-y_{1})^{2}}
+\sqrt[4]{16}=2
+\sqrt{2\pi}
+\sqrt{x}\ge0
+\int x^{2}dx
+\int_{0}^{1}xdx
+\int_{a}^{b}f(x)dx
+\int e^{x}dx=e^{x}+C
+\int_{0}^{\pi}sinxdx=2
+\int\frac{1}{x}dx=lnx+C
+\int_{-1}^{1}x^{3}dx=0
+\int_{0}^{\infty}e^{-x}dx=1
+\int(2x+1)dx
+\int_{0}^{2}(x^{2}+1)dx
+\int_{1}^{e}\frac{1}{x}dx
+\iint_{D}f(x,y)dA
+\oint_{C}F\cdot dr
+\int_{0}^{t}v(s)ds=x(t)
+\int\sqrt{x}dx=\frac{2}{3}x^{\frac{3}{2}}+C
+\int_{a}^{b}f^{\prime}(x)dx=f(b)-f(a)
+\int_{0}^{1}\frac{dx}{1+x^{2}}
+\int udv=uv-\int vdu
+\int_{0}^{2\pi}cos^{2}\theta d\theta
+\int_{x_{0}}^{x_{1}}g(x)dx
+\sum_{i=1}^{n}i=\frac{n(n+1)}{2}
+\sum_{k=0}^{\infty}x^{k}
+\sum_{n=1}^{10}n^{2}
+\prod_{i=1}^{n}a_{i}
+\sum_{i=1}^{m}x_{i}y_{i}
+\sum_{j=0}^{N}\frac{1}{2^{j}}
+lim_{x\rightarrow0}\frac{sinx}{x}=1
+lim_{n\rightarrow\infty}\frac{1}{n}=0
+\sum_{k=1}^{n}k^{3}
+\frac{1}{n}\sum_{i=1}^{n}x_{i}
+\prod_{k=1}^{5}k=120
+\sum_{n=0}^{\infty}\frac{x^{n}}{n!}
+lim_{x\rightarrow\infty}(1+\frac{1}{x})^{x}
+\sum_{i\in S}w_{i}
+\sum_{t=1}^{T}\gamma^{t}r_{t}
+\bigcup_{i=1}^{n}A_{i}
+\sum_{k=1}^{\infty}\frac{1}{k^{2}}=\frac{\pi^{2}}{6}
+lim_{h\rightarrow0}\frac{f(x+h)-f(x)}{h}
+\bigcap_{i=1}^{4}B_{i}
+\sum_{a}\sum_{b}p(a,b)
+(\begin{matrix}1&2\\ 3&4\end{matrix})
+(\begin{matrix}1&0\\ 0&1\end{matrix})
+[\begin{matrix}a&b\\ c&d\end{matrix}]
+|\begin{matrix}2&1\\ 5&3\end{matrix}|=1
+(\begin{matrix}x\\ y\end{matrix})
+(\begin{matrix}1&2&3\\ 4&5&6\end{matrix})
+A=(\begin{matrix}0&1\\ 1&0\end{matrix})
+[\begin{matrix}a_{11}&a_{12}\\ a_{21}&a_{22}\end{matrix}]
+(\begin{matrix}2&0\\ 0&3\end{matrix})(\begin{matrix}x\\ y\end{matrix})
+\{x|x>0\}
+[a,b)
+(a,b)\cup[c,d]
+\{1,2,3\}
+(\begin{matrix}5&-1\\ 2&7\end{matrix})
+\langle u,v\rangle
+\lfloor x\rfloor
+|x-3|<2
+\|v\|=\sqrt{v_{1}^{2}+v_{2}^{2}}
+[\begin{matrix}1\\ 2\\ 3\end{matrix}]
+\lceil\frac{n}{2}\rceil
+\alpha+\beta=\gamma
+\nabla\cdot F=0
+\forall x\in\mathbb{R}
+\exists n\in\mathbb{N}
+A\subset B
+A\cup B=B\cup A
+\hat{y}=wx+b
+\vec{v}=\vec{a}+\vec{b}
+\frac{\partial^{2}u}{\partial t^{2}}
+f:A\rightarrow B
+x\mapsto x^{2}
+\omega=2\pi f
+\Delta E=mc^{2}
+P\Rightarrow Q
+p\iff q
+\mu\pm\sigma
+\epsilon\rightarrow0
+\overline{AB}
+\theta=\frac{s}{r}
+\phi(x)=\frac{1}{\sqrt{2\pi}}e^{-\frac{x^{2}}{2}}
+A\cap B=\emptyset
+\tilde{x}=x-\mu
+\dot{x}=\frac{dx}{dt}
+\lambda_{1}\ne\lambda_{2}
+x\in(0,1)\Rightarrow x^{2}<x

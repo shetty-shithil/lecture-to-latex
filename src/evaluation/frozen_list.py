@@ -17,6 +17,7 @@ Command line::
     python -m src.evaluation.frozen_list verify-frozen          # list unchanged since freeze?
     python -m src.evaluation.frozen_list manifest data/test_photos/manifest.csv
     python -m src.evaluation.frozen_list labels                 # one normalized label per line (for the leakage filter)
+    python -m src.evaluation.frozen_list make-manifest [--writer W4]   # starter data/test_photos/manifest.csv
 """
 from __future__ import annotations
 
@@ -150,6 +151,18 @@ def write_csv(path: Path, columns: Sequence[str], rows: Sequence[Dict[str, str]]
         w.writerows(rows)
 
 
+def make_starter_manifest(rows: Sequence[Dict[str, str]], writer: Optional[str] = None) -> List[Dict[str, str]]:
+    """One manifest row per expression (optionally only one writer's), ready to fill in.
+
+    ``image_id`` is the expression id, so the photo of E017 is ``E017.jpg``. ``lighting`` and
+    ``camera_angle`` are left empty for the photographer; the manifest check reports them
+    until they are filled in."""
+    return [{"image_id": r["expression_id"], "writer_id": r["assigned_writer"],
+             "expression_type": r["expression_type"], "lighting": "", "camera_angle": "",
+             "ground_truth": r["ground_truth"]}
+            for r in rows if writer is None or r["assigned_writer"] == writer]
+
+
 def check_verification(sheet: Sequence[Dict[str, str]]) -> List[str]:
     """Problems with the verification sheet; unverified rows are reported as pending."""
     problems = []
@@ -205,8 +218,12 @@ def check_manifest(rows: Sequence[Dict[str, str]],
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["check", "freeze", "verify-frozen", "manifest", "labels", "verification-sheet"])
+    ap.add_argument("command", choices=["check", "freeze", "verify-frozen", "manifest", "labels", "verification-sheet",
+                                           "make-manifest"])
     ap.add_argument("path", nargs="?", help="manifest CSV (for 'manifest')")
+    ap.add_argument("--writer", choices=WRITERS, help="only this writer's rows (for 'make-manifest')")
+    ap.add_argument("--out", default="data/test_photos/manifest.csv", help="output file (for 'make-manifest')")
+    ap.add_argument("--force", action="store_true", help="overwrite an existing manifest")
     ap.add_argument("--photos-dir", help="folder with the image files (for 'manifest')")
     args = ap.parse_args(argv)
 
@@ -231,6 +248,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if args.command == "verification-sheet":
         write_csv(VERIFICATION_CSV, VERIFICATION_COLUMNS, make_verification_sheet(load_expressions()))
         print("wrote", VERIFICATION_CSV)
+        return 0
+    if args.command == "make-manifest":
+        out = Path(args.out)
+        if out.exists() and not args.force:
+            print(f"{out} already exists; use --force to overwrite (this would erase filled-in values)")
+            return 1
+        out.parent.mkdir(parents=True, exist_ok=True)
+        rows = make_starter_manifest(load_expressions(), args.writer)
+        write_csv(out, MANIFEST_COLUMNS, rows)
+        print(f"wrote {len(rows)} rows to {out}")
         return 0
     if not args.path:
         ap.error("manifest needs a path")
