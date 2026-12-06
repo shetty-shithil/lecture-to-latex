@@ -76,3 +76,62 @@ def test_transform_and_max_tokens(setup):
     assert ds[0][0].max() <= 0.5
     short = MathWritingDataset(records[:3], split, tok, cache, max_tokens=3)
     assert [r["id"] for r in short.records] == ["a1"]                  # "x+y" = 3 tokens; others longer
+
+
+# ---------------------------------------------------------------- build_dataset
+import json  # noqa: E402
+
+from src.data.dataset import build_dataset  # noqa: E402
+from src.data.index import save_index  # noqa: E402
+
+
+def _project(tmp_path, split="valid"):
+    mw, processed = tmp_path / "mw", tmp_path / "processed"
+    (mw / split).mkdir(parents=True)
+    labels = {"v1": "x+y", "v2": "x^{2}", "v3": r"\alpha"}
+    for i, (sid, label) in enumerate(labels.items()):
+        (mw / split / f"{sid}.inkml").write_text(INK.format(label=label, sid=sid, w=20 + 10 * i))
+    recs = [{"id": s, "split": split, "label": l, "n_tokens": len(LatexTokenizer.tokenize(l)), "flags": []}
+            for s, l in labels.items()]
+    save_index(recs, processed / f"index_{split}.jsonl")
+    (processed / f"subset_{split}_2_seed0.json").write_text(json.dumps(["v1", "v3"]))
+    tok = LatexTokenizer().fit(labels.values())
+    return mw, processed, tok
+
+
+def test_build_dataset_one_call(tmp_path):
+    mw, processed, tok = _project(tmp_path)
+    ds = build_dataset("valid", 2, mathwriting_root=mw, processed_dir=processed, tokenizer=tok)
+    assert [r["id"] for r in ds.records] == ["v1", "v3"] and len(ds) == 2     # only the subset
+    assert ds.cache_dir == processed / "rendered" / "valid" / "h128_w1024"
+    assert len(list(ds.cache_dir.glob("*.png"))) == 2                         # prepared
+    assert ds[0][0].shape[:2] == (1, 128) and ds[0][1][0] == SOS_ID
+
+
+def test_build_dataset_augment_and_options(tmp_path):
+    mw, processed, tok = _project(tmp_path)
+    ds = build_dataset("valid", 2, mathwriting_root=mw, processed_dir=processed, tokenizer=tok,
+                       augment=lambda a: a * 0.0, prepare=False)
+    assert ds[0][0].max() == 0.0                                               # transform applied
+    assert len(list(ds.cache_dir.glob("*.png"))) == 1                         # rendered lazily on access
+
+
+def test_build_dataset_errors(tmp_path):
+    mw, processed, tok = _project(tmp_path)
+    with pytest.raises(FileNotFoundError, match="build_subsets"):
+        build_dataset("valid", 999, mathwriting_root=mw, processed_dir=processed, tokenizer=tok)
+    with pytest.raises(ValueError):
+        build_dataset("test", 2, mathwriting_root=mw, processed_dir=processed, tokenizer=tok)
+
+
+def test_prepare_skips_pool_when_cached(setup, monkeypatch):
+    split, records, tok, cache = setup
+    ds = MathWritingDataset(records[:3], split, tok, cache)
+    ds.prepare(workers=1)
+    import src.data.dataset as mod
+
+    def boom(*a, **k):
+        raise AssertionError("process pool created although everything is cached")
+
+    monkeypatch.setattr(mod, "ProcessPoolExecutor", boom)
+    assert MathWritingDataset(records[:3], split, tok, cache).prepare(workers=4) == {}
