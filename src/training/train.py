@@ -92,13 +92,15 @@ def build_datasets(cfg: dict, vocab_size: int):
         from src.training.standin import FakeDataset
         return (FakeDataset(d.get("train_size", 64), vocab_size, seed=cfg["seed"]),
                 FakeDataset(d.get("val_size", 16), vocab_size, seed=cfg["seed"] + 1))
-    if d.get("augment"):
-        raise NotImplementedError("Photo-like augmentation is not merged yet; set data.augment: false.")
     from src.data.dataset import build_dataset
     kw = {k: d[k] for k in ("processed_dir", "mathwriting_root") if d.get(k)}
     kw.update(vocab_path=d.get("vocab_path") or cfg["vocab_path"], seed=d.get("seed", 0),
               max_tokens=d.get("max_tokens"))
-    train = build_dataset(d["split"], d["n"], **kw)
+    augment = None
+    if d.get("augment"):                             # training set only, never validation
+        from src.data.augmentations import build_augmentation
+        augment = build_augmentation(**(d.get("augment_options") or {}))
+    train = build_dataset(d["split"], d["n"], augment=augment, **kw)
     val = build_dataset("valid", d["val_n"], **kw) if d.get("val_n") else None
     return train, val
 
