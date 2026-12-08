@@ -25,6 +25,7 @@ or turn into `<unk>`.
   - `camera_angle`: `top_down`, `slight_angle`, `strong_angle`.
   - Paper: plain, lined or grid is fine; note it in the file name if it matters.
 - Use the phone camera as it is: no filters, no cropping, no editing.
+- Keep only paper in the frame: no desk edge, fingers, pen or other writing. Anything dark is read as ink.
 - **Name each photo after its expression id**: the photo of `E017` is `E017.jpg`. Put it in `data/test_photos/` (git-ignored). You only photograph the ids assigned to you (your `W` number in `test_expressions.csv`).
 
 ## Manifest
