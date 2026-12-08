@@ -44,3 +44,11 @@ htmlcov/
 # Archives
 *.zip
 *.tar.gz
+
+# Results and loose photos stay local
+/results/
+/*.jpg
+/*.jpeg
+/*.png
+/*.heic
+*_log.jsonl

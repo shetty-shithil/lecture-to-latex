@@ -54,31 +54,7 @@ MathWriting; the filter removes those training samples rather than the test item
 | `*_aug` | Best strategy with photo-like augmentation | not trained yet |
 | `qwen` | Qwen 2B or 4B instruct VL, prompt fixed in `qwen_baseline.py` | not run |
 
-## 3b. Training results (validation, **not** phone-photo results)
-
-Validation set: 1,000 held-out human MathWriting samples; checkpoints chosen
-by validation loss. The values below were read from each checkpoint's stored metrics on 2026-12-07; they
-were not recomputed during evaluation.
-
-| Set | Run | Epochs trained | Best epoch (from 0) | Val loss | Val token acc | `best_model.pth` sha256 (first 12) |
-|---|---|---|---|---|---|---|
-| A40 | scratch | 20 | 19 | 0.775 | 81.5% | `a761ee2e5bbf` |
-| A40 | synthetic pretrain | 6 | 5 | 1.189 | 72.4% | `ddb60f7743d4` |
-| A40 | **fine-tuned (primary)** | 10 | 9 | **0.638** | **84.3%** | `bdcb7aba31bd` |
-| T4 | scratch | 20 | 15 | 0.825 | 79.9% | `dfb56ff95c37` |
-| T4 | synthetic pretrain | 6 | 5 | 1.255 | 71.5% | `8f63bfc0b360` |
-| T4 | fine-tuned | 10 | 6 | 0.659 | 83.8% | `9c96641ebba8` |
-
-Common to all six: seed 0, `hmer` with `d_model` 256 (6,470,016 parameters), batch 16, no augmentation,
-labels up to 150 tokens, vocabulary identical to `configs/vocab.json`. Human data: 10,000; synthetic:
-30,000. Learning rate 3e-4, fine-tune 1e-4. The epoch counts are what the checkpoints record and differ
-from the committed config files (30 / 10 / 20), so the runs used overrides.
-
-Caveats: one seed per set; the fine-tune path saw more images than scratch.
-Shuffled-image test at training time (not re-run during evaluation): val loss about 0.63 with the right
-image, about 5 with shuffled images.
-
-## 3c. Photo preprocessing changed (2026-12-07, before any test or development photo existed)
+## 3b. Photo preprocessing changed (2026-12-07, before any test or development photo existed)
 
 - **Problem:** the first version kept the photo's own line thickness, ink darkness and a wider border.
   Training images always have solid black strokes about 3 px thick on pure white with an 8 px border.
