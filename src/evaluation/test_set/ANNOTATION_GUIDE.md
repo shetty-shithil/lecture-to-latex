@@ -26,6 +26,7 @@ or turn into `<unk>`.
   - Paper: **plain white only**, with no ruled or grid lines. Dark pen or pencil are both fine.
 - Use the phone camera as it is: no filters, no cropping, no editing.
 - Keep only paper in the frame: no desk edge, fingers, pen or other writing. Anything dark is read as ink.
+- The writing must read **left to right** in the saved photo (not sideways), and should fill most of the frame.
 - **Name each photo after its expression id**: the photo of `E017` is `E017.jpg`. Put it in `data/test_photos/` (git-ignored). You only photograph the ids assigned to you (your `W` number in `test_expressions.csv`).
 
 ## Manifest
