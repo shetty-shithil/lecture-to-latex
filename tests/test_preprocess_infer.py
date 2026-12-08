@@ -49,6 +49,83 @@ def test_preprocess_crops_to_the_ink():
     assert r.width < 192
 
 
+def _cross(pen, shade=20, scale=1):
+    """A plus sign on plain paper: geometry only, to check the redrawing step."""
+    img = Image.new("L", (600 * scale, 500 * scale), 215)
+    d = ImageDraw.Draw(img)
+    d.line([(200 * scale, 250 * scale), (400 * scale, 250 * scale)], fill=shade, width=pen * scale)
+    d.line([(300 * scale, 150 * scale), (300 * scale, 350 * scale)], fill=shade, width=pen * scale)
+    return img
+
+
+@pytest.mark.parametrize("photo", [_cross(3), _cross(16), _cross(7, shade=120), _cross(7, scale=3)],
+                         ids=["thin_pen", "thick_pen", "pencil", "high_resolution"])
+def test_preprocess_draws_strokes_like_the_training_renderer(photo):
+    from src.data.inkml import Ink, render_ink
+    strokes = [np.array([[0, 100], [200, 100]], np.float32), np.array([[100, 0], [100, 200]], np.float32)]
+    target = render_ink(Ink("t", "+", "+", "human", strokes))
+    got = preprocess_photo(photo).image[0].numpy()
+    assert abs(got.shape[1] - target.shape[1]) <= 6
+    assert got.min() < 0.05 and np.median(got) == 1.0           # black ink on pure white
+    column = 20                                                  # crosses only the horizontal bar
+    assert abs((got[:, column] < 0.5).sum() - (target[:, column] < 0.5).sum()) <= 1
+    rows = np.where((got < 0.5).any(axis=1))[0]
+    assert 4 <= rows[0] <= 10 and 117 <= rows[-1] <= 123         # same border as training
+
+
+def test_thinning_keeps_dots():
+    from src.app.preprocess import _thin
+    for diameter in range(1, 30):
+        img = Image.new("L", (40, 40), 0)
+        ImageDraw.Draw(img).ellipse([5, 5, 5 + diameter, 5 + diameter], fill=255)
+        assert _thin(np.asarray(img) > 0).any(), diameter
+
+
+def test_load_model_rebuilds_from_the_checkpoint(tmp_path):
+    from src.app.infer import load_model
+    from src.training.checkpoint import save_weights
+    from src.training.train import build_model
+    config = {"model": {"name": "hmer", "d_model": 32, "growth_rate": 4, "block_layers": [1, 1, 1],
+                        "decoder_layers": 1, "heads": 4, "dim_feedforward": 64}}
+    tok = LatexTokenizer().fit([r"x+1"])
+    model = build_model(config, tok.vocab_size)
+    path = save_weights(tmp_path / "best_model.pth", model=model, config=config,
+                        vocab={"tokens": tok.id_to_token[4:]})
+    loaded, loaded_tok, ckpt = load_model(path, torch.device("cpu"))
+    assert loaded_tok.id_to_token == tok.id_to_token and not loaded.training
+    for a, b in zip(model.state_dict().values(), loaded.state_dict().values()):
+        assert torch.equal(a, b)
+
+
+def test_run_model_writes_scores_and_analysis(tmp_path):
+    import csv
+    import json
+    from src.evaluation.run_model import main
+    from src.training.checkpoint import save_weights
+    from src.training.train import build_model
+    config = {"run_name": "tiny", "model": {"name": "hmer", "d_model": 32, "growth_rate": 4,
+              "block_layers": [1, 1, 1], "decoder_layers": 1, "heads": 4, "dim_feedforward": 64}}
+    tok = LatexTokenizer().fit([r"x+1"])
+    path = save_weights(tmp_path / "m.pth", model=build_model(config, tok.vocab_size), config=config,
+                        vocab={"tokens": tok.id_to_token[4:]})
+    rows = [{"image_id": i, "writer_id": "W1", "expression_type": "linear", "lighting": "bright",
+             "camera_angle": "top_down", "ground_truth": "x+1"} for i in ("a", "b")]
+    with open(tmp_path / "manifest.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    for r in rows:
+        _cross(7).save(tmp_path / f"{r['image_id']}.jpg")
+    out = tmp_path / "results"
+    assert main(["--checkpoint", str(path), "--manifest", str(tmp_path / "manifest.csv"),
+                 "--photos-dir", str(tmp_path), "--name", "tiny", "--out", str(out), "--device", "cpu"]) == 0
+    report = json.loads((out / "metrics" / "tiny.json").read_text())
+    assert report["overall"]["n"] == 2 and report["checkpoint"]["run_name"] == "tiny"
+    for made in ("preprocessed/tiny/a.png", "predictions/tiny.csv", "predictions/tiny_scored.csv",
+                 "analysis/tiny/analysis.json", "analysis/tiny/ned_by_lighting.png"):
+        assert (out / made).exists(), made
+
+
 def test_preprocess_blank_page_does_not_crash():
     blank = Image.fromarray(np.full((300, 400), 210, dtype=np.uint8))
     r = preprocess_photo(blank)
