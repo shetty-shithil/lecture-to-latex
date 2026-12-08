@@ -1,7 +1,7 @@
 """Phone-photo preprocessing for inference (the same for every model we compare).
 
 Pipeline: open -> fix EXIF rotation -> grayscale -> flatten uneven lighting ->
-separate ink from paper -> crop to the ink -> trace each stroke's centre line -> redraw the way the training images
+separate ink from paper -> drop stray marks at the photo edge and far-off specks -> crop to the ink -> trace each stroke's centre line -> redraw the way the training images
 are drawn (``src.data.inkml.render_ink``): solid black strokes about ``H/40`` px
 thick on pure white, the same border, aspect ratio kept, width capped at 1024.
 Pen thickness, ink darkness and paper shade therefore do not reach the model.
@@ -21,6 +21,7 @@ from typing import List, Sequence, Tuple, Union
 import numpy as np
 import torch
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from scipy import ndimage
 
 DEFAULT_HEIGHT = 128
 MIN_WIDTH = 16  # stride-16 encoder needs at least one feature column
@@ -68,6 +69,66 @@ def _ink_mask(flat: np.ndarray) -> np.ndarray:
         Image.fromarray((flat * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(3)),
         dtype=np.float32) / 255.0
     return smooth < min(_otsu_threshold(smooth), INK_THRESHOLD_CAP)
+
+
+def _drop_edge_marks(mask: np.ndarray) -> np.ndarray:
+    """Remove corner shadows and slivers of other things at the photo's edge.
+
+    A blob that touches the edge is dropped unless it sits on the same line as the writing
+    away from the edge. If most of the dark pixels touch the edge, nothing is removed."""
+    labels, n = ndimage.label(mask, structure=np.ones((3, 3)))
+    if n < 2:
+        return mask
+    boxes = ndimage.find_objects(labels)
+    sizes = np.bincount(labels.ravel())
+    h_img, w_img = mask.shape
+    edge, inside = [], []
+    for k, (ys, xs) in enumerate(boxes, start=1):
+        touches = ys.start == 0 or xs.start == 0 or ys.stop == h_img or xs.stop == w_img
+        (edge if touches else inside).append(k)
+    inside = [k for k in inside if sizes[k] >= 15]  # specks do not define where the writing is
+    if not edge or not inside or sizes[inside].sum() < 0.5 * sizes[1:].sum():
+        return mask
+    top = min(boxes[k - 1][0].start for k in inside)
+    bottom = max(boxes[k - 1][0].stop for k in inside)
+    left = min(boxes[k - 1][1].start for k in inside)
+    right = max(boxes[k - 1][1].stop for k in inside)
+    line = bottom - top
+    drop = []
+    for k in edge:
+        ys, xs = boxes[k - 1]
+        centre = (ys.start + ys.stop) / 2
+        gap = max(left - xs.stop, xs.start - right, 0)
+        if not (top - 0.25 * line <= centre <= bottom + 0.25 * line and gap <= line):
+            drop.append(k)
+    return mask & ~np.isin(labels, drop)
+
+
+def _drop_far_specks(mask: np.ndarray) -> np.ndarray:
+    """Remove tiny dots well away from the writing (paper grain, crumbs, shadow edges).
+
+    Dots that belong to the maths (i, primes, ellipses) sit close to other strokes."""
+    labels, n = ndimage.label(mask, structure=np.ones((3, 3)))
+    if n < 2:
+        return mask
+    boxes = ndimage.find_objects(labels)
+    sizes = np.bincount(labels.ravel())
+    total = sizes[1:].sum()
+    core = [k for k in range(1, n + 1) if sizes[k] >= 0.02 * total]
+    if not core:
+        return mask
+    top = min(boxes[k - 1][0].start for k in core)
+    bottom = max(boxes[k - 1][0].stop for k in core)
+    left = min(boxes[k - 1][1].start for k in core)
+    right = max(boxes[k - 1][1].stop for k in core)
+    reach = 0.25 * (bottom - top)
+    drop = []
+    for k in set(range(1, n + 1)) - set(core):
+        ys, xs = boxes[k - 1]
+        y, x = (ys.start + ys.stop) / 2, (xs.start + xs.stop) / 2
+        if y < top - reach or y > bottom + reach or x < left - reach or x > right + reach:
+            drop.append(k)
+    return mask & ~np.isin(labels, drop)
 
 
 def _ink_box(mask: np.ndarray) -> Union[Tuple[int, int, int, int], None]:
@@ -162,7 +223,7 @@ def preprocess_photo(source: Union[str, Path, Image.Image, np.ndarray],
         gray = np.asarray(img, dtype=np.uint8)
 
     radius = max(illumination_radius_frac * max(gray.shape), 5.0)
-    mask = _ink_mask(_flatten_illumination(gray, radius))
+    mask = _drop_far_specks(_drop_edge_marks(_ink_mask(_flatten_illumination(gray, radius))))
 
     box = _ink_box(mask)
     cropped = box is not None

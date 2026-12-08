@@ -67,8 +67,11 @@ MathWriting; the filter removes those training samples rather than the test item
 - **Known limits:** dark ruled or grid lines are treated as ink and break recognition; a desk edge in the
   frame also raises errors a lot. Photos are therefore taken on **plain white paper, with only paper in
   the frame**, and the results apply to that setting only.
-- **Development photos (eight real ones):** fewer errors than the first version. Failures came with
-  sideways writing, very small writing, stray marks or objects in the frame, and faint thin ink.
+- **Development photos (30 real ones, 2026-12-08):** corner shadows and isolated specks were being read
+  as ink, shrinking the writing. Preprocessing now drops edge marks that are off the writing line and
+  tiny far-off specks (before any test photo existed).
+- **Still failing on development photos:** sideways writing, a large dark object in the frame, faint thin
+  ink, and very thick marker strokes that blur together.
 
 ## 4. Qwen baseline notes
 
