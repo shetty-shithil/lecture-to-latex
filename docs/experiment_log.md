@@ -125,3 +125,6 @@ model and are not in the table below.
 7. Freeze weights and preprocessing, then run `run_model` once on the test photos.
 8. Qwen run after the library and model download are agreed.
 9. Team decision: augmentation comparison (needs Persons 1 and 3).
+10. Proposal items with no implementation yet: the segmentation + CNN classifier + layout-rules baseline
+    (`src/baseline/` is empty) and the secondary CROHME evaluation. If either is dropped, the report must
+    say so and why.
