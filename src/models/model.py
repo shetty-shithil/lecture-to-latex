@@ -3,6 +3,7 @@
 Training:   model(images, image_widths, tokens) -> logits [B, L-1, V]
             tokens [B, L] = <sos> t1 ... tn <eos> <pad>...; the model uses
             tgt_in = tokens[:, :-1] internally, so the loss target is tokens[:, 1:].
+            use_2d_pos_enc=False turns off the encoder's 2D positional encoding (ablation).
 Inference:  model.predict(images, image_widths, max_len) -> Prediction(tokens [B, T], probs [B, T])
 """
 from dataclasses import dataclass
@@ -27,10 +28,11 @@ class HMERModel(nn.Module):
     def __init__(self, vocab_size: int, d_model: int = 256, growth_rate: int = 24,
                  block_layers: Sequence[int] = (16, 16, 16), encoder_dropout: float = 0.2,
                  decoder_layers: int = 3, heads: int = 8, dim_feedforward: int = 1024,
-                 decoder_dropout: float = 0.1):
+                 decoder_dropout: float = 0.1, use_2d_pos_enc: bool = True):
         super().__init__()
         self.vocab_size = vocab_size
-        self.encoder = DenseNetEncoder(d_model, growth_rate, block_layers, dropout=encoder_dropout)
+        self.encoder = DenseNetEncoder(d_model, growth_rate, block_layers, dropout=encoder_dropout,
+                                       use_2d_pos_enc=use_2d_pos_enc)
         self.decoder = TransformerDecoder(vocab_size, d_model, decoder_layers, heads,
                                           dim_feedforward, decoder_dropout)
 

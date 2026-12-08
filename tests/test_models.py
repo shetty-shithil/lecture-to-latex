@@ -156,3 +156,48 @@ def test_runs_on_accelerator(device):
     assert logits.device.type == device
     pred = model.predict(imgs, widths, max_len=5)
     assert pred.tokens.device.type == device
+
+
+# --- switch to turn off the 2D positional encoding (ablation) -----------------
+
+def test_2d_pos_enc_is_on_by_default():
+    enc = DenseNetEncoder(D, growth_rate=8, block_layers=(1, 1, 1))
+    assert enc.use_2d_pos_enc and isinstance(enc.pos_enc, PositionalEncoding2D)
+    assert small_model().encoder.use_2d_pos_enc
+
+
+def test_2d_pos_enc_off_skips_encoding():
+    kw = dict(growth_rate=8, block_layers=(1, 1, 1))
+    torch.manual_seed(0)
+    on = DenseNetEncoder(D, **kw).eval()
+    off = DenseNetEncoder(D, **kw, use_2d_pos_enc=False).eval()
+    off.load_state_dict(on.state_dict())  # same keys, same weights
+    assert isinstance(off.pos_enc, torch.nn.Identity)
+    imgs, widths = torch.rand(2, 1, 32, 48), torch.tensor([48, 30])
+    mem_on, mask_on = on(imgs, widths)
+    mem_off, mask_off = off(imgs, widths)
+    assert mem_off.shape == mem_on.shape and torch.equal(mask_off, mask_on)
+    # The only difference is the positional table that "on" adds.
+    hf, wf = 2, 3
+    pe = PositionalEncoding2D(D)(torch.zeros(1, D, hf, wf)).flatten(2).transpose(1, 2)
+    assert torch.allclose(mem_on - mem_off, pe.expand_as(mem_on), atol=1e-5)
+
+
+def test_2d_pos_enc_off_allows_d_model_not_divisible_by_4():
+    enc = DenseNetEncoder(30, growth_rate=8, block_layers=(1, 1, 1), use_2d_pos_enc=False)
+    memory, _ = enc(torch.rand(1, 1, 32, 32), torch.tensor([32]))
+    assert memory.shape == (1, 4, 30)
+
+
+def test_model_without_2d_pos_enc_trains_and_predicts():
+    model = small_model(use_2d_pos_enc=False)
+    assert not model.encoder.use_2d_pos_enc
+    b = make_batch()
+    logits = model(b.images, b.image_widths, b.tokens)
+    assert logits.shape == (2, b.tokens.shape[1] - 1, V)
+    loss = torch.nn.functional.cross_entropy(
+        logits.reshape(-1, V), b.tokens[:, 1:].reshape(-1), ignore_index=PAD_ID)
+    loss.backward()
+    assert torch.isfinite(loss)
+    pred = model.predict(b.images, b.image_widths, max_len=5)
+    assert pred.tokens.shape[0] == 2
