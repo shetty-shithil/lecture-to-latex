@@ -21,7 +21,7 @@ def test_frozen_list_has_200_balanced_valid_expressions(rows):
 
 
 def test_frozen_list_unchanged_since_freeze():
-    """Fails if test_expressions.csv was edited without re-running `freeze` (team decision)."""
+    """Fails if test_expressions.csv was edited without re-running `freeze`."""
     assert ts.verify_frozen()
 
 

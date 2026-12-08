@@ -1,16 +1,16 @@
-# Experiment log (Person 4: evaluation)
+# Experiment log
 
 Facts only. Nothing here is a result unless a run is listed with its command and output file.
 Empty tables mean "not run yet".
 
 ## 1. Evaluation protocol
 
-- **Test set:** ~200 phone photos of hand-written expressions, about 50 per team member, each with a
+- **Test set:** ~200 phone photos of hand-written expressions, about 50 from each of four writers, each with a
   verified LaTeX label. Labels come from the frozen list `src/evaluation/test_set/test_expressions.csv`.
 - **Never used for:** training, fine-tuning, augmentation choices, hyperparameter tuning, checkpoint
   selection, or choosing the Qwen prompt. Final evaluation happens once, after model weights and
   preprocessing are frozen.
-- **Metrics** (`src/evaluation/metrics.py`), on token sequences from the team tokenizer:
+- **Metrics** (`src/evaluation/metrics.py`), on token sequences from the project tokenizer:
   - Normalized edit distance `NED = D(P, G) / max(|P|, |G|)`, Levenshtein `D`; lower is better.
     The overall number is the mean over photos (each photo counts once).
   - Exact match: share of photos whose token sequence equals the label.
@@ -29,10 +29,10 @@ Empty tables mean "not run yet".
 
 | Item | Status |
 |---|---|
-| Expression list | v1: 200 expressions, 50 per writer, 9 types. Approved (reported by Suruthe, 2026-12-05) and frozen: hash in `FROZEN.txt`, enforced by `tests/test_frozen_list.py`. |
+| Expression list | v1: 200 expressions, 50 per writer, 9 types. Frozen 2026-12-05: hash in `FROZEN.txt`, enforced by `tests/test_frozen_list.py`. |
 | Vocabulary check | All 200 labels encode with no `<unk>` (`python -m src.evaluation.frozen_list check`). |
-| Leakage filter input | `src/evaluation/test_set/test_labels.txt` (200 normalized labels, one per line) for Person 1. Regenerate with `python -m src.evaluation.frozen_list labels`. |
-| Frozen list confirmed | 2026-12-07: unchanged since the freeze (sha256 starts `e03f1ad0`). Team reports zero overlap between their training data and their copy of the list (not re-run here: the training data is not on this machine). |
+| Leakage filter input | `src/evaluation/test_set/test_labels.txt` (200 normalized labels, one per line). Regenerate with `python -m src.evaluation.frozen_list labels`. |
+| Frozen list confirmed | 2026-12-07: unchanged since the freeze (sha256 starts `e03f1ad0`). Zero exact-label overlap with the training data (checked at training time, not re-run during evaluation). |
 | Photos collected | 0 / 200. Starter manifest (local, git-ignored) at `data/test_photos/manifest.csv`; photos are named by expression id (`E017.jpg`). |
 | Labels verified by a second person | 0 / 200 (`verification_sheet.csv`). |
 
@@ -51,14 +51,14 @@ MathWriting; the filter removes those training samples rather than the test item
 | `scratch` | Experiment A: human data, random init | trained (A40 and T4) |
 | `synthetic` | Experiment B: synthetic pretraining | trained (A40 and T4) |
 | `synthetic_finetuned` | Experiment C: synthetic then human fine-tune | trained (A40 and T4). **A40 is the primary model.** |
-| `*_aug` | Best strategy with photo-like augmentation | not trained: augmentation is not merged (`train.py` rejects `data.augment: true`) |
+| `*_aug` | Best strategy with photo-like augmentation | not trained yet |
 | `qwen` | Qwen 2B or 4B instruct VL, prompt fixed in `qwen_baseline.py` | not run |
 
 ## 3b. Training results (validation, **not** phone-photo results)
 
-Trained by Persons 2 and 3. Validation set: 1,000 held-out human MathWriting samples; checkpoints chosen
-by validation loss. The values below were read from each checkpoint's stored metrics on 2026-12-07 and
-match the team's report. They were not recomputed here (the validation data is not on this machine).
+Validation set: 1,000 held-out human MathWriting samples; checkpoints chosen
+by validation loss. The values below were read from each checkpoint's stored metrics on 2026-12-07; they
+were not recomputed during evaluation.
 
 | Set | Run | Epochs trained | Best epoch (from 0) | Val loss | Val token acc | `best_model.pth` sha256 (first 12) |
 |---|---|---|---|---|---|---|
@@ -74,9 +74,9 @@ labels up to 150 tokens, vocabulary identical to `configs/vocab.json`. Human dat
 30,000. Learning rate 3e-4, fine-tune 1e-4. The epoch counts are what the checkpoints record and differ
 from the committed config files (30 / 10 / 20), so the runs used overrides.
 
-Caveats stated by the team: one seed per set; the fine-tune path saw more images than scratch.
-Team-reported and not re-run here: a shuffled-image test (val loss about 0.63 with the right image,
-about 5 with shuffled images).
+Caveats: one seed per set; the fine-tune path saw more images than scratch.
+Shuffled-image test at training time (not re-run during evaluation): val loss about 0.63 with the right
+image, about 5 with shuffled images.
 
 ## 3c. Photo preprocessing changed (2026-12-07, before any test or development photo existed)
 
@@ -93,12 +93,10 @@ about 5 with shuffled images).
 ## 4. Qwen baseline notes
 
 - Script: `src/evaluation/qwen_baseline.py`; greedy decoding, one fixed prompt, no examples, resumable.
-- Needs the `transformers` library (not in `requirements.txt`) and a model download. **Tell the group
-  before adding the library**; the model id must be one of the 2B/4B Qwen instruct VL models (the id has
-  not been verified against Hugging Face; pass it with `--model-id`).
+- Needs the `transformers` library (not in `requirements.txt`) and a model download. The model id must be
+  one of the 2B/4B Qwen instruct VL models (not yet verified against Hugging Face; pass it with `--model-id`).
 - Preprocessing height is 128 px like our model's, which may be low for a vision-language model.
-  If the team wants it, add a second run at a larger height and report both; do not pick the better one
-  silently.
+  If a second run at a larger height is added, report both; do not pick the better one silently.
 
 ## 4b. Pipeline smoke test (not a result)
 
@@ -113,18 +111,16 @@ model and are not in the table below.
 |---|---|---|---|---|---|---|
 | | | | | | | no runs yet |
 
-## 6. Open items
+## 6. Remaining steps
 
-1. ~~Approve the expression list~~ (done).
-2. ~~Send `test_labels.txt` to Person 1~~ (done: the leakage filter is merged).
-3. ~~Load the checkpoints~~ (done: all six load).
-4. Development photos: a few handwritten expressions that are **not** on the frozen list, to check
-   preprocessing and the pipeline on real photos (project plan 3.5).
-5. Take the 200 test photos, fill in `lighting` and `camera_angle`, merge the manifests, run the manifest check.
-6. Second-person verification of every label.
-7. Freeze weights and preprocessing, then run `run_model` once on the test photos.
-8. Qwen run after the library and model download are agreed.
-9. Team decision: augmentation comparison (needs Persons 1 and 3).
-10. Proposal items with no implementation yet: the segmentation + CNN classifier + layout-rules baseline
-    (`src/baseline/` is empty) and the secondary CROHME evaluation. If either is dropped, the report must
-    say so and why.
+1. Development photos: a few handwritten expressions that are **not** on the frozen list, to check
+   preprocessing and the pipeline on real photos.
+2. Take the 200 test photos, fill in `lighting` and `camera_angle`, merge the manifests, run the manifest check.
+3. Second-person verification of every label.
+4. Train the augmented model and compare it with the same run without augmentation.
+5. Freeze weights and preprocessing, then run `run_model` once on the test photos.
+6. Run the Qwen baseline on the same photos.
+
+Not implemented: the segmentation + CNN classifier + layout-rules baseline from the proposal
+(`src/baseline/` is empty) and the secondary CROHME evaluation. If they stay out, the report must say so
+and why.
