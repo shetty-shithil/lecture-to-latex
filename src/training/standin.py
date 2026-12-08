@@ -1,5 +1,5 @@
 """Tiny stand-in model and fake data so the training pipeline can be built and tested
-before the real DenseNet-Transformer (Person 2) and dataset (Person 1) are merged.
+before the real DenseNet-Transformer and dataset are merged.
 
 Same interface as ``HMERModel``: ``model(images, image_widths, tokens) -> logits [B, L-1, V]``.
 """

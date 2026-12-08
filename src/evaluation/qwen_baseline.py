@@ -90,7 +90,7 @@ def make_transformers_generate_fn(model_id: str, device: Optional[str] = None,
                                   max_new_tokens: int = 256) -> GenerateFn:
     """Greedy generation with a Hugging Face Qwen VL model (imported lazily).
 
-    ``transformers`` is not in ``requirements.txt``: tell the team before adding it."""
+    ``transformers`` is not in ``requirements.txt``: install it separately."""
     import torch
     from PIL import Image
     from transformers import AutoModelForImageTextToText, AutoProcessor

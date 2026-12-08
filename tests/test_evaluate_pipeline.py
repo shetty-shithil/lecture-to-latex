@@ -10,6 +10,17 @@ from src.evaluation.normalize import normalize_external_latex as norm
 from src.evaluation.qwen_baseline import PROMPT, find_image, run_baseline
 
 
+def _small_photo():
+    """Tiny stand-in photo: grey paper with a few dark strokes (self-contained on purpose, so this
+    file never imports from another test module)."""
+    from PIL import Image, ImageDraw
+    img = Image.new("L", (400, 200), 215)
+    d = ImageDraw.Draw(img)
+    d.line([(120, 90), (200, 90)], fill=20, width=4)
+    d.line([(160, 60), (160, 130)], fill=20, width=4)
+    return img
+
+
 def manifest():
     return [
         {"image_id": "a", "writer_id": "W1", "expression_type": "fraction", "lighting": "bright",
@@ -186,11 +197,10 @@ def test_plots_write_png(tmp_path):
 
 # -------------------------------------------------------------- qwen_baseline.py
 def test_run_baseline_is_resumable_and_uses_shared_preprocessing(tmp_path):
-    from tests.test_preprocess_infer import fake_photo
     photos = tmp_path / "photos"
     photos.mkdir()
     for iid in ("a", "b", "c"):
-        fake_photo().save(photos / f"{iid}.jpg")
+        _small_photo().save(photos / f"{iid}.jpg")
     calls = []
 
     def fake_generate(path, prompt):
