@@ -55,3 +55,14 @@ def test_write_report(tmp_path):
     write_report(out, "train", [rec(2, "x+y")], n_pool=5, n_test=1)
     data = json.loads(out.read_text())
     assert data["removed"] == 1 and data["removed_records"] == [{"id": "2", "label": "x+y"}]
+
+
+def test_load_exclude_labels_merges_txt_and_csv(tmp_path):
+    from src.data.leakage import load_exclude_labels
+    (tmp_path / "t.txt").write_text("x+y\n\\alpha\n")
+    (tmp_path / "d.csv").write_text("expression_id,ground_truth\nD1,x + y\nD2,\\frac{a}{b}\n")
+    out = load_exclude_labels([tmp_path / "t.txt", tmp_path / "d.csv"])
+    assert out == ["x+y", r"\alpha", r"\frac{a}{b}"]            # "x + y" is the same token sequence as "x+y"
+    (tmp_path / "bad.csv").write_text("a,b\n1,2\n")
+    with pytest.raises(ValueError, match="ground_truth"):
+        load_exclude_labels(tmp_path / "bad.csv")
