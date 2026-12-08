@@ -92,3 +92,42 @@ def test_works_as_dataset_transform(tmp_path):
     augd = MathWritingDataset(rec, split, tok, tmp_path / "c", transform=build_augmentation(seed=0))
     assert augd[0][0].shape == plain[0][0].shape and not torch.equal(augd[0][0], plain[0][0])
     assert augd[0][1] == plain[0][1]                          # labels unchanged
+
+
+# ------------------------------------------------------------- geometry never crops ink
+def _geometry_only(strength=1.0, seed=0):
+    off = {k: 0.0 for k in ("p_lighting", "p_shadow", "p_texture", "p_contrast", "p_blur", "p_noise", "p_jpeg")}
+    return build_augmentation(strength=strength, seed=seed, p_geometry=1.0, **off)
+
+
+@pytest.mark.parametrize("w", [300, 1000])
+def test_geometry_keeps_ink_at_the_render_margin(w):
+    """Strokes touching the 8 px render margin (frame around the whole image) must not be cropped."""
+    img = np.ones((128, w), dtype=np.float32)
+    img[8:12, 8:w - 8] = 0.0
+    img[116:120, 8:w - 8] = 0.0
+    img[8:120, 8:12] = 0.0
+    img[8:120, w - 12:w - 8] = 0.0
+    for strength in (1.0, 0.5):
+        aug = _geometry_only(strength)
+        for _ in range(300):
+            out = aug(img)
+            # nothing reaches the canvas edge, and all four sides of the frame are still present
+            assert min(out[0].min(), out[-1].min(), out[:, 0].min(), out[:, -1].min()) > 0.9
+            w = out.shape[1]
+            mid_rows, mid_cols = out[45:85], out[:, w // 4: 3 * w // 4]
+            assert mid_rows[:, : w // 2].min() < 0.5 and mid_rows[:, w // 2:].min() < 0.5     # left, right line
+            assert mid_cols[:64].min() < 0.5 and mid_cols[64:].min() < 0.5                   # top, bottom line
+
+
+def test_geometry_still_warps_when_there_is_room():
+    img = np.ones((128, 300), dtype=np.float32)
+    img[50:60, 100:200] = 0.0                      # small expression, lots of free space
+    aug = _geometry_only()
+    changed = sum(not np.array_equal(aug(img), img) for _ in range(100))
+    assert changed > 80
+
+
+def test_geometry_handles_blank_image():
+    img = np.ones((128, 200), dtype=np.float32)
+    assert np.array_equal(_geometry_only()(img), img)

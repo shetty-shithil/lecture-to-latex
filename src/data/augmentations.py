@@ -56,6 +56,14 @@ def _perspective_coeffs(dst_quad: np.ndarray, src_quad: np.ndarray) -> list:
     return np.linalg.solve(np.asarray(A, dtype=np.float64), np.asarray(b, dtype=np.float64)).tolist()
 
 
+def _project(coeffs: list, pts: np.ndarray) -> np.ndarray:
+    """Apply perspective coefficients (as returned by ``_perspective_coeffs``) to points ``[N, 2]``."""
+    a, b, c, d, e, f, g, h = coeffs
+    x, y = pts[:, 0], pts[:, 1]
+    den = g * x + h * y + 1.0
+    return np.stack([(a * x + b * y + c) / den, (d * x + e * y + f) / den], axis=1)
+
+
 def _gaussian_blur(arr: np.ndarray, sigma: float) -> np.ndarray:
     """Separable Gaussian blur for float arrays (Pillow's filters need 8-bit images)."""
     radius = max(1, int(round(3 * sigma)))
@@ -101,18 +109,39 @@ class PhotoAugment:
 
     # ------------------------------------------------------------------- effects
     def _geometry(self, img: np.ndarray, rng) -> np.ndarray:
+        """Small rotation + perspective that never pushes ink off the canvas.
+
+        The magnitudes are drawn first, then halved (up to 5 times) until the four corners of the
+        ink bounding box land inside the image; if even that fails the image is returned unchanged.
+        Wide or full-height expressions therefore get little or no tilt, which is intended.
+        """
         h, w = img.shape
         s, c = self.strength, self.cfg
-        theta = np.deg2rad(rng.uniform(-1, 1) * c.max_rotation_deg * s)
-        cx, cy = w / 2, h / 2
+        ys, xs = np.nonzero(img < 0.9)
+        if xs.size == 0:
+            return img
+        x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+        box = np.array([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], dtype=np.float64)
+        lo = np.array([min(x0, 1), min(y0, 1)], dtype=np.float64)           # 1 px slack (resampling)
+        hi = np.array([max(x1, w - 1), max(y1, h - 1)], dtype=np.float64)
+
+        theta0 = rng.uniform(-1, 1) * np.deg2rad(c.max_rotation_deg) * s
+        jitter0 = rng.uniform(-1, 1, (4, 2)) * [w, h] * c.max_perspective * s
         src = np.array([[0, 0], [w, 0], [w, h], [0, h]], dtype=np.float64)
-        rot = np.array([[np.cos(theta), -np.sin(theta)], [np.sin(theta), np.cos(theta)]])
-        dst = (src - [cx, cy]) @ rot.T + [cx, cy]
-        dst += rng.uniform(-1, 1, (4, 2)) * [w, h] * c.max_perspective * s
-        # white fill outside; the 8 px render margin keeps strokes inside for these magnitudes
-        out = Image.fromarray((img * 255).astype(np.uint8)).transform(
-            (w, h), Image.PERSPECTIVE, _perspective_coeffs(dst, src), resample=Image.BICUBIC, fillcolor=255)
-        return np.asarray(out, dtype=np.float32) / 255.0
+        centre = np.array([w / 2, h / 2])
+        for k in range(6):
+            f = 0.5 ** k if k < 5 else 0.0                                    # last try: no warp at all
+            if f == 0.0:
+                return img
+            theta = theta0 * f
+            rot = np.array([[np.cos(theta), -np.sin(theta)], [np.sin(theta), np.cos(theta)]])
+            dst = (src - centre) @ rot.T + centre + jitter0 * f
+            moved = _project(_perspective_coeffs(src, dst), box)             # where the ink corners end up
+            if np.all(moved >= lo) and np.all(moved <= hi):
+                out = Image.fromarray((img * 255).astype(np.uint8)).transform(
+                    (w, h), Image.PERSPECTIVE, _perspective_coeffs(dst, src), resample=Image.BICUBIC, fillcolor=255)
+                return np.asarray(out, dtype=np.float32) / 255.0
+        return img
 
     def _lighting(self, img: np.ndarray, rng) -> np.ndarray:
         h, w = img.shape
