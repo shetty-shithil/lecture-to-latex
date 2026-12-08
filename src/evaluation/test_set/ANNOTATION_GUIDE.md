@@ -15,7 +15,7 @@ or turn into `<unk>`.
 5. **Matrices:** `(\begin{matrix}1&2\\3&4\end{matrix})`: the brackets are written separately around `\begin{matrix}`.
 6. **No spacing commands** (`\,`, `\;`, `\!`, `\quad`) and no `\text{...}`.
 7. **Spaces do not matter.** The tokenizer drops them. The CSV stores the canonical form (a space only where a command word would swallow the next letter, e.g. `\alpha x`).
-8. **Do not change the expression to make it "easier".** Write exactly what the label says. If you think a label is wrong, tell Person 4; do not fix it locally.
+8. **Do not change the expression to make it "easier".** Write exactly what the label says. If a label looks wrong, report it; do not fix it locally.
 
 ## What to photograph
 
@@ -25,6 +25,7 @@ or turn into `<unk>`.
   - `camera_angle`: `top_down`, `slight_angle`, `strong_angle`.
   - Paper: plain, lined or grid is fine; note it in the file name if it matters.
 - Use the phone camera as it is: no filters, no cropping, no editing.
+- Keep only paper in the frame: no desk edge, fingers, pen or other writing. Anything dark is read as ink.
 - **Name each photo after its expression id**: the photo of `E017` is `E017.jpg`. Put it in `data/test_photos/` (git-ignored). You only photograph the ids assigned to you (your `W` number in `test_expressions.csv`).
 
 ## Manifest
@@ -36,14 +37,14 @@ Create a starter manifest (one row per expression, `image_id` = expression id), 
 python -m src.evaluation.frozen_list make-manifest --writer W4     # your own rows (use your W number)
 ```
 
-Each person keeps their own file and the four are merged into one `manifest.csv` for evaluation.
+Keep one manifest per writer and merge the four into one `manifest.csv` for evaluation.
 
 ## Manifest columns (exactly these)
 
 `image_id, writer_id, expression_type, lighting, camera_angle, ground_truth`
 
 - `image_id`: the expression id, e.g. `E017` (the file is `E017.jpg`).
-- `writer_id`: `W1`..`W4` (Person 1..4).
+- `writer_id`: `W1`..`W4` (one per writer).
 - `expression_type`: copy it from `test_expressions.csv`.
 - `ground_truth`: copy the label from `test_expressions.csv` unchanged.
 
@@ -68,6 +69,6 @@ does not match the label). The test set is not final until every row says `yes`.
 
 - The photos are used **only for final testing**, never for training, fine-tuning, augmentation
   choices, hyperparameter tuning or picking checkpoints.
-- Changing the list after it is frozen needs the whole team's agreement; re-run
-  `python -m src.evaluation.frozen_list freeze` and tell Person 1, who filters training data
-  against it (`python -m src.evaluation.frozen_list labels` prints the normalized labels).
+- The list is frozen. If it ever has to change, re-run `python -m src.evaluation.frozen_list freeze`
+  and filter the training data against it again (`python -m src.evaluation.frozen_list labels`
+  prints the normalized labels).

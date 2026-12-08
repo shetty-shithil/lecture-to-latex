@@ -1,8 +1,9 @@
 """Run a trained model on photos.
 
-Written against ``docs/interfaces.md`` only: ``model.predict(images, image_widths,
-max_len)`` returns ``Prediction(tokens [B,T], probs [B,T])``. It does not depend on
-how Person 3 stores checkpoints beyond a ``model_state_dict`` key (or a bare state dict).
+Prediction is written against ``docs/interfaces.md``: ``model.predict(images,
+image_widths, max_len)`` returns ``Prediction(tokens [B,T], probs [B,T])``.
+``load_model`` reads a ``best_model.pth`` written by ``src.training.checkpoint.save_weights``,
+which carries its own config and vocabulary.
 """
 from __future__ import annotations
 
@@ -26,14 +27,18 @@ def pick_device(preferred: Optional[str] = None) -> torch.device:
     return torch.device("cpu")
 
 
-def load_weights(model: torch.nn.Module, checkpoint_path: Union[str, Path],
-                 device: Optional[torch.device] = None) -> dict:
-    """Load weights from a checkpoint file; returns the whole checkpoint dict.
-    Accepts ``{"model_state_dict": ...}`` or a bare state dict."""
-    ckpt = torch.load(checkpoint_path, map_location=device or "cpu", weights_only=False)
-    state = ckpt["model_state_dict"] if isinstance(ckpt, dict) and "model_state_dict" in ckpt else ckpt
-    model.load_state_dict(state)
-    return ckpt if isinstance(ckpt, dict) else {"model_state_dict": ckpt}
+def load_model(checkpoint_path: Union[str, Path], device: Optional[torch.device] = None):
+    """Rebuild a trained model from a ``best_model.pth`` -> ``(model, tokenizer, checkpoint)``.
+
+    ``weights_only=True`` because these files are passed around by hand: it refuses to run
+    any code hidden in the file."""
+    from src.training.train import build_model
+
+    ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
+    tokenizer = LatexTokenizer(ckpt["vocab"]["tokens"])
+    model = build_model(ckpt["config"], tokenizer.vocab_size)
+    model.load_state_dict(ckpt["model_state_dict"])
+    return model.to(device or pick_device()).eval(), tokenizer, ckpt
 
 
 @torch.no_grad()

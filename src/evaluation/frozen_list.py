@@ -2,7 +2,7 @@
 
 Files (all in ``src/evaluation/test_set/``):
 
-- ``test_expressions.csv``   the ~200 expressions the team photographs
+- ``test_expressions.csv``   the ~200 expressions that get photographed
                              (``expression_id, assigned_writer, expression_type, ground_truth``)
 - ``FROZEN.txt``             count and SHA-256 of that list; changes are caught by a test
 - ``verification_sheet.csv`` second-person label check (``expression_id, writer, verifier, verified, notes``)
@@ -40,7 +40,7 @@ VOCAB_PATH = Path(__file__).resolve().parents[2] / "configs" / "vocab.json"
 EXPRESSION_COLUMNS = ["expression_id", "assigned_writer", "expression_type", "ground_truth"]
 MANIFEST_COLUMNS = ["image_id", "writer_id", "expression_type", "lighting", "camera_angle", "ground_truth"]
 VERIFICATION_COLUMNS = ["expression_id", "writer", "verifier", "verified", "notes"]
-WRITERS = ("W1", "W2", "W3", "W4")  # W1..W4 = Person 1..4
+WRITERS = ("W1", "W2", "W3", "W4")  # one id per handwriting writer
 EXPRESSION_TYPES = ("linear", "script", "fraction", "nested_fraction", "sqrt",
                     "integral", "sum_limit", "matrix_bracket", "symbols")
 
@@ -109,7 +109,7 @@ def labels_hash(rows: Sequence[Dict[str, str]]) -> str:
 
 
 def freeze(path: Path = EXPRESSIONS_CSV, frozen_file: Path = FROZEN_FILE) -> str:
-    """Record the list's size and hash. Run only once the team signs off on the list."""
+    """Record the list's size and hash. Run only once the list is final."""
     rows = load_expressions(path)
     problems = check_expressions(rows)
     if problems:

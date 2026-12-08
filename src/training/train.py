@@ -86,7 +86,7 @@ def make_loader(dataset, sampler, cfg_t, device) -> DataLoader:
 
 def build_datasets(cfg: dict, vocab_size: int):
     """-> (train_set, val_set or None). ``data.source: fake`` gives the stand-in data;
-    otherwise Person 1's ``build_dataset`` is used (``data.split`` = train | synthetic)."""
+    otherwise ``build_dataset`` is used (``data.split`` = train | synthetic)."""
     d = cfg.get("data", {})
     if d.get("source") == "fake":
         from src.training.standin import FakeDataset

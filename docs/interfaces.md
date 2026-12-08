@@ -1,4 +1,4 @@
-# Interface contract (frozen Day 1; change only by team agreement)
+# Interface contract (frozen Day 1)
 
 All four workstreams code against this file. Reference constants live in
 `src/data/tokenizer.py`; shapes are enforced by `tests/test_interfaces.py`.
