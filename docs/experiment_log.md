@@ -62,9 +62,13 @@ MathWriting; the filter removes those training samples rather than the test item
   `src/data/inkml.py:render_ink` (border, pen width, width cap 1024).
 - **Checked:** unit tests compare the output with `render_ink` for thin, thick, faint and high-resolution
   drawings of a plus sign.
-- **Not checked:** recognition accuracy on any handwritten photo. Do this on development photos
-  (below) before preprocessing is frozen.
-- **Known limit:** ruled or grid lines that survive the threshold are treated as ink.
+- **Stress test on simulated photos** (made from validation images): fewer errors than the first version
+  for uneven grey paper, faint pencil, a hard shadow, a 5 degree tilt and a visible desk edge.
+- **Known limits:** dark ruled or grid lines are treated as ink and break recognition; a desk edge in the
+  frame also raises errors a lot. Photos are therefore taken on **plain white paper, with only paper in
+  the frame**, and the results apply to that setting only.
+- **Not checked:** accuracy on real photos beyond one development photo. Check the preprocessed
+  development images before preprocessing is frozen and before the test photos are taken.
 
 ## 4. Qwen baseline notes
 
