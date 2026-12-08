@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Optional, Sequence
 
 from .index import load_index
-from .leakage import assert_no_leakage, load_test_labels
+from .leakage import assert_no_leakage, load_exclude_labels
 from .tokenizer import LatexTokenizer
 
 ROOT_DIR = "lecture_to_latex_data"
@@ -39,15 +39,16 @@ def _add_bytes(tar: tarfile.TarFile, arcname: str, data: bytes) -> None:
 
 def pack_data(processed_dir, out_path, subsets: Sequence[tuple], vocab_path, seed: int = 0,
               height: int = 128, max_width: int = 1024,
-              test_labels_path: Optional[str] = None) -> dict:
+              test_labels_path=None) -> dict:
     """Write the archive and return its manifest.
 
     ``subsets``: ``[(split, n), ...]`` e.g. ``[("train", 10000), ("synthetic", 30000), ("valid", 1000)]``.
     Raises if a selected image is missing from the cache, or (when ``test_labels_path`` is given)
-    if any selected record matches a test label.
+    if any selected record matches a test label. ``test_labels_path`` may be one path or a list
+    (``.txt`` labels or ``.csv`` with a ``ground_truth`` column).
     """
     processed = Path(processed_dir)
-    tests = load_test_labels(test_labels_path) if test_labels_path else None
+    tests = load_exclude_labels(test_labels_path) if test_labels_path else None
     plan, manifest = [], {"created": time.strftime("%Y-%m-%d %H:%M:%S"), "seed": seed,
                           "render": {"height": height, "max_width": max_width}, "splits": {},
                           "leakage_checked_against": None}
