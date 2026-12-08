@@ -93,8 +93,10 @@ image, about 5 with shuffled images.
 ## 4. Qwen baseline notes
 
 - Script: `src/evaluation/qwen_baseline.py`; greedy decoding, one fixed prompt, no examples, resumable.
-- Needs the `transformers` library (not in `requirements.txt`) and a model download. The model id must be
-  one of the 2B/4B Qwen instruct VL models (not yet verified against Hugging Face; pass it with `--model-id`).
+- Model: `Qwen/Qwen2-VL-2B-Instruct`, revision `1860c46f12b7449d0f5b426a7474ab715342bc65` (Apache-2.0,
+  about 4.4 GB). Use this revision for the final run.
+- Needs `transformers` (5.20.2 used) and `torchvision` (0.29.2 used); neither is in `requirements.txt`.
+- Set up and tried on one development photo on 2026-12-07 (a check that it runs, not a result).
 - Preprocessing height is 128 px like our model's, which may be low for a vision-language model.
   If a second run at a larger height is added, report both; do not pick the better one silently.
 
