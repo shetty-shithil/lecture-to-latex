@@ -1,0 +1,28 @@
+# Ablation: 1 decoder layer instead of 3. Otherwise identical to scratch.yaml.
+run_name: ablation_one_decoder_layer
+seed: 0
+out_dir: checkpoints/ablation_one_decoder_layer        # on Colab override to the Drive folder: --override out_dir=/content/drive/MyDrive/LectureToLatex/checkpoints/ablation_one_decoder_layer
+vocab_path: configs/vocab.json
+init_from: null
+model: {name: hmer, d_model: 256, decoder_layers: 1}
+data:                               # passed to build_dataset (src/data/dataset.py)
+  split: train     # train (human) | synthetic
+  n: 10000                         # must match an existing subset_<split>_<n>_seed<seed>.json
+  val_n: 1000
+  seed: 0
+  max_tokens: 150                   # longer expressions are dropped, not truncated
+  processed_dir: data/processed     # on Colab: --override data.processed_dir=/content/ltl_data/lecture_to_latex_data/processed
+  augment: false
+train:
+  epochs: 30
+  batch_size: 16
+  grad_accum_steps: 1
+  lr: 3.0e-4
+  weight_decay: 0.01
+  warmup_steps: 500
+  schedule: cosine
+  grad_clip: 1.0
+  amp: true
+  num_workers: 2
+  save_every_steps: 500
+  log_every: 50
