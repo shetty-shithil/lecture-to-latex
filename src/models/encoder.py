@@ -16,6 +16,9 @@ Shapes for the default H = 128 (W is the padded batch width):
     1x1 projection                         [B,   d, Hf,    Wf   ]
     + 2D positional encoding, flatten      [B, Hf*Wf, d]          (row-major)
 
+The 2D positional encoding can be switched off with ``use_2d_pos_enc=False``
+(an ablation: the memory then carries no explicit row/column information).
+
 k = growth rate. All pools use ``ceil_mode=True`` and the stem conv uses padding 3,
 so every stride-2 step maps a size n to ceil(n/2) and the total stride is exactly 16:
 ``Hf = ceil(H/16)``, ``Wf = ceil(W/16)``.
@@ -80,11 +83,13 @@ class DenseNetEncoder(nn.Module):
 
     def __init__(self, d_model: int = 256, growth_rate: int = 24,
                  block_layers: Sequence[int] = (16, 16, 16),
-                 compression: float = 0.5, dropout: float = 0.2):
+                 compression: float = 0.5, dropout: float = 0.2,
+                 use_2d_pos_enc: bool = True):
         super().__init__()
         if len(block_layers) != 3:
             raise ValueError("block_layers must have 3 entries (total stride 16 assumes 3 blocks)")
         self.d_model, self.growth_rate = d_model, growth_rate
+        self.use_2d_pos_enc = use_2d_pos_enc
 
         ch = 2 * growth_rate
         self.stem = nn.Sequential(
@@ -105,7 +110,9 @@ class DenseNetEncoder(nn.Module):
         self.features = nn.Sequential(*blocks)
         self.final_norm = nn.BatchNorm2d(ch)
         self.proj = nn.Conv2d(ch, d_model, 1)
-        self.pos_enc = PositionalEncoding2D(d_model)
+        # Identity when disabled, so forward() and state_dict keys stay the same
+        # (the 2D encoding has no parameters either way).
+        self.pos_enc = PositionalEncoding2D(d_model) if use_2d_pos_enc else nn.Identity()
         self.out_channels = ch  # channels before projection, for reference
 
     @staticmethod
@@ -125,7 +132,7 @@ class DenseNetEncoder(nn.Module):
         x = 1.0 - images                                  # ink = 1, paper/padding = 0
         x = self.features(self.stem(x))                   # [B, C, Hf, Wf]
         x = self.proj(F.relu(self.final_norm(x)))         # [B, d, Hf, Wf]
-        x = self.pos_enc(x)
+        x = self.pos_enc(x)                               # no-op if use_2d_pos_enc=False
         b, d, hf, wf = x.shape
         memory = x.flatten(2).transpose(1, 2)             # [B, Hf*Wf, d], index = i*Wf + j
 
