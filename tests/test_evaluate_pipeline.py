@@ -240,6 +240,17 @@ def test_run_baseline_is_resumable_and_uses_shared_preprocessing(tmp_path):
     assert rows[0]["prediction"] == "$x^2$" and rows[0]["raw_output"] == "  $x^2$  "
 
 
+def test_run_baseline_can_use_the_original_photo(tmp_path):
+    photos = tmp_path / "photos"
+    photos.mkdir()
+    _small_photo().save(photos / "a.jpg")
+    seen = []
+    run_baseline(manifest()[:1], photos, lambda path, prompt: seen.append(path) or "x",
+                 tmp_path / "q.csv", tmp_path / "orig", original_max_side=100)
+    from PIL import Image
+    assert max(Image.open(seen[0]).size) == 100 and Image.open(seen[0]).mode == "RGB"
+
+
 def test_find_image(tmp_path):
     (tmp_path / "W1_001.jpg").write_bytes(b"x")
     assert find_image(tmp_path, "W1_001").name == "W1_001.jpg"
