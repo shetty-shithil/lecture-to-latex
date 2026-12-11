@@ -79,6 +79,9 @@ MathWriting; the filter removes those training samples rather than the test item
 - **Still failing on development photos:** sideways writing, a large dark object in the frame, faint thin
   ink, and very thick marker strokes that blur together.
 
+**Preprocessing frozen 2026-12-11.** `src/app/preprocess.py` (sha256 starts `5bc96c2a0e54e8fa`) is used unchanged for
+every model on the test photos. Later fixes to it are not allowed once test results exist.
+
 ## 4. Qwen baseline notes
 
 - Script: `src/evaluation/qwen_baseline.py`; greedy decoding, one fixed prompt, no examples, resumable.
