@@ -42,10 +42,12 @@ def test_build_datasets_sizes_and_max_tokens(cfg):
     assert len(build_datasets(cfg, 100)[0]) == 2
 
 
-def test_augment_not_available_yet(cfg):
+def test_augment_applies_to_training_set_only(cfg):
     cfg["data"]["augment"] = True
-    with pytest.raises(NotImplementedError):
-        build_datasets(cfg, 100)
+    cfg["data"]["augment_options"] = {"p_geometry": 1.0, "p_blur": 0.0}
+    train_set, val_set = build_datasets(cfg, 100)
+    assert train_set.transform.cfg.p_geometry == 1.0 and train_set.transform.cfg.p_blur == 0.0
+    assert val_set.transform is None
 
 
 def test_real_model_trains_two_steps_on_real_dataset(cfg):

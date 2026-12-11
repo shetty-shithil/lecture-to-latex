@@ -83,3 +83,43 @@ def test_coverage_report_runs():
     assert rep["n_subset"] == 300 and rep["tokens"]["missing_from_subset"] == []
     assert 0 <= rep["tokens"]["js_divergence_token_freq_bits"] <= 1
     assert "| frac |" in to_markdown(rep, "test")
+
+
+# ---------------------------------------------------------------- extending a subset (keep_ids)
+import pytest  # noqa: E402
+
+
+def _pool(n=3000, seed=1):
+    rng = random.Random(seed)
+    labels = ["x+y", r"\frac{a}{b}", "x^{2}", r"\sqrt{x}", r"\sum_{i}i", "a+b+c+d+e+f+g+h+i+j+k"]
+    recs = []
+    for i in range(n):
+        label = rng.choice(labels) + "+" + "z" * rng.randint(0, 6)
+        toks = T(label)
+        recs.append({"id": f"r{i:05d}", "label": label, "n_tokens": len(toks), "flags": structure_flags(toks)})
+    return recs
+
+
+def test_keep_ids_are_all_included_and_result_is_deterministic():
+    pool = _pool()
+    small = [r["id"] for r in select_subset(pool, 300, seed=0)]
+    big = select_subset(pool, 1000, seed=0, keep_ids=small)
+    big_ids = [r["id"] for r in big]
+    assert len(big_ids) == 1000 == len(set(big_ids)) and set(small) <= set(big_ids)
+    assert big_ids == [r["id"] for r in select_subset(pool, 1000, seed=0, keep_ids=small)]
+
+
+def test_no_keep_ids_is_unchanged_behaviour():
+    pool = _pool()
+    assert select_subset(pool, 400, seed=3) == select_subset(pool, 400, seed=3, keep_ids=[])
+
+
+def test_keep_ids_errors():
+    pool = _pool()
+    with pytest.raises(ValueError, match="not in the records"):
+        select_subset(pool, 100, keep_ids=["nope"])
+    bad = pool[0]["label"]
+    with pytest.raises(ValueError, match="leaking"):
+        select_subset(pool, 100, exclude_labels={bad}, keep_ids=[pool[0]["id"]])
+    with pytest.raises(ValueError, match="exceed"):
+        select_subset(pool, 5, keep_ids=[r["id"] for r in pool[:10]])

@@ -75,19 +75,56 @@ def _stratified_pick(pool: list, k: int, rng: random.Random, alpha: float) -> li
     return picked
 
 
+def _extend_pick(pool: list, keep: list, k: int, rng: random.Random, alpha: float) -> list:
+    """Pick ``k`` records from ``pool`` (which excludes ``keep``) so that ``keep`` plus the picks follow
+    the stratum targets for a subset of size ``len(keep) + k``. Strata already above their target get
+    nothing; any shortfall (strata that ran out or were over-covered) is filled by a plain stratified pick."""
+    groups = defaultdict(list)
+    for r in pool:
+        groups[stratum(r)].append(r)
+    have = Counter(stratum(r) for r in keep)
+    sizes = {s: len(groups.get(s, [])) + have[s] for s in set(groups) | set(have)}
+    target = _allocate(sizes, len(keep) + k, alpha)
+    picked = []
+    for s in sorted(groups):
+        want = min(max(target[s] - have[s], 0), len(groups[s]))
+        picked += rng.sample(groups[s], want) if want else []
+    short = k - len(picked)
+    if short > 0:
+        taken = {r["id"] for r in picked}
+        picked += _stratified_pick([r for r in pool if r["id"] not in taken], short, rng, alpha)
+    return picked[:k]
+
+
 def select_subset(records: list, n: int, seed: int = 0, exclude_labels: Optional[set] = None,
-                  alpha: float = 0.7, min_per_token: int = 5, reserve_frac: float = 0.1) -> list:
+                  alpha: float = 0.7, min_per_token: int = 5, reserve_frac: float = 0.1,
+                  keep_ids: Optional[Iterable[str]] = None) -> list:
     """Pick ``n`` records (or fewer if the pool is smaller), deterministically for a given seed.
 
     ``exclude_labels``: normalized labels that must not appear (leakage filter against the test set).
+    ``keep_ids``: ids that must be in the result (e.g. an earlier, smaller subset, so a larger subset
+    contains it and experiments stay comparable). They are checked against ``exclude_labels`` too: a kept
+    id whose label is excluded raises ``ValueError`` instead of being silently dropped.
     """
     exclude = exclude_labels or set()
     pool = sorted((r for r in records if r["label"] not in exclude), key=lambda r: r["id"])
-    n = min(n, len(pool))
+    keep_set = set(keep_ids or ())
+    by_id = {r["id"]: r for r in records}
+    unknown = keep_set - by_id.keys()
+    if unknown:
+        raise ValueError(f"{len(unknown)} keep_ids are not in the records, e.g. {sorted(unknown)[:3]}")
+    bad = [i for i in keep_set if by_id[i]["label"] in exclude]
+    if bad:
+        raise ValueError(f"{len(bad)} keep_ids have excluded (leaking) labels, e.g. {sorted(bad)[:3]}")
+    kept = sorted((by_id[i] for i in keep_set), key=lambda r: r["id"])
+    pool = [r for r in pool if r["id"] not in keep_set]
+    n = min(n, len(pool) + len(kept))
+    if len(kept) > n:
+        raise ValueError(f"keep_ids ({len(kept)}) exceed the requested size {n}")
     rng = random.Random(seed)
-    reserve = int(n * reserve_frac)
+    reserve = int((n - len(kept)) * reserve_frac)
 
-    chosen = _stratified_pick(pool, n - reserve, rng, alpha)
+    chosen = kept + _extend_pick(pool, kept, n - len(kept) - reserve, rng, alpha)
     chosen_ids = {r["id"] for r in chosen}
 
     # --- top-up: make sure rare tokens appear at least min_per_token times ---

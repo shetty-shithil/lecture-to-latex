@@ -1,8 +1,8 @@
 """Pack / unpack the training data for upload to Drive and use on Colab.
 
 Pack (on the machine that has the rendered cache):
-    python scripts/pack_data.py pack --exclude-labels src/evaluation/test_set/test_labels.txt
-    -> data/export/lecture_to_latex_data_h10000_s30000_v1000_seed0.tar.gz
+    python scripts/pack_data.py pack --human 50000 --exclude-labels src/evaluation/test_set/test_labels.txt dev_expressions.csv
+    -> data/export/lecture_to_latex_data_h50000_s30000_v1000_seed0.tar.gz
 
 Unpack (e.g. in a Colab cell, onto the fast local disk):
     python scripts/pack_data.py unpack <archive> /content/ltl_data
@@ -25,7 +25,7 @@ def main() -> None:
     a.add_argument("--synthetic", type=int, default=30000)
     a.add_argument("--valid", type=int, default=1000)
     a.add_argument("--seed", type=int, default=0)
-    a.add_argument("--exclude-labels", help="test_labels.txt: every packed record is re-checked against it")
+    a.add_argument("--exclude-labels", nargs="+", help="test_labels.txt and/or dev_expressions.csv: every packed record is re-checked against them")
     a.add_argument("--out", type=Path)
     b = sub.add_parser("unpack")
     b.add_argument("archive", type=Path)

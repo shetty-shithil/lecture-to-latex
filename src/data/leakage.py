@@ -9,9 +9,10 @@ written form (``\\frac{1}{2}`` vs ``0.5``), or is the same math by another write
 choice of notation is NOT caught. The check also depends on the test labels being
 typed in MathWriting's normalization convention.
 """
+import csv
 import json
 from pathlib import Path
-from typing import Iterable, Sequence
+from typing import Iterable, Sequence, Union
 
 from .tokenizer import LatexTokenizer
 
@@ -28,6 +29,29 @@ def load_test_labels(path) -> list:
         if line and token_key(line) not in seen:
             seen.add(token_key(line))
             out.append(line)
+    return out
+
+
+def load_exclude_labels(paths: Union[str, Path, Sequence]) -> list:
+    """Union of several label sources: ``.txt`` (one label per line) or ``.csv`` with a ``ground_truth``
+    (or ``label``) column, e.g. the frozen test list plus the dev expressions. Duplicates kept once."""
+    if isinstance(paths, (str, Path)):
+        paths = [paths]
+    seen, out = set(), []
+    for path in paths:
+        if Path(path).suffix.lower() == ".csv":
+            with open(path, newline="", encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+            col = next((c for c in ("ground_truth", "label") if rows and c in rows[0]), None)
+            if rows and col is None:
+                raise ValueError(f"{path}: need a 'ground_truth' or 'label' column")
+            labels = [r[col].strip() for r in rows]
+        else:
+            labels = load_test_labels(path)
+        for label in labels:
+            if label and token_key(label) not in seen:
+                seen.add(token_key(label))
+                out.append(label)
     return out
 
 

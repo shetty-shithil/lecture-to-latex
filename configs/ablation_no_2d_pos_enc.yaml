@@ -1,0 +1,28 @@
+# Ablation: 2D positional encoding turned off. Otherwise identical to scratch.yaml.
+run_name: ablation_no_2d_pos_enc
+seed: 0
+out_dir: checkpoints/ablation_no_2d_pos_enc
+vocab_path: configs/vocab.json
+init_from: null
+model: {name: hmer, d_model: 256, use_2d_pos_enc: false}
+data:
+  split: train
+  n: 10000
+  val_n: 1000
+  seed: 0
+  max_tokens: 150
+  processed_dir: data/processed
+  augment: false
+train:
+  epochs: 30
+  batch_size: 16
+  grad_accum_steps: 1
+  lr: 3.0e-4
+  weight_decay: 0.01
+  warmup_steps: 500
+  schedule: cosine
+  grad_clip: 1.0
+  amp: true
+  num_workers: 2
+  save_every_steps: 500
+  log_every: 50

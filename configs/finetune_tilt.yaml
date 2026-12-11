@@ -1,0 +1,29 @@
+# Fine-tune with tilt-only augmentation. Otherwise identical to human_finetune.yaml.
+run_name: finetune_tilt
+seed: 0
+out_dir: checkpoints/finetune_tilt
+vocab_path: configs/vocab.json
+init_from: checkpoints/synthetic/best_model.pth   # weights only; fresh optimizer and schedule
+model: {name: hmer, d_model: 256}
+data:                               # passed to build_dataset (src/data/dataset.py)
+  split: train     # train (human) | synthetic
+  n: 10000                         # must match an existing subset_<split>_<n>_seed<seed>.json
+  val_n: 1000
+  seed: 0
+  max_tokens: 150                   # longer expressions are dropped, not truncated
+  processed_dir: data/processed     # on Colab: --override data.processed_dir=/content/ltl_data/lecture_to_latex_data/processed
+  augment: true
+  augment_options: {p_lighting: 0, p_shadow: 0, p_texture: 0, p_contrast: 0, p_blur: 0, p_noise: 0, p_jpeg: 0}
+train:
+  epochs: 20
+  batch_size: 16
+  grad_accum_steps: 1
+  lr: 1.0e-4
+  weight_decay: 0.01
+  warmup_steps: 200
+  schedule: cosine
+  grad_clip: 1.0
+  amp: true
+  num_workers: 2
+  save_every_steps: 500
+  log_every: 50
