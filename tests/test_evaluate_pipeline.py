@@ -4,8 +4,8 @@ import json
 import pytest
 
 from src.evaluation import error_analysis as ea
-from src.evaluation.evaluate import (evaluate_model, join_predictions, main,
-                                     write_report)
+from src.evaluation.evaluate import (evaluate_model, format_type_table, join_predictions, main,
+                                     type_table, write_report)
 from src.evaluation.normalize import normalize_external_latex as norm
 from src.evaluation.qwen_baseline import PROMPT, find_image, run_baseline
 
@@ -46,6 +46,19 @@ def test_evaluate_model_scores_and_breakdowns():
     assert rep["breakdowns"]["lighting"]["dim"]["exact_match"] == 0.0
     assert rep["breakdowns"]["writer_id"]["W2"]["n"] == 2
     assert set(rep["breakdowns"]) == {"writer_id", "lighting", "camera_angle", "expression_type", "length_bucket"}
+
+
+def test_type_table_counts_right_and_wrong(tmp_path):
+    rep = evaluate_model(manifest(), preds(), "m")      # fraction a right; script b wrong, c right
+    table = {r["expression_type"]: r for r in type_table(rep["scored_rows"])}
+    assert (table["fraction"]["n"], table["fraction"]["correct"], table["fraction"]["wrong"]) == (1, 1, 0)
+    assert (table["script"]["n"], table["script"]["correct"], table["script"]["wrong"]) == (2, 1, 1)
+    assert table["script"]["wrong_ids"] == "b" and table["script"]["correct_ids"] == "c"
+    assert table["all"]["correct"] == 2 and table["all"]["wrong"] == 1
+    assert "script" in format_type_table(list(table.values()))
+    paths = write_report(rep, tmp_path)
+    rows = list(csv.DictReader(open(paths["by_expression_type"])))
+    assert [r["expression_type"] for r in rows] == ["fraction", "script", "all"]
 
 
 def test_join_rejects_missing_and_unknown_predictions():
@@ -101,6 +114,13 @@ def test_write_report_and_cli(tmp_path):
     (r"\bar{x}", r"\overline{x}"),
     (r"a_i^2", r"a_{i}^{2}"),
     (r"e^\pi", r"e^{\pi}"),
+    (r"(\begin{array}{l}{{u}}\\ {{v}}\end{array})", r"(\begin{matrix}u\\ v\end{matrix})"),
+    (r"\begin{array}{c}7\\ 4\\ \hline\end{array}", r"\begin{matrix}7\\ 4\\ \end{matrix}"),
+    (r"\operatorname*{lim}_{h\rightarrow0}\frac{f(h)}{h}", r"lim_{h\rightarrow0}\frac{f(h)}{h}"),
+    (r"\documentclass{article}\usepackage{amsmath}\begin{document}\begin{equation}A\cup B\end{equation}\end{document}",
+     r"A\cup B"),
+    (r"\bigtriangledown\psi", r"\nabla\psi"),
+    (r"\begin{matrix}{a}{b}&c\end{matrix}", r"\begin{matrix}{a}{b}&c\end{matrix}"),  # only whole-cell braces go
 ])
 def test_normalize_external_rules(raw, expected):
     assert norm(raw) == expected

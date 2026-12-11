@@ -16,9 +16,15 @@ Empty tables mean "not run yet".
   - Exact match: share of photos whose token sequence equals the label.
   - Breakdowns by writer, lighting, camera angle, expression type and ground-truth length bucket
     (1-10, 11-20, 21-40, >40 tokens).
+  - Per expression type: photos, right (exact match), wrong, exact-match rate and NED, with the ids of the
+    right and wrong photos (`metrics/<name>_by_expression_type.csv`, also printed after each run).
 - **Normalization:** conservative. Strings are only tokenized (spacing is ignored); structure is never
   rewritten. External models additionally pass through the fixed rewrite rules in
-  `src/evaluation/normalize.py`, and both raw and normalized scores are reported.
+  `src/evaluation/normalize.py`, and both raw and normalized scores are reported. The rules were extended
+  (document wrapper, `array` as `matrix`, `\operatorname*`, whole-cell braces, `\bigtriangledown`) using
+  development-photo outputs only, before any test photo was run; they change notation, never symbols.
+- **Lighting and camera angle** in the manifest are optional notes. The model does not use them; they only
+  add report breakdowns when filled in.
 - **Same preprocessing for every model:** `src/app/preprocess.py` (EXIF rotation, grayscale, lighting
   flattening, ink/paper separation, crop to ink, redraw in the training renderer's style, height 128).
   Qwen sees the preprocessed PNG, not the original.

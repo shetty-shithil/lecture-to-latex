@@ -80,7 +80,8 @@ def run(checkpoint, manifest_path, photos_dir, name: str, out="results",
     analysis = {
         "categories": ea.category_table(rows),
         "categories_by_type": ea.category_table(rows, group_by="expression_type"),
-        "categories_by_lighting": ea.category_table(rows, group_by="lighting"),
+        **({"categories_by_lighting": ea.category_table(rows, group_by="lighting")}
+           if any(str(r.get("lighting", "")).strip() for r in rows) else {}),
         "confusions": ea.confusions(rows),
         "confidence": confidence,
     }

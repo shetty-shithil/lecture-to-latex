@@ -155,8 +155,8 @@ def make_starter_manifest(rows: Sequence[Dict[str, str]], writer: Optional[str] 
     """One manifest row per expression (optionally only one writer's), ready to fill in.
 
     ``image_id`` is the expression id, so the photo of E017 is ``E017.jpg``. ``lighting`` and
-    ``camera_angle`` are left empty for the photographer; the manifest check reports them
-    until they are filled in."""
+    ``camera_angle`` are optional notes by the photographer; they only add breakdowns to the
+    report and are left out of it when empty."""
     return [{"image_id": r["expression_id"], "writer_id": r["assigned_writer"],
              "expression_type": r["expression_type"], "lighting": "", "camera_angle": "",
              "ground_truth": r["ground_truth"]}
@@ -199,9 +199,6 @@ def check_manifest(rows: Sequence[Dict[str, str]],
             problems.append(f"{iid}: bad writer_id {r['writer_id']!r}")
         if r["expression_type"] not in EXPRESSION_TYPES:
             problems.append(f"{iid}: bad expression_type {r['expression_type']!r}")
-        for col in ("lighting", "camera_angle"):
-            if not r[col].strip():
-                problems.append(f"{iid}: empty {col}")
         problems += [f"{iid}: {p}" for p in _label_problems(r["ground_truth"], tokenizer)]
         label = normalize_label(r["ground_truth"])
         if label not in frozen_labels:
