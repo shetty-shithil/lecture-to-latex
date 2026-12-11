@@ -28,6 +28,9 @@ Empty tables mean "not run yet".
 - **Same preprocessing for every model:** `src/app/preprocess.py` (EXIF rotation, grayscale, lighting
   flattening, ink/paper separation, crop to ink, redraw in the training renderer's style, height 128).
   Qwen sees the preprocessed PNG, not the original.
+- **Significance** (`src/evaluation/significance.py`): paired over the same photos. Exact match by the exact
+  McNemar test; error (NED) by a paired bootstrap interval (10,000 resamples) and the Wilcoxon signed-rank
+  test; Holm correction over the fixed list of comparisons in the code. Each model also gets a 95% interval.
 - **One command per checkpoint** (predict, score, error analysis, plots):
   `python -m src.evaluation.run_model --checkpoint <best_model.pth> --manifest <manifest.csv> --photos-dir <dir> --name <name>`
 
