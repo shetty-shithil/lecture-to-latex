@@ -1,0 +1,493 @@
+image_id,prediction,raw_output
+E001,$$3 x + 7 = 2 2$$,$$3 x + 7 = 2 2$$
+E002,$$5 a - 2 b = 1 4$$,$$5 a - 2 b = 1 4$$
+E003,$$1 2 - 4 y = 3 y + 5$$,$$1 2 - 4 y = 3 y + 5$$
+E004,$$2 ( x + 3 ) = 5 x - 9$$,$$2 ( x + 3 ) = 5 x - 9$$
+E005,$$8 m + 3 n - 6 = 0$$,$$8 m + 3 n - 6 = 0$$
+E006,$$4 \left( 2 t - 1 \right) + 3 = 7 t$$,$$4 \left( 2 t - 1 \right) + 3 = 7 t$$
+E007,$$x + y + z = 1 0 0$$,$$x + y + z = 1 0 0$$
+E008,$$1 5 \times 4 = 6 0$$,$$1 5 \times 4 = 6 0$$
+E009,$$7 2 \div 9 = 8$$,$$7 2 \div 9 = 8$$
+E010,$$3 . 5 + 2 . 7 5 = 6 . 2 5$$,$$3 . 5 + 2 . 7 5 = 6 . 2 5$$
+E011,$$7 p - 3 q + 2 r = 0$$,$$7 p - 3 q + 2 r = 0$$
+E012,$$( x + 2 ) ( x + 5 ) = 0$$,$$( x + 2 ) ( x + 5 ) = 0$$
+E013,$$5 ( k - 4 ) \leq 3 k + 8$$,$$5 ( k - 4 ) \leq 3 k + 8$$
+E014,$$a \geq 2 b + 1$$,$$a \geq 2 b + 1$$
+E015,$$x \neq y$$,$$x \neq y$$
+E016,$$9 - 3 ( w + 1 ) = w$$,$$9 - 3 ( w + 1 ) = w$$
+E017,$$6 x - 4 > 2 x + 1 0$$,$$6 x - 4 > 2 x + 1 0$$
+E018,"\[
+u + v = w - 1
+\]","\[
+u + v = w - 1
+\]"
+E019,"\[
+\pm 3 \times 12
+\]","\[
+\pm 3 \times 12
+\]"
+E020,$$2 x + 5 y \leq 4 0$$,$$2 x + 5 y \leq 4 0$$
+E021,$$x ^ { 2 } + y ^ { 2 } = r ^ { 2 }$$,$$x ^ { 2 } + y ^ { 2 } = r ^ { 2 }$$
+E022,$$a _ { n + 1 } = a _ { n } + d$$,$$a _ { n + 1 } = a _ { n } + d$$
+E023,$$e ^ { - x ^ { 2 } }$$,$$e ^ { - x ^ { 2 } }$$
+E024,"\[
+\frac{2}{i}
+\]","\[
+\frac{2}{i}
+\]"
+E025,$$( a + b ) ^ { 3 }$$,$$( a + b ) ^ { 3 }$$
+E026,$$2 ^ { n } - 1$$,$$2 ^ { n } - 1$$
+E027,$$a ^ { 2 } + 2 a b + b ^ { 2 } = ( a + b ) ^ { 2 }$$,$$a ^ { 2 } + 2 a b + b ^ { 2 } = ( a + b ) ^ { 2 }$$
+E028,$$x _ { 1 } + x _ { 2 } + x _ { 3 }$$,$$x _ { 1 } + x _ { 2 } + x _ { 3 }$$
+E029,$$y = a x ^ { 2 } + b x + c$$,$$y = a x ^ { 2 } + b x + c$$
+E030,"\[
+T_n = T_{n-1} + n
+\]","\[
+T_n = T_{n-1} + n
+\]"
+E031,$$e ^ { i \pi } + 1 = 0$$,$$e ^ { i \pi } + 1 = 0$$
+E032,$$1 0 ^ { - 6 }$$,$$1 0 ^ { - 6 }$$
+E033,$$x y ^ { 2 }$$,$$x y ^ { 2 }$$
+E034,$$A _ { i j } = B _ { j i }$$,$$A _ { i j } = B _ { j i }$$
+E035,$$v ^ { 2 } = u ^ { 2 } + 2 a s$$,$$v ^ { 2 } = u ^ { 2 } + 2 a s$$
+E036,\[\alpha \beta^k\],\[\alpha \beta^k\]
+E037,$$Z ^ { * } = x - i y$$,$$Z ^ { * } = x - i y$$
+E038,$$f _ { n } = f _ { n - 1 } + f _ { n - 2 }$$,$$f _ { n } = f _ { n - 1 } + f _ { n - 2 }$$
+E039,\text{Po} \text{e} \text{t},\text{Po} \text{e} \text{t}
+E040,$$( x _ { 1 } - x _ { 2 } ) ^ { 2 }$$,$$( x _ { 1 } - x _ { 2 } ) ^ { 2 }$$
+E041,$$3 ^ { x + 1 } = 8 1$$,$$3 ^ { x + 1 } = 8 1$$
+E042,\[ a^{m}a^{n} = a^{m+n} \],\[ a^{m}a^{n} = a^{m+n} \]
+E043,$$b _ { n } ^ { 2 } - 4 a c$$,$$b _ { n } ^ { 2 } - 4 a c$$
+E044,"\[
+x^2 - 5x + 6 = (x - 2)(x - 3)
+\]","\[
+x^2 - 5x + 6 = (x - 2)(x - 3)
+\]"
+E045,"\[
+\sigma^2 = E(x^2) - \mu^2
+\]","\[
+\sigma^2 = E(x^2) - \mu^2
+\]"
+E046,"\[
+m_1 v_1 = m_2 v_2
+\]","\[
+m_1 v_1 = m_2 v_2
+\]"
+E047,$$y _ { t } = \beta _ { 0 } + \beta _ { 1 } x _ { t }$$,$$y _ { t } = \beta _ { 0 } + \beta _ { 1 } x _ { t }$$
+E048,$$2 ^ { 1 0 } = 1 0 2 4$$,$$2 ^ { 1 0 } = 1 0 2 4$$
+E049,"\[
+\theta_{mn}
+\]","\[
+\theta_{mn}
+\]"
+E050,$$\mathcal { X } ^ { 2 k + 1 }$$,$$\mathcal { X } ^ { 2 k + 1 }$$
+E051,\[\frac{1}{2} + \frac{1}{3} = \frac{5}{6}\],\[\frac{1}{2} + \frac{1}{3} = \frac{5}{6}\]
+E052,$$\frac { x + 1 } { x - 1 }$$,$$\frac { x + 1 } { x - 1 }$$
+E053,"\[
+\frac{a}{b} = \frac{c}{d}
+\]","\[
+\frac{a}{b} = \frac{c}{d}
+\]"
+E054,$$y = \frac { 2 x + 3 } { 5 }$$,$$y = \frac { 2 x + 3 } { 5 }$$
+E055,$$\frac { d y } { d x }$$,$$\frac { d y } { d x }$$
+E056,$$\frac { a f } { a x }$$,$$\frac { a f } { a x }$$
+E057,"\[
+\frac{3}{4} \times \frac{2}{9}
+\]","\[
+\frac{3}{4} \times \frac{2}{9}
+\]"
+E058,"\[
+\frac{x^2 - 1}{x + 1} = x - 1
+\]","\[
+\frac{x^2 - 1}{x + 1} = x - 1
+\]"
+E059,$$\frac { - b } { 2 a }$$,$$\frac { - b } { 2 a }$$
+E060,\[\frac{\pi}{4}\],\[\frac{\pi}{4}\]
+E061,$$\frac { n ( n + 1 ) } { 2 }$$,$$\frac { n ( n + 1 ) } { 2 }$$
+E062,"\[
+\frac{1}{x} + \frac{1}{y} = \frac{x + y}{xy}
+\]","\[
+\frac{1}{x} + \frac{1}{y} = \frac{x + y}{xy}
+\]"
+E063,$$\frac { a + b } { c + d }$$,$$\frac { a + b } { c + d }$$
+E064,\[ p = \frac{m}{v} \],\[ p = \frac{m}{v} \]
+E065,"\[
+\frac{7}{8} - \frac{1}{4}
+\]","\[
+\frac{7}{8} - \frac{1}{4}
+\]"
+E066,"\[
+\frac{\sin x}{x}
+\]","\[
+\frac{\sin x}{x}
+\]"
+E067,"\[
+\frac{\Delta y}{\Delta x}
+\]","\[
+\frac{\Delta y}{\Delta x}
+\]"
+E068,"\[
+\frac{x}{2} + \frac{x}{3} = 5
+\]","\[
+\frac{x}{2} + \frac{x}{3} = 5
+\]"
+E069,$$\frac { 1 } { 2 } m v ^ { 2 }$$,$$\frac { 1 } { 2 } m v ^ { 2 }$$
+E070,"\[
+\frac{a_1}{a_2}
+\]","\[
+\frac{a_1}{a_2}
+\]"
+E071,$$\frac { 2 \pi } { 3 6 0 }$$,$$\frac { 2 \pi } { 3 6 0 }$$
+E072,$$\frac { 9 1 9 2 } { r ^ { 2 } }$$,$$\frac { 9 1 9 2 } { r ^ { 2 } }$$
+E073,"\[
+\frac{x - 3}{4} = \frac{x + 1}{2}
+\]","\[
+\frac{x - 3}{4} = \frac{x + 1}{2}
+\]"
+E074,$$\frac { 5 } { x + 2 }$$,$$\frac { 5 } { x + 2 }$$
+E075,$$\frac { u - v } { t }$$,$$\frac { u - v } { t }$$
+E076,$$\frac { e ^ { x } + e ^ { - x } } { 2 }$$,$$\frac { e ^ { x } + e ^ { - x } } { 2 }$$
+E077,"\[
+\frac{\lambda}{\mu}
+\]","\[
+\frac{\lambda}{\mu}
+\]"
+E078,$$\frac { 1 - x ^ { 2 } } { 1 + x ^ { 2 } }$$,$$\frac { 1 - x ^ { 2 } } { 1 + x ^ { 2 } }$$
+E079,"\[
+\frac{12}{18} = \frac{2}{3}
+\]","\[
+\frac{12}{18} = \frac{2}{3}
+\]"
+E080,$$\frac { a b } { c }$$,$$\frac { a b } { c }$$
+E081,$$\frac { 1 } { 1 + \frac { 1 } { x } }$$,$$\frac { 1 } { 1 + \frac { 1 } { x } }$$
+E082,"\[
+\frac{a}{b} \div \frac{c}{d}
+\]","\[
+\frac{a}{b} \div \frac{c}{d}
+\]"
+E083,$$\frac { x } { y } \frac { z } { 2 }$$,$$\frac { x } { y } \frac { z } { 2 }$$
+E084,$$1 + \frac{1}{1 + \frac{1}{1 + \frac{1}{2}}}$$,$$1 + \frac{1}{1 + \frac{1}{1 + \frac{1}{2}}}$$
+E085,$$\frac { 1 } { \frac { 1 } { a } + \frac { 1 } { b } }$$,$$\frac { 1 } { \frac { 1 } { a } + \frac { 1 } { b } }$$
+E086,"\[
+\frac{1}{2} + \frac{1}{3} = \frac{3}{6} + \frac{2}{6} = \frac{5}{6}
+\]","\[
+\frac{1}{2} + \frac{1}{3} = \frac{3}{6} + \frac{2}{6} = \frac{5}{6}
+\]"
+E087,$$\frac { a } { b + \frac { c } { d } }$$,$$\frac { a } { b + \frac { c } { d } }$$
+E088,$$\frac { 1 } { \frac { x + 1 } { x - 1 } }$$,$$\frac { 1 } { \frac { x + 1 } { x - 1 } }$$
+E089,"\[
+\frac{x-1}{2} \div \frac{x}{2} + 1
+\]","\[
+\frac{x-1}{2} \div \frac{x}{2} + 1
+\]"
+E090,$$2 + \frac{3}{\frac{4}{4} + \frac{5}{6}}$$,$$2 + \frac{3}{\frac{4}{4} + \frac{5}{6}}$$
+E091,"\[
+\frac{dy}{dx} = \frac{1}{2}
+\]","\[
+\frac{dy}{dx} = \frac{1}{2}
+\]"
+E092,"\[
+\frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac","\[
+\frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac{1}{1 - \frac"
+E093,"\[
+\frac{p}{q} = \frac{p}{2} \frac{1}{a} \frac{1}{2}
+\]","\[
+\frac{p}{q} = \frac{p}{2} \frac{1}{a} \frac{1}{2}
+\]"
+E094,$$\frac { 3 } { \frac { x } { y } + 1 }$$,$$\frac { 3 } { \frac { x } { y } + 1 }$$
+E095,"\[
+\frac{1}{x} - \frac{1}{y} = \frac{y - x}{xy}
+\]","\[
+\frac{1}{x} - \frac{1}{y} = \frac{y - x}{xy}
+\]"
+E096,\sqrt{2},\sqrt{2}
+E097,\sqrt{x^2 + y^2},\sqrt{x^2 + y^2}
+E098,\sqrt{a^2 + b^2} = c,\sqrt{a^2 + b^2} = c
+E099,\[\sqrt{3} \times \sqrt{12} = 6\],\[\sqrt{3} \times \sqrt{12} = 6\]
+E100,"\[
+\frac{3}{\sqrt{27}} = 3
+\]","\[
+\frac{3}{\sqrt{27}} = 3
+\]"
+E101,$$x = \sqrt { \frac { 2 h } { g } }$$,$$x = \sqrt { \frac { 2 h } { g } }$$
+E102,\sqrt{1 - x^2},\sqrt{1 - x^2}
+E103,"\[
+\sqrt{b^2 - 4ac}
+\]","\[
+\sqrt{b^2 - 4ac}
+\]"
+E104,$$- b \pm \sqrt { b ^ { 2 } - 4 a c }$$,$$- b \pm \sqrt { b ^ { 2 } - 4 a c }$$
+E105,"\[
+\sqrt{\sqrt{x} + 1}
+\]","\[
+\sqrt{\sqrt{x} + 1}
+\]"
+E106,"\[
+\sqrt[n]{a^n} = a
+\]","\[
+\sqrt[n]{a^n} = a
+\]"
+E107,\[\sqrt{x + 5} = 7\],\[\sqrt{x + 5} = 7\]
+E108,$$2 \sqrt { 1 8 } = 6 \sqrt { 2 }$$,$$2 \sqrt { 1 8 } = 6 \sqrt { 2 }$$
+E109,$$\sqrt { \frac { a } { b } }$$,$$\sqrt { \frac { a } { b } }$$
+E110,"\[
+\sqrt{x_1^2 + x_2^2}
+\]","\[
+\sqrt{x_1^2 + x_2^2}
+\]"
+E111,\[\sqrt{5} + \sqrt{20}\],\[\sqrt{5} + \sqrt{20}\]
+E112,$$d = \sqrt { ( x _ { 2 } - x _ { 1 } ) ^ { 2 } + ( y _ { 2 } - y _ { 1 } ) ^ { 2 } }$$,$$d = \sqrt { ( x _ { 2 } - x _ { 1 } ) ^ { 2 } + ( y _ { 2 } - y _ { 1 } ) ^ { 2 } }$$
+E113,$$\sqrt { 1 6 } = 2$$,$$\sqrt { 1 6 } = 2$$
+E114,\sqrt{2\pi},\sqrt{2\pi}
+E115,\[\sqrt{x} \geq 0\],\[\sqrt{x} \geq 0\]
+E116,"$$\int x^2 \, dx$$","$$\int x^2 \, dx$$"
+E117,$$\int _ { 0 } ^ { 1 } x d x$$,$$\int _ { 0 } ^ { 1 } x d x$$
+E118,$$\int _ { a } ^ { b } f ( x ) d x$$,$$\int _ { a } ^ { b } f ( x ) d x$$
+E119,$$\int e ^ { x } d x = e ^ { x } + c$$,$$\int e ^ { x } d x = e ^ { x } + c$$
+E120,"$$\int _ { 0 } ^ { \pi } \sin x \, d x = 2$$","$$\int _ { 0 } ^ { \pi } \sin x \, d x = 2$$"
+E121,"\[
+\int \frac{1}{x} \, dx = \ln x + C
+\]","\[
+\int \frac{1}{x} \, dx = \ln x + C
+\]"
+E122,"\[
+\int x^3 \, dx = 0
+\]","\[
+\int x^3 \, dx = 0
+\]"
+E123,$$\int _ { 0 } ^ { \infty } e ^ { - x } d x = 1$$,$$\int _ { 0 } ^ { \infty } e ^ { - x } d x = 1$$
+E124,"\[
+\int (2x + 1) \, dx
+\]","\[
+\int (2x + 1) \, dx
+\]"
+E125,$$\int _ { 0 } ^ { 2 } ( x ^ { 2 } + 1 ) d x$$,$$\int _ { 0 } ^ { 2 } ( x ^ { 2 } + 1 ) d x$$
+E126,$$\int e ^ { - x } \frac { 1 } { x } d x$$,$$\int e ^ { - x } \frac { 1 } { x } d x$$
+E127,"$$\int _ { D } f ( x , y ) d A$$","$$\int _ { D } f ( x , y ) d A$$"
+E128,"$$\oint F \, d r$$","$$\oint F \, d r$$"
+E129,$$\int _ { 0 } ^ { t } v ( s ) d s = x ( + )$$,$$\int _ { 0 } ^ { t } v ( s ) d s = x ( + )$$
+E130,"\[
+\int \sqrt{x} \, dx = \frac{2}{3} x^{\frac{3}{2}} + C
+\]","\[
+\int \sqrt{x} \, dx = \frac{2}{3} x^{\frac{3}{2}} + C
+\]"
+E131,"\[
+\int_{a}^{b} f'(x) \, dx = f(b) - f(a)
+\]","\[
+\int_{a}^{b} f'(x) \, dx = f(b) - f(a)
+\]"
+E132,$$\int _ { 0 } ^ { 1 } \frac { d x } { 1 + x ^ { 2 } }$$,$$\int _ { 0 } ^ { 1 } \frac { d x } { 1 + x ^ { 2 } }$$
+E133,$$\int u d v = u v - \int v d u$$,$$\int u d v = u v - \int v d u$$
+E134,$$\int _ { 0 } ^ { 2 \pi } \cos ^ { 2 } \theta d \theta$$,$$\int _ { 0 } ^ { 2 \pi } \cos ^ { 2 } \theta d \theta$$
+E135,$$\int _ { x _ { 0 } } ^ { x _ { 1 } } g ( x ) d x$$,$$\int _ { x _ { 0 } } ^ { x _ { 1 } } g ( x ) d x$$
+E136,"\[
+\sum_{i=1}^{n} i = \frac{n(n+1)}{2}
+\]","\[
+\sum_{i=1}^{n} i = \frac{n(n+1)}{2}
+\]"
+E137,$$\sum _ { k = 0 } ^ { \infty } x ^ { k }$$,$$\sum _ { k = 0 } ^ { \infty } x ^ { k }$$
+E138,"\[
+\frac{1}{n} = \frac{1}{n^2}
+\]","\[
+\frac{1}{n} = \frac{1}{n^2}
+\]"
+E139,$$n \prod _ { i = 1 } ^ { n } a _ { i }$$,$$n \prod _ { i = 1 } ^ { n } a _ { i }$$
+E140,"\[
+\sum_{i=1}^{m} x_i y_i
+\]","\[
+\sum_{i=1}^{m} x_i y_i
+\]"
+E141,"\[
+\frac{1}{2} \left( \frac{1}{2} \right)^j
+\]","\[
+\frac{1}{2} \left( \frac{1}{2} \right)^j
+\]"
+E142,$$\operatorname* { l i m } _ { x \to 0 } \frac { \sin x } { x } = 1$$,$$\operatorname* { l i m } _ { x \to 0 } \frac { \sin x } { x } = 1$$
+E143,\[\lim_{{n \to \infty}} \frac{1}{n} = 0\],\[\lim_{{n \to \infty}} \frac{1}{n} = 0\]
+E144,$$\sum _ { k = 1 } ^ { n } k ^ { 3 }$$,$$\sum _ { k = 1 } ^ { n } k ^ { 3 }$$
+E145,"\[
+\frac{1}{n} \sum_{i=1}^{n} x_i
+\]","\[
+\frac{1}{n} \sum_{i=1}^{n} x_i
+\]"
+E146,$$\frac { 5 } { \pi } \int _ { 1 } ^ { k } k = 1 2 0$$,$$\frac { 5 } { \pi } \int _ { 1 } ^ { k } k = 1 2 0$$
+E147,$$\sum _ { n = 0 } ^ { \infty } \frac { x ^ { n } } { n ! }$$,$$\sum _ { n = 0 } ^ { \infty } \frac { x ^ { n } } { n ! }$$
+E148,"\[
+\lim_{{x \to \infty}} (1 + \frac{1}{x})^x
+\]","\[
+\lim_{{x \to \infty}} (1 + \frac{1}{x})^x
+\]"
+E149,"\[
+\begin{array}{ccc}
+\text{E} & \text{W} & \text{i} \\
+\text{i} & \text{E} & \text{s}
+\end{array}
+\]","\[
+\begin{array}{ccc}
+\text{E} & \text{W} & \text{i} \\
+\text{i} & \text{E} & \text{s}
+\end{array}
+\]"
+E150,"\[
+\sum_{t=1}^{T} \gamma_t^{t} r_t^{t}
+\]","\[
+\sum_{t=1}^{T} \gamma_t^{t} r_t^{t}
+\]"
+E151,$$n \sum _ { i = 1 } ^ { n } a _ { i }$$,$$n \sum _ { i = 1 } ^ { n } a _ { i }$$
+E152,$$\sum _ { k = 1 } ^ { 8 } \frac { 1 } { k ^ { 2 } } = \frac { \pi ^ { 2 } } { 6 }$$,$$\sum _ { k = 1 } ^ { 8 } \frac { 1 } { k ^ { 2 } } = \frac { \pi ^ { 2 } } { 6 }$$
+E153,"\[
+\lim_{h \to 0} \frac{f(x + h) - f(x)}{h}
+\]","\[
+\lim_{h \to 0} \frac{f(x + h) - f(x)}{h}
+\]"
+E154,$$4 \text{ B}_i$$,$$4 \text{ B}_i$$
+E155,"\[
+\sum_{a} \sum_{b} p(a, b)
+\]","\[
+\sum_{a} \sum_{b} p(a, b)
+\]"
+E156,"\[
+\begin{pmatrix}
+1 & 3 \\
+3 & 4
+\end{pmatrix}
+\]","\[
+\begin{pmatrix}
+1 & 3 \\
+3 & 4
+\end{pmatrix}
+\]"
+E157,"\[
+\left( \begin{array} { c } { 1 } \\ { 0 } \\ { 0 } \end{array} \right)
+\]","\[
+\left( \begin{array} { c } { 1 } \\ { 0 } \\ { 0 } \end{array} \right)
+\]"
+E158,$$\left[ \begin{array} { c c } { { a } } & { { b } } \\ { { c } } & { { d } } \end{array} \right]$$,$$\left[ \begin{array} { c c } { { a } } & { { b } } \\ { { c } } & { { d } } \end{array} \right]$$
+E159,$$\frac { 2 } { 5 } \frac { 1 } { 3 } 1 = 1$$,$$\frac { 2 } { 5 } \frac { 1 } { 3 } 1 = 1$$
+E160,\((x \times y)\),\((x \times y)\)
+E161,"\[
+\begin{pmatrix}
+1 & 2 & 3 \\
+4 & 5 & 6
+\end{pmatrix}
+\]","\[
+\begin{pmatrix}
+1 & 2 & 3 \\
+4 & 5 & 6
+\end{pmatrix}
+\]"
+E162,\[ A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \],\[ A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \]
+E163,$$\left[ \begin{array} { c c } { { a _ { 1 1 } } } & { { a _ { 1 2 } } } \\ { { a _ { 2 1 } } } & { { a _ { 2 2 } } } \end{array} \right]$$,$$\left[ \begin{array} { c c } { { a _ { 1 1 } } } & { { a _ { 1 2 } } } \\ { { a _ { 2 1 } } } & { { a _ { 2 2 } } } \end{array} \right]$$
+E164,"\[
+\begin{pmatrix}
+2 & 0 \\
+0 & 3
+\end{pmatrix}
+\begin{pmatrix}
+x \\
+y
+\end{pmatrix}
+\]","\[
+\begin{pmatrix}
+2 & 0 \\
+0 & 3
+\end{pmatrix}
+\begin{pmatrix}
+x \\
+y
+\end{pmatrix}
+\]"
+E165,\{ x | x > 0 \},\{ x | x > 0 \}
+E166,"\[ [a, b) \]","\[ [a, b) \]"
+E167,"$$( a , b ) \cup [ c , d ]$$","$$( a , b ) \cup [ c , d ]$$"
+E168,"\[\{1, 2, 3\}\]","\[\{1, 2, 3\}\]"
+E169,"\[
+\begin{pmatrix}
+5 & -1 \\
+2 & 7
+\end{pmatrix}
+\]","\[
+\begin{pmatrix}
+5 & -1 \\
+2 & 7
+\end{pmatrix}
+\]"
+E170,"\langle u, v \rangle","\langle u, v \rangle"
+E171,$$\left[ x \right]$$,$$\left[ x \right]$$
+E172,$$| x - 3 | < 2$$,$$| x - 3 | < 2$$
+E173,$$\| v \| = \sqrt { v _ { 1 } ^ { 2 } + v _ { 2 } ^ { 2 } }$$,$$\| v \| = \sqrt { v _ { 1 } ^ { 2 } + v _ { 2 } ^ { 2 } }$$
+E174,$$\left[ \begin{array} { l l } { 1 } & { 2 } \\ { 2 } & { 3 } \end{array} \right]$$,$$\left[ \begin{array} { l l } { 1 } & { 2 } \\ { 2 } & { 3 } \end{array} \right]$$
+E175,"\[
+\left[ \frac{m}{2} \right]
+\]","\[
+\left[ \frac{m}{2} \right]
+\]"
+E176,\[\alpha + \beta = \gamma\],\[\alpha + \beta = \gamma\]
+E177,"\[
+\Delta \cdot F = 0
+\]","\[
+\Delta \cdot F = 0
+\]"
+E178,"\[
+\begin{array}{c}
+A x E R \\
+\end{array}
+\]","\[
+\begin{array}{c}
+A x E R \\
+\end{array}
+\]"
+E179,\[\exists n \in \mathbb{N}\],\[\exists n \in \mathbb{N}\]
+E180,"$$A \, C \, B$$","$$A \, C \, B$$"
+E181,"\begin{equation}
+A \cup B = B \cup A
+\end{equation}","\begin{equation}
+A \cup B = B \cup A
+\end{equation}"
+E182,\[ y = wx + b \],\[ y = wx + b \]
+E183,$$\vec { v } = \vec { a } + \vec { b }$$,$$\vec { v } = \vec { a } + \vec { b }$$
+E184,"\[
+\frac{\partial^2 u}{\partial t^2}
+\]","\[
+\frac{\partial^2 u}{\partial t^2}
+\]"
+E185,$$f : A \to B$$,$$f : A \to B$$
+E186,$$x \mapsto x ^ { 2 }$$,$$x \mapsto x ^ { 2 }$$
+E187,"\[
+\omega = 2\pi f
+\]","\[
+\omega = 2\pi f
+\]"
+E188,"\[
+\Delta E = mc^2
+\]","\[
+\Delta E = mc^2
+\]"
+E189,\[ P \implies Q \],\[ P \implies Q \]
+E190,\[ p \leftrightarrow q \],\[ p \leftrightarrow q \]
+E191,$$\mu \pm \infty$$,$$\mu \pm \infty$$
+E192,$$\epsilon \longrightarrow 0$$,$$\epsilon \longrightarrow 0$$
+E193,\[\overline{AB}\],\[\overline{AB}\]
+E194,"\[
+\theta = \frac{s}{r}
+\]","\[
+\theta = \frac{s}{r}
+\]"
+E195,"\[
+\phi(x) = \frac{1}{\sqrt{2\pi}} e^{-\frac{x^2}{2}}
+\]","\[
+\phi(x) = \frac{1}{\sqrt{2\pi}} e^{-\frac{x^2}{2}}
+\]"
+E196,$$A \cap B = \phi$$,$$A \cap B = \phi$$
+E197,\[\hat{x} = x - \mu\],\[\hat{x} = x - \mu\]
+E198,"\[
+x = \frac{dx}{dt}
+\]","\[
+x = \frac{dx}{dt}
+\]"
+E199,"\[
+\lambda_1 \neq \lambda_2
+\]","\[
+\lambda_1 \neq \lambda_2
+\]"
+E200,"$$x \in ( 0 , 1 ) \Rightarrow x ^ { 2 } < x$$","$$x \in ( 0 , 1 ) \Rightarrow x ^ { 2 } < x$$"
