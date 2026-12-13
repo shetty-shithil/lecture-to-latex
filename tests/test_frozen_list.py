@@ -95,12 +95,10 @@ def test_manifest_check_catches_bad_rows(rows):
     full = [_manifest_row(e, i) for i, e in enumerate(rows[:3])]
     full[0]["writer_id"] = "W9"
     full[1]["ground_truth"] = "x+y"                 # not on the frozen list
-    full[2]["lighting"] = ""
     full.append(dict(full[2]))                      # duplicate image_id
     text = "\n".join(ts.check_manifest(full, rows[:3], TOK))
     assert "bad writer_id" in text
     assert "not on the frozen list" in text
-    assert "empty lighting" in text
     assert "duplicate image_id" in text
 
 
@@ -125,11 +123,7 @@ def test_starter_manifest_one_row_per_expression(rows):
     assert list(full[0]) == ts.MANIFEST_COLUMNS
     mine = ts.make_starter_manifest(rows, "W4")
     assert len(mine) == 50 and {r["writer_id"] for r in mine} == {"W4"}
-    # empty lighting/angle are reported until the photographer fills them in
-    problems = ts.check_manifest(full, rows, TOK)
-    assert problems and all("empty" in p for p in problems)
-    for r in full:
-        r["lighting"], r["camera_angle"] = "normal", "top_down"
+    # lighting and camera angle are optional notes: empty is fine
     assert ts.check_manifest(full, rows, TOK) == []
 
 

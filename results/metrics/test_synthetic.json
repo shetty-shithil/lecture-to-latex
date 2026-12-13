@@ -1,0 +1,114 @@
+{
+  "name": "test_synthetic",
+  "n_photos": 200,
+  "n_empty_predictions": 0,
+  "overall": {
+    "n": 200,
+    "ned": 0.4492698902339669,
+    "exact_match": 0.085
+  },
+  "breakdowns": {
+    "writer_id": {
+      "W1": {
+        "n": 50,
+        "ned": 0.3850588328204805,
+        "exact_match": 0.12
+      },
+      "W2": {
+        "n": 50,
+        "ned": 0.4314850056845476,
+        "exact_match": 0.08
+      },
+      "W3": {
+        "n": 50,
+        "ned": 0.5002046444896115,
+        "exact_match": 0.06
+      },
+      "W4": {
+        "n": 50,
+        "ned": 0.48033107794122815,
+        "exact_match": 0.08
+      }
+    },
+    "expression_type": {
+      "fraction": {
+        "n": 30,
+        "ned": 0.2566980668549663,
+        "exact_match": 0.06666666666666667
+      },
+      "integral": {
+        "n": 20,
+        "ned": 0.5050783780087408,
+        "exact_match": 0.1
+      },
+      "linear": {
+        "n": 20,
+        "ned": 0.7040308984045522,
+        "exact_match": 0.0
+      },
+      "matrix_bracket": {
+        "n": 20,
+        "ned": 0.5641019271114568,
+        "exact_match": 0.1
+      },
+      "nested_fraction": {
+        "n": 15,
+        "ned": 0.285198725989528,
+        "exact_match": 0.06666666666666667
+      },
+      "script": {
+        "n": 30,
+        "ned": 0.2857293659842679,
+        "exact_match": 0.13333333333333333
+      },
+      "sqrt": {
+        "n": 20,
+        "ned": 0.3704517051575875,
+        "exact_match": 0.25
+      },
+      "sum_limit": {
+        "n": 20,
+        "ned": 0.48637673381867785,
+        "exact_match": 0.05
+      },
+      "symbols": {
+        "n": 25,
+        "ned": 0.6680952528701255,
+        "exact_match": 0.0
+      }
+    },
+    "length_bucket": {
+      "1-10": {
+        "n": 77,
+        "ned": 0.5152479340293461,
+        "exact_match": 0.11688311688311688
+      },
+      "11-20": {
+        "n": 88,
+        "ned": 0.4043749190804072,
+        "exact_match": 0.06818181818181818
+      },
+      "21-40": {
+        "n": 35,
+        "ned": 0.4169969784987974,
+        "exact_match": 0.05714285714285714
+      }
+    }
+  },
+  "headline": "as_is",
+  "checkpoint": {
+    "file": "checkpoints/icrn/ckpt_icrn/synthetic/best_model.pth",
+    "sha256": "eb9de3681dc7bfd63208954d71c417a3b368ddc797fd7cdd383c7a647c870c72",
+    "run_name": "synthetic_pretrain",
+    "validation_metrics": {
+      "epoch": 5,
+      "type": "epoch",
+      "step": 11232,
+      "train_loss": 1.0441207424379313,
+      "val_loss": 1.1880723138755234,
+      "val_token_acc": 0.7220852412821416
+    },
+    "device": "mps"
+  },
+  "no_ink_found": []
+}

@@ -59,10 +59,13 @@ def _done_ids(out_csv: Path) -> set:
 
 def run_baseline(manifest: Sequence[Dict[str, str]], photos_dir, generate_fn: GenerateFn,
                  out_csv, preprocessed_dir, height: int = DEFAULT_HEIGHT,
-                 prompt: str = PROMPT) -> int:
+                 prompt: str = PROMPT, original_max_side: Optional[int] = None) -> int:
     """Run ``generate_fn`` over the manifest; returns the number of photos processed now.
 
-    ``generate_fn(image_path, prompt)`` is injected so the loop is testable without a model."""
+    ``generate_fn(image_path, prompt)`` is injected so the loop is testable without a model.
+
+    With ``original_max_side`` the model sees the original photo (upright, shrunk so its longest side
+    is at most that many pixels) instead of the preprocessed image."""
     photos_dir, out_csv, preprocessed_dir = Path(photos_dir), Path(out_csv), Path(preprocessed_dir)
     out_csv.parent.mkdir(parents=True, exist_ok=True)
     done = _done_ids(out_csv)
@@ -76,14 +79,26 @@ def run_baseline(manifest: Sequence[Dict[str, str]], photos_dir, generate_fn: Ge
             image_id = row["image_id"]
             if image_id in done:
                 continue
-            result = preprocess_photo(find_image(photos_dir, image_id), height=height)
             png = preprocessed_dir / f"{Path(image_id).stem}.png"
-            save_preprocessed(result, png)
+            if original_max_side:
+                _save_original(find_image(photos_dir, image_id), png, original_max_side)
+            else:
+                save_preprocessed(preprocess_photo(find_image(photos_dir, image_id), height=height), png)
             raw = generate_fn(str(png), prompt)
             writer.writerow({"image_id": image_id, "prediction": clean_output(raw), "raw_output": raw})
             f.flush()
             processed += 1
     return processed
+
+
+def _save_original(source, png: Path, max_side: int) -> None:
+    from PIL import Image, ImageOps
+    img = ImageOps.exif_transpose(Image.open(source)).convert("RGB")
+    scale = max_side / max(img.size)
+    if scale < 1:
+        img = img.resize((round(img.width * scale), round(img.height * scale)), Image.LANCZOS)
+    png.parent.mkdir(parents=True, exist_ok=True)
+    img.save(png)
 
 
 def make_transformers_generate_fn(model_id: str, device: Optional[str] = None,
@@ -125,12 +140,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--height", type=int, default=DEFAULT_HEIGHT)
     ap.add_argument("--device")
     ap.add_argument("--max-new-tokens", type=int, default=256)
+    ap.add_argument("--original-max-side", type=int,
+                    help="give the model the original photo, shrunk to this longest side, instead of "
+                         "the preprocessed image")
     args = ap.parse_args(argv)
 
     with open(args.manifest, newline="", encoding="utf-8") as f:
         manifest: List[Dict[str, str]] = list(csv.DictReader(f))
     generate = make_transformers_generate_fn(args.model_id, args.device, args.max_new_tokens)
-    n = run_baseline(manifest, args.photos_dir, generate, args.out, args.preprocessed_dir, args.height)
+    n = run_baseline(manifest, args.photos_dir, generate, args.out, args.preprocessed_dir, args.height,
+                      original_max_side=args.original_max_side)
     print(f"processed {n} photos -> {args.out}")
     return 0
 

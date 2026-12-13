@@ -73,6 +73,30 @@ def test_preprocess_draws_strokes_like_the_training_renderer(photo):
     assert 4 <= rows[0] <= 10 and 117 <= rows[-1] <= 123         # same border as training
 
 
+def test_preprocess_ignores_a_mark_in_the_corner():
+    clean = _cross(7)
+    marked = clean.copy()
+    ImageDraw.Draw(marked).line([(2, 440), (2, 499)], fill=20, width=6)   # shadow sliver at the edge
+    a, b = preprocess_photo(clean).image, preprocess_photo(marked).image
+    assert a.shape == b.shape and torch.allclose(a, b, atol=0.05)
+
+
+def test_preprocess_ignores_a_far_speck_but_keeps_a_near_dot():
+    clean = preprocess_photo(_cross(7))
+    far = _cross(7)
+    ImageDraw.Draw(far).ellipse([60, 460, 66, 466], fill=20)
+    assert preprocess_photo(far).image.shape == clean.image.shape
+    near = _cross(7)
+    ImageDraw.Draw(near).ellipse([420, 240, 430, 250], fill=20)           # a dot just after the sign
+    assert preprocess_photo(near).width > clean.width
+
+
+def test_preprocess_keeps_writing_that_touches_the_edge():
+    img = _cross(7)
+    ImageDraw.Draw(img).line([(0, 250), (60, 250)], fill=20, width=7)     # a minus sign at the edge, same line
+    assert preprocess_photo(img).width > 1.5 * preprocess_photo(_cross(7)).width
+
+
 def test_thinning_keeps_dots():
     from src.app.preprocess import _thin
     for diameter in range(1, 30):

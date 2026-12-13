@@ -7,6 +7,7 @@ Inputs
 Outputs (under ``--out``, default ``results/``; not committed)
 - ``metrics/<name>.json``                overall + per-field breakdowns
 - ``predictions/<name>_scored.csv``      one row per photo with NED, exact, length bucket
+- ``metrics/<name>_by_expression_type.csv``  right / wrong counts per expression type, with the photo ids
 
 Run::
 
@@ -61,7 +62,8 @@ def evaluate_rows(rows: Sequence[Dict[str, str]],
     scored = score_rows(rows)
     return {
         "overall": summarize(scored),
-        "breakdowns": {f: breakdown(scored, f) for f in BREAKDOWN_FIELDS if f in scored[0]},
+        "breakdowns": {f: breakdown(scored, f) for f in BREAKDOWN_FIELDS
+                       if f in scored[0] and any(str(r[f]).strip() for r in scored)},
         "scored_rows": scored,
     }
 
@@ -86,6 +88,29 @@ def evaluate_model(manifest: Sequence[Dict[str, str]], predictions: Sequence[Dic
     return report
 
 
+def type_table(scored: Sequence[Dict], field: str = "expression_type") -> List[Dict]:
+    """Right and wrong counts per expression type, plus a total row. "Right" means an exact match."""
+    groups: Dict[str, List[Dict]] = {}
+    for r in scored:
+        groups.setdefault(str(r[field]), []).append(r)
+
+    def row(name: str, items: Sequence[Dict]) -> Dict:
+        right = [r["image_id"] for r in items if r["exact"]]
+        wrong = [r["image_id"] for r in items if not r["exact"]]
+        return {field: name, "n": len(items), "correct": len(right), "wrong": len(wrong),
+                "exact_match": len(right) / len(items), "ned": sum(r["ned"] for r in items) / len(items),
+                "correct_ids": " ".join(right), "wrong_ids": " ".join(wrong)}
+    return [row(k, groups[k]) for k in sorted(groups)] + [row("all", list(scored))]
+
+
+def format_type_table(table: Sequence[Dict], field: str = "expression_type") -> str:
+    lines = [f"{'type':<18}{'photos':>7}{'right':>7}{'wrong':>7}{'exact':>8}{'NED':>8}"]
+    for r in table:
+        lines.append(f"{r[field]:<18}{r['n']:>7}{r['correct']:>7}{r['wrong']:>7}"
+                     f"{r['exact_match']:>8.1%}{r['ned']:>8.3f}")
+    return "\n".join(lines)
+
+
 def write_report(report: Dict, out_dir) -> Dict[str, Path]:
     """Write the JSON metrics and the per-photo CSV; returns the paths."""
     out = Path(out_dir)
@@ -106,7 +131,16 @@ def write_report(report: Dict, out_dir) -> Dict[str, Path]:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-    return {"metrics": metrics_path, "scored": scored_path}
+    paths = {"metrics": metrics_path, "scored": scored_path}
+    if "expression_type" in rows[0]:
+        table = type_table(rows)
+        type_path = out / "metrics" / f"{report['name']}_by_expression_type.csv"
+        with open(type_path, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(table[0]))
+            w.writeheader()
+            w.writerows(table)
+        paths["by_expression_type"] = type_path
+    return paths
 
 
 def format_summary(report: Dict) -> str:
@@ -117,6 +151,8 @@ def format_summary(report: Dict) -> str:
         lines += [line("raw", report["raw"]["overall"]), line("normalized", report["normalized"]["overall"])]
     else:
         lines.append(line("overall", report["overall"]))
+    if report["scored_rows"] and "expression_type" in report["scored_rows"][0]:
+        lines += ["", format_type_table(type_table(report["scored_rows"]))]
     if report["n_empty_predictions"]:
         lines.append(f"warning: {report['n_empty_predictions']} empty predictions")
     return "\n".join(lines)

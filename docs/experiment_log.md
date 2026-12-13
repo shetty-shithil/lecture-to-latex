@@ -16,12 +16,21 @@ Test results are in section 5.
   - Exact match: share of photos whose token sequence equals the label.
   - Breakdowns by writer, lighting, camera angle, expression type and ground-truth length bucket
     (1-10, 11-20, 21-40, >40 tokens).
+  - Per expression type: photos, right (exact match), wrong, exact-match rate and NED, with the ids of the
+    right and wrong photos (`metrics/<name>_by_expression_type.csv`, also printed after each run).
 - **Normalization:** conservative. Strings are only tokenized (spacing is ignored); structure is never
   rewritten. External models additionally pass through the fixed rewrite rules in
-  `src/evaluation/normalize.py`, and both raw and normalized scores are reported.
+  `src/evaluation/normalize.py`, and both raw and normalized scores are reported. The rules were extended
+  (document wrapper, `array` as `matrix`, `\operatorname*`, whole-cell braces, `\bigtriangledown`) using
+  development-photo outputs only, before any test photo was run; they change notation, never symbols.
+- **Lighting and camera angle** in the manifest are optional notes. The model does not use them; they only
+  add report breakdowns when filled in.
 - **Same preprocessing for every model:** `src/app/preprocess.py` (EXIF rotation, grayscale, lighting
   flattening, ink/paper separation, crop to ink, redraw in the training renderer's style, height 128).
   Qwen sees the preprocessed PNG, not the original.
+- **Significance** (`src/evaluation/significance.py`): paired over the same photos. Exact match by the exact
+  McNemar test; error (NED) by a paired bootstrap interval (10,000 resamples) and the Wilcoxon signed-rank
+  test; Holm correction over the fixed list of comparisons in the code. Each model also gets a 95% interval.
 - **One command per checkpoint** (predict, score, error analysis, plots):
   `python -m src.evaluation.run_model --checkpoint <best_model.pth> --manifest <manifest.csv> --photos-dir <dir> --name <name>`
 
@@ -62,9 +71,19 @@ MathWriting; the filter removes those training samples rather than the test item
   `src/data/inkml.py:render_ink` (border, pen width, width cap 1024).
 - **Checked:** unit tests compare the output with `render_ink` for thin, thick, faint and high-resolution
   drawings of a plus sign.
-- **Not checked:** recognition accuracy on any handwritten photo. Do this on development photos
-  (below) before preprocessing is frozen.
-- **Known limit:** ruled or grid lines that survive the threshold are treated as ink.
+- **Stress test on simulated photos** (made from validation images): fewer errors than the first version
+  for uneven grey paper, faint pencil, a hard shadow, a 5 degree tilt and a visible desk edge.
+- **Known limits:** dark ruled or grid lines are treated as ink and break recognition; a desk edge in the
+  frame also raises errors a lot. Photos are therefore taken on **plain white paper, with only paper in
+  the frame**, and the results apply to that setting only.
+- **Development photos (30 real ones, 2026-12-08):** corner shadows and isolated specks were being read
+  as ink, shrinking the writing. Preprocessing now drops edge marks that are off the writing line and
+  tiny far-off specks (before any test photo existed).
+- **Still failing on development photos:** sideways writing, a large dark object in the frame, faint thin
+  ink, and very thick marker strokes that blur together.
+
+**Preprocessing frozen 2026-12-11.** `src/app/preprocess.py` (sha256 starts `5bc96c2a0e54e8fa`) is used unchanged for
+every model on the test photos. Later fixes to it are not allowed once test results exist.
 
 ## 4. Qwen baseline notes
 

@@ -1,0 +1,511 @@
+{
+  "categories": {
+    "all": {
+      "n": 200,
+      "invalid_latex": 1,
+      "exact": 130,
+      "minor_error": 28,
+      "major_error": 17,
+      "structure_error": 25,
+      "exact_share": 0.65,
+      "minor_error_share": 0.14,
+      "major_error_share": 0.085,
+      "structure_error_share": 0.125
+    }
+  },
+  "categories_by_type": {
+    "fraction": {
+      "n": 30,
+      "invalid_latex": 0,
+      "exact": 25,
+      "minor_error": 4,
+      "major_error": 0,
+      "structure_error": 1,
+      "exact_share": 0.8333333333333334,
+      "minor_error_share": 0.13333333333333333,
+      "major_error_share": 0.0,
+      "structure_error_share": 0.03333333333333333
+    },
+    "integral": {
+      "n": 20,
+      "invalid_latex": 0,
+      "exact": 16,
+      "minor_error": 1,
+      "major_error": 1,
+      "structure_error": 2,
+      "exact_share": 0.8,
+      "minor_error_share": 0.05,
+      "major_error_share": 0.05,
+      "structure_error_share": 0.1
+    },
+    "linear": {
+      "n": 20,
+      "invalid_latex": 0,
+      "exact": 8,
+      "minor_error": 6,
+      "major_error": 5,
+      "structure_error": 1,
+      "exact_share": 0.4,
+      "minor_error_share": 0.3,
+      "major_error_share": 0.25,
+      "structure_error_share": 0.05
+    },
+    "matrix_bracket": {
+      "n": 20,
+      "invalid_latex": 0,
+      "exact": 12,
+      "minor_error": 0,
+      "major_error": 5,
+      "structure_error": 3,
+      "exact_share": 0.6,
+      "minor_error_share": 0.0,
+      "major_error_share": 0.25,
+      "structure_error_share": 0.15
+    },
+    "nested_fraction": {
+      "n": 15,
+      "invalid_latex": 0,
+      "exact": 11,
+      "minor_error": 1,
+      "major_error": 1,
+      "structure_error": 2,
+      "exact_share": 0.7333333333333333,
+      "minor_error_share": 0.06666666666666667,
+      "major_error_share": 0.06666666666666667,
+      "structure_error_share": 0.13333333333333333
+    },
+    "script": {
+      "n": 30,
+      "invalid_latex": 0,
+      "exact": 17,
+      "minor_error": 11,
+      "major_error": 0,
+      "structure_error": 2,
+      "exact_share": 0.5666666666666667,
+      "minor_error_share": 0.36666666666666664,
+      "major_error_share": 0.0,
+      "structure_error_share": 0.06666666666666667
+    },
+    "sqrt": {
+      "n": 20,
+      "invalid_latex": 0,
+      "exact": 17,
+      "minor_error": 1,
+      "major_error": 0,
+      "structure_error": 2,
+      "exact_share": 0.85,
+      "minor_error_share": 0.05,
+      "major_error_share": 0.0,
+      "structure_error_share": 0.1
+    },
+    "sum_limit": {
+      "n": 20,
+      "invalid_latex": 1,
+      "exact": 11,
+      "minor_error": 3,
+      "major_error": 0,
+      "structure_error": 6,
+      "exact_share": 0.55,
+      "minor_error_share": 0.15,
+      "major_error_share": 0.0,
+      "structure_error_share": 0.3
+    },
+    "symbols": {
+      "n": 25,
+      "invalid_latex": 0,
+      "exact": 13,
+      "minor_error": 1,
+      "major_error": 5,
+      "structure_error": 6,
+      "exact_share": 0.52,
+      "minor_error_share": 0.04,
+      "major_error_share": 0.2,
+      "structure_error_share": 0.24
+    }
+  },
+  "confusions": {
+    "substitutions": [
+      [
+        [
+          "x",
+          "X"
+        ],
+        5
+      ],
+      [
+        [
+          "w",
+          "W"
+        ],
+        3
+      ],
+      [
+        [
+          "|",
+          "1"
+        ],
+        3
+      ],
+      [
+        [
+          "r",
+          "x"
+        ],
+        2
+      ],
+      [
+        [
+          "=",
+          "\\simeq"
+        ],
+        2
+      ],
+      [
+        [
+          "h",
+          "n"
+        ],
+        2
+      ],
+      [
+        [
+          "\\|",
+          "|"
+        ],
+        2
+      ],
+      [
+        [
+          "v",
+          "V"
+        ],
+        2
+      ],
+      [
+        [
+          "x",
+          "3"
+        ],
+        1
+      ],
+      [
+        [
+          "-",
+          "."
+        ],
+        1
+      ],
+      [
+        [
+          "9",
+          "3"
+        ],
+        1
+      ],
+      [
+        [
+          "1",
+          "i"
+        ],
+        1
+      ],
+      [
+        [
+          "\\div",
+          "="
+        ],
+        1
+      ],
+      [
+        [
+          "\\ne",
+          "\\notin"
+        ],
+        1
+      ],
+      [
+        [
+          "4",
+          "k"
+        ],
+        1
+      ]
+    ],
+    "missed": [
+      [
+        [
+          "}",
+          ""
+        ],
+        6
+      ],
+      [
+        [
+          "{",
+          ""
+        ],
+        5
+      ],
+      [
+        [
+          "-",
+          ""
+        ],
+        3
+      ],
+      [
+        [
+          "=",
+          ""
+        ],
+        2
+      ],
+      [
+        [
+          "1",
+          ""
+        ],
+        2
+      ],
+      [
+        [
+          "2",
+          ""
+        ],
+        2
+      ],
+      [
+        [
+          "\\frac",
+          ""
+        ],
+        2
+      ],
+      [
+        [
+          "5",
+          ""
+        ],
+        1
+      ],
+      [
+        [
+          "6",
+          ""
+        ],
+        1
+      ],
+      [
+        [
+          "\\sqrt",
+          ""
+        ],
+        1
+      ],
+      [
+        [
+          "y",
+          ""
+        ],
+        1
+      ],
+      [
+        [
+          "_",
+          ""
+        ],
+        1
+      ],
+      [
+        [
+          "|",
+          ""
+        ],
+        1
+      ],
+      [
+        [
+          "[",
+          ""
+        ],
+        1
+      ],
+      [
+        [
+          "c",
+          ""
+        ],
+        1
+      ]
+    ],
+    "extra": [
+      [
+        [
+          "",
+          "}"
+        ],
+        23
+      ],
+      [
+        [
+          "",
+          "{"
+        ],
+        21
+      ],
+      [
+        [
+          "",
+          "^"
+        ],
+        15
+      ],
+      [
+        [
+          "",
+          "2"
+        ],
+        12
+      ],
+      [
+        [
+          "",
+          "_"
+        ],
+        6
+      ],
+      [
+        [
+          "",
+          "\\cdot"
+        ],
+        3
+      ],
+      [
+        [
+          "",
+          "\\prime"
+        ],
+        3
+      ],
+      [
+        [
+          "",
+          "n"
+        ],
+        3
+      ],
+      [
+        [
+          "",
+          ","
+        ],
+        2
+      ],
+      [
+        [
+          "",
+          "\\frac"
+        ],
+        2
+      ],
+      [
+        [
+          "",
+          "k"
+        ],
+        2
+      ],
+      [
+        [
+          "",
+          "a"
+        ],
+        2
+      ],
+      [
+        [
+          "",
+          "|"
+        ],
+        2
+      ],
+      [
+        [
+          "",
+          "\\mathbb"
+        ],
+        2
+      ],
+      [
+        [
+          "",
+          "c"
+        ],
+        1
+      ]
+    ]
+  },
+  "confidence": {
+    "n_tokens": 2885,
+    "mean_prob_correct": 0.9768871502635014,
+    "mean_prob_wrong": 0.8072652859244369,
+    "calibration": [
+      {
+        "bin": "0.1-0.2",
+        "n": 5,
+        "mean_confidence": 0.15475399196147918,
+        "accuracy": 0.2
+      },
+      {
+        "bin": "0.2-0.3",
+        "n": 5,
+        "mean_confidence": 0.2491069734096527,
+        "accuracy": 0.4
+      },
+      {
+        "bin": "0.3-0.4",
+        "n": 12,
+        "mean_confidence": 0.35235490401585895,
+        "accuracy": 0.3333333333333333
+      },
+      {
+        "bin": "0.4-0.5",
+        "n": 22,
+        "mean_confidence": 0.4570455849170685,
+        "accuracy": 0.45454545454545453
+      },
+      {
+        "bin": "0.5-0.6",
+        "n": 43,
+        "mean_confidence": 0.5508608346761659,
+        "accuracy": 0.5116279069767442
+      },
+      {
+        "bin": "0.6-0.7",
+        "n": 43,
+        "mean_confidence": 0.655661150466564,
+        "accuracy": 0.7209302325581395
+      },
+      {
+        "bin": "0.7-0.8",
+        "n": 55,
+        "mean_confidence": 0.7545913501219316,
+        "accuracy": 0.6727272727272727
+      },
+      {
+        "bin": "0.8-0.9",
+        "n": 81,
+        "mean_confidence": 0.8551561964882745,
+        "accuracy": 0.7407407407407407
+      },
+      {
+        "bin": "0.9-1.0",
+        "n": 2619,
+        "mean_confidence": 0.9943698031750287,
+        "accuracy": 0.9587628865979382
+      }
+    ],
+    "auroc_min_prob_vs_exact": 0.8802197802197802
+  }
+}

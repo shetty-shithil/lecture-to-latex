@@ -1,0 +1,331 @@
+image_id,prediction,raw_output
+E001,$$3 x + 7 = 2 2$$,$$3 x + 7 = 2 2$$
+E002,$$5 a - 2 b = 1 4$$,$$5 a - 2 b = 1 4$$
+E003,$$1 2 - 4 y = 3 y + 5$$,$$1 2 - 4 y = 3 y + 5$$
+E004,$$2 ( x + 3 ) = 5 x - 9$$,$$2 ( x + 3 ) = 5 x - 9$$
+E005,$$8 m + 3 n - 6 = 0$$,$$8 m + 3 n - 6 = 0$$
+E006,$$4 ( 2 t - 1 ) + 3 = 7 t$$,$$4 ( 2 t - 1 ) + 3 = 7 t$$
+E007,$$x + y + z = 1 0 0$$,$$x + y + z = 1 0 0$$
+E008,$$1 5 \times 4 = 6 0$$,$$1 5 \times 4 = 6 0$$
+E009,$$7 2 \div 9 = 8$$,$$7 2 \div 9 = 8$$
+E010,$$3 . 5 + 2 . 7 5 = 6 . 2 5$$,$$3 . 5 + 2 . 7 5 = 6 . 2 5$$
+E011,$$7 p - 3 q + 2 r = 0$$,$$7 p - 3 q + 2 r = 0$$
+E012,$$( x + 2 ) ( x + 5 ) = 0$$,$$( x + 2 ) ( x + 5 ) = 0$$
+E013,$$5 ( k - 4 ) \leq 3 k + 8$$,$$5 ( k - 4 ) \leq 3 k + 8$$
+E014,$$a \geq 2 b + 1$$,$$a \geq 2 b + 1$$
+E015,$$x \neq y$$,$$x \neq y$$
+E016,$$9 - 3 ( w + 1 ) = w$$,$$9 - 3 ( w + 1 ) = w$$
+E017,$$6 x - 4 > 2 x + 1 0$$,$$6 x - 4 > 2 x + 1 0$$
+E018,"\[
+u + v = w - |
+\]","\[
+u + v = w - |
+\]"
+E019,$$\pm 3 \times 12 = 12$$,$$\pm 3 \times 12 = 12$$
+E020,$$2 x + 5 y \leq 4 0$$,$$2 x + 5 y \leq 4 0$$
+E021,$$x ^ { 2 } + y ^ { 2 } = r ^ { 2 }$$,$$x ^ { 2 } + y ^ { 2 } = r ^ { 2 }$$
+E022,$$a _ { n + 1 } = a _ { n } + d$$,$$a _ { n + 1 } = a _ { n } + d$$
+E023,$$e ^ { - x ^ { 2 } }$$,$$e ^ { - x ^ { 2 } }$$
+E024,"\[
+\begin{pmatrix}
+2 & 1 \\
+0 & 0
+\end{pmatrix}
+\]","\[
+\begin{pmatrix}
+2 & 1 \\
+0 & 0
+\end{pmatrix}
+\]"
+E025,$$( a + b ) ^ { 3 }$$,$$( a + b ) ^ { 3 }$$
+E026,$$2 ^ { n } - 1$$,$$2 ^ { n } - 1$$
+E027,$$a ^ { 2 } + 2 a b + b ^ { 2 } = ( a + b ) ^ { 2 }$$,$$a ^ { 2 } + 2 a b + b ^ { 2 } = ( a + b ) ^ { 2 }$$
+E028,$$x _ { 1 } + x _ { 2 } + x _ { 3 }$$,$$x _ { 1 } + x _ { 2 } + x _ { 3 }$$
+E029,$$y = a x ^ { 2 } + b x + c$$,$$y = a x ^ { 2 } + b x + c$$
+E030,$$T _ { n } = T _ { n - 1 } + n$$,$$T _ { n } = T _ { n - 1 } + n$$
+E031,$$e ^ { i \pi + 1 } = 0$$,$$e ^ { i \pi + 1 } = 0$$
+E032,$$1 0 - 6$$,$$1 0 - 6$$
+E033,$$\begin{array} { l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l,$$\begin{array} { l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l l
+E034,$$A _ { i j } = B _ { j i }$$,$$A _ { i j } = B _ { j i }$$
+E035,$$v ^ { 2 } = u ^ { 2 } + 2 a s$$,$$v ^ { 2 } = u ^ { 2 } + 2 a s$$
+E036,$$\alpha _ { k } \beta ^ { k }$$,$$\alpha _ { k } \beta ^ { k }$$
+E037,$$z ^ { * } = x - i y$$,$$z ^ { * } = x - i y$$
+E038,$$f _ { n } = f _ { n - 1 } + f _ { n - 2 }$$,$$f _ { n } = f _ { n - 1 } + f _ { n - 2 }$$
+E039,po e r t,po e r t
+E040,$$( x _ { 1 } - x _ { 2 } ) ^ { 2 }$$,$$( x _ { 1 } - x _ { 2 } ) ^ { 2 }$$
+E041,$$3 ^ { x + 1 } = 8 1$$,$$3 ^ { x + 1 } = 8 1$$
+E042,$$a ^ { m } a ^ { n } = a ^ { m + n }$$,$$a ^ { m } a ^ { n } = a ^ { m + n }$$
+E043,$$b _ { n } ^ { 2 } - 4 a c$$,$$b _ { n } ^ { 2 } - 4 a c$$
+E044,$$x ^ { 2 } - 5 x + 6 = ( x - 2 ) ( x - 3 )$$,$$x ^ { 2 } - 5 x + 6 = ( x - 2 ) ( x - 3 )$$
+E045,$$\sigma ^ { - 2 } = E ( X ^ { 2 } ) - \mu ^ { 2 }$$,$$\sigma ^ { - 2 } = E ( X ^ { 2 } ) - \mu ^ { 2 }$$
+E046,$$m _ { 1 } v _ { 1 } = m _ { 2 } v _ { 2 }$$,$$m _ { 1 } v _ { 1 } = m _ { 2 } v _ { 2 }$$
+E047,$$y _ { t } = \beta _ { 0 } + \beta _ { 1 } x _ { t }$$,$$y _ { t } = \beta _ { 0 } + \beta _ { 1 } x _ { t }$$
+E048,$$2 ^ { 1 0 } = 1 0 2 4$$,$$2 ^ { 1 0 } = 1 0 2 4$$
+E049,\theta_m^n,\theta_m^n
+E050,$$x 2 x + 1$$,$$x 2 x + 1$$
+E051,$$\frac { 1 } { 2 } + \frac { 1 } { 3 } = \frac { 5 } { 6 }$$,$$\frac { 1 } { 2 } + \frac { 1 } { 3 } = \frac { 5 } { 6 }$$
+E052,$$\frac { x + 1 } { x - 1 }$$,$$\frac { x + 1 } { x - 1 }$$
+E053,\frac{a}{b} = \frac{c}{d},\frac{a}{b} = \frac{c}{d}
+E054,$$y = \frac { 2 x + 3 } { 5 }$$,$$y = \frac { 2 x + 3 } { 5 }$$
+E055,$$\frac { d y } { d x }$$,$$\frac { d y } { d x }$$
+E056,$$\frac { a f } { a x }$$,$$\frac { a f } { a x }$$
+E057,$$\frac { 3 } { 4 } \times \frac { 2 } { 9 }$$,$$\frac { 3 } { 4 } \times \frac { 2 } { 9 }$$
+E058,$$\frac { x ^ { 2 } - 1 } { x + 1 } = x - 1$$,$$\frac { x ^ { 2 } - 1 } { x + 1 } = x - 1$$
+E059,$$- \frac { b } { 2 a }$$,$$- \frac { b } { 2 a }$$
+E060,$$\frac { \pi } { 4 }$$,$$\frac { \pi } { 4 }$$
+E061,$$\frac { n ( n + 1 ) } { 2 }$$,$$\frac { n ( n + 1 ) } { 2 }$$
+E062,\frac{1}{x} + \frac{1}{y} = \frac{x + y}{xy},\frac{1}{x} + \frac{1}{y} = \frac{x + y}{xy}
+E063,$$\frac { a + b } { c + d }$$,$$\frac { a + b } { c + d }$$
+E064,$$p = \frac { m } { v }$$,$$p = \frac { m } { v }$$
+E065,$$\frac { 7 } { 8 } - \frac { 1 } { 4 }$$,$$\frac { 7 } { 8 } - \frac { 1 } { 4 }$$
+E066,$$\frac { \sin x } { x }$$,$$\frac { \sin x } { x }$$
+E067,$$\frac { \Delta y } { \Delta x }$$,$$\frac { \Delta y } { \Delta x }$$
+E068,$$\frac { x } { 2 } + \frac { x } { 3 } = 5$$,$$\frac { x } { 2 } + \frac { x } { 3 } = 5$$
+E069,$$\frac { 1 } { 2 } m v ^ { 2 }$$,$$\frac { 1 } { 2 } m v ^ { 2 }$$
+E070,$$\frac { a _ { 1 } } { a _ { 2 } }$$,$$\frac { a _ { 1 } } { a _ { 2 } }$$
+E071,$$\frac { 2 \pi } { 3 6 0 }$$,$$\frac { 2 \pi } { 3 6 0 }$$
+E072,$$\frac { q _ { 1 } q _ { 2 } } { r ^ { 2 } }$$,$$\frac { q _ { 1 } q _ { 2 } } { r ^ { 2 } }$$
+E073,"\[
+\frac{\chi - 3}{4} = \frac{\chi + 1}{2}
+\]","\[
+\frac{\chi - 3}{4} = \frac{\chi + 1}{2}
+\]"
+E074,$$\frac { 5 } { x + 2 }$$,$$\frac { 5 } { x + 2 }$$
+E075,$$\frac { u - v } { t }$$,$$\frac { u - v } { t }$$
+E076,$$\frac { e ^ { x } + e ^ { - x } } { 2 }$$,$$\frac { e ^ { x } + e ^ { - x } } { 2 }$$
+E077,$$\frac { \lambda } { \mu }$$,$$\frac { \lambda } { \mu }$$
+E078,$$\frac { 1 - x ^ { 2 } } { 1 + x ^ { 2 } }$$,$$\frac { 1 - x ^ { 2 } } { 1 + x ^ { 2 } }$$
+E079,$$\frac { 1 2 } { 1 8 } = \frac { 2 } { 3 }$$,$$\frac { 1 2 } { 1 8 } = \frac { 2 } { 3 }$$
+E080,$$\frac { a b } { c }$$,$$\frac { a b } { c }$$
+E081,$$\frac { 1 } { 1 + \frac { 1 } { x } }$$,$$\frac { 1 } { 1 + \frac { 1 } { x } }$$
+E082,$$\frac { a } { b } \frac { c } { d }$$,$$\frac { a } { b } \frac { c } { d }$$
+E083,$$\frac { x } { y } \frac { y } { z }$$,$$\frac { x } { y } \frac { y } { z }$$
+E084,$$1 + \frac{1}{1 + \frac{1}{1 + \frac{1}{1}}}$$,$$1 + \frac{1}{1 + \frac{1}{1 + \frac{1}{1}}}$$
+E085,$$\frac { 1 } { \frac { 1 } { a } + \frac { 1 } { b } }$$,$$\frac { 1 } { \frac { 1 } { a } + \frac { 1 } { b } }$$
+E086,$$\frac { 1 } { 2 } + \frac { 1 } { 3 } \frac { 1 } { 4 }$$,$$\frac { 1 } { 2 } + \frac { 1 } { 3 } \frac { 1 } { 4 }$$
+E087,$$\frac { a } { b + \frac { c } { a } }$$,$$\frac { a } { b + \frac { c } { a } }$$
+E088,$$\frac { 1 } { \frac { x + 1 } { x - 1 } }$$,$$\frac { 1 } { \frac { x + 1 } { x - 1 } }$$
+E089,$$\frac { x } { 2 } - 1 \overline { { \frac { x } { 2 } } + 1 }$$,$$\frac { x } { 2 } - 1 \overline { { \frac { x } { 2 } } + 1 }$$
+E090,$$2 + \frac { 3 } { 4 + \frac { 5 } { 6 } }$$,$$2 + \frac { 3 } { 4 + \frac { 5 } { 6 } }$$
+E091,$$\frac { d y } { d x } = \frac { 1 } { 2 }$$,$$\frac { d y } { d x } = \frac { 1 } { 2 }$$
+E092,$$\frac { 1 } { 1 - \frac { 1 } { 1 - \frac { 1 } { x } } }$$,$$\frac { 1 } { 1 - \frac { 1 } { 1 - \frac { 1 } { x } } }$$
+E093,"\[
+\frac{\rho}{q} = \frac{\rho}{2} \frac{q}{2}
+\]","\[
+\frac{\rho}{q} = \frac{\rho}{2} \frac{q}{2}
+\]"
+E094,\frac{3}{\frac{x}{y}+1},\frac{3}{\frac{x}{y}+1}
+E095,\frac{1}{x} - \frac{1}{y} = \frac{y - x}{xy},\frac{1}{x} - \frac{1}{y} = \frac{y - x}{xy}
+E096,\sqrt{2},\sqrt{2}
+E097,$$\sqrt { x ^ { 2 } + y ^ { 2 } }$$,$$\sqrt { x ^ { 2 } + y ^ { 2 } }$$
+E098,$$\sqrt { a ^ { 2 } + b ^ { 2 } } = c$$,$$\sqrt { a ^ { 2 } + b ^ { 2 } } = c$$
+E099,$$\sqrt { 3 } \times \sqrt { 1 2 } = 6$$,$$\sqrt { 3 } \times \sqrt { 1 2 } = 6$$
+E100,$$\frac { 3 } { \sqrt { 2 7 } } = 3$$,$$\frac { 3 } { \sqrt { 2 7 } } = 3$$
+E101,$$\chi = \sqrt { \frac { 2 h } { g } }$$,$$\chi = \sqrt { \frac { 2 h } { g } }$$
+E102,$$\sqrt { 1 - x ^ { 2 } }$$,$$\sqrt { 1 - x ^ { 2 } }$$
+E103,$$\sqrt { b ^ { 2 } - 4 a c }$$,$$\sqrt { b ^ { 2 } - 4 a c }$$
+E104,$$\frac { - b \pm \sqrt { b ^ { 2 } - 4 a c } } { 2 a }$$,$$\frac { - b \pm \sqrt { b ^ { 2 } - 4 a c } } { 2 a }$$
+E105,\sqrt{\sqrt{x} + 1},\sqrt{\sqrt{x} + 1}
+E106,$$\sqrt[n]{a^n} = a$$,$$\sqrt[n]{a^n} = a$$
+E107,$$\sqrt [ x + 5 ] { x + 5 } = 7$$,$$\sqrt [ x + 5 ] { x + 5 } = 7$$
+E108,$$2 \sqrt { 1 8 } = 6 \sqrt { 2 }$$,$$2 \sqrt { 1 8 } = 6 \sqrt { 2 }$$
+E109,$$\sqrt { \frac { a } { b } }$$,$$\sqrt { \frac { a } { b } }$$
+E110,$$\sqrt { x _ { 1 } ^ { 2 } + x _ { 2 } ^ { 2 } }$$,$$\sqrt { x _ { 1 } ^ { 2 } + x _ { 2 } ^ { 2 } }$$
+E111,$$\sqrt { 5 } + \sqrt { 2 0 }$$,$$\sqrt { 5 } + \sqrt { 2 0 }$$
+E112,$$d = \sqrt { ( x _ { 2 } - x _ { 1 } ) ^ { 2 } + ( y _ { 2 } - y _ { 1 } ) ^ { 2 } }$$,$$d = \sqrt { ( x _ { 2 } - x _ { 1 } ) ^ { 2 } + ( y _ { 2 } - y _ { 1 } ) ^ { 2 } }$$
+E113,$$\sqrt { 1 6 } = 2$$,$$\sqrt { 1 6 } = 2$$
+E114,$$\sqrt { 2 \pi }$$,$$\sqrt { 2 \pi }$$
+E115,$$\sqrt { x } \geq 0$$,$$\sqrt { x } \geq 0$$
+E116,$$\int x ^ { 2 } d x$$,$$\int x ^ { 2 } d x$$
+E117,$$\int _ { 0 } ^ { 1 } x d x$$,$$\int _ { 0 } ^ { 1 } x d x$$
+E118,$$\int f ( x ) d x$$,$$\int f ( x ) d x$$
+E119,$$\int e ^ { x } d x = e ^ { x } + c$$,$$\int e ^ { x } d x = e ^ { x } + c$$
+E120,"$$\int _ { 0 } ^ { \pi } \sin x \, d x = 2$$","$$\int _ { 0 } ^ { \pi } \sin x \, d x = 2$$"
+E121,$$\int _ { - 1 } ^ { 1 } d x = \ln x + C$$,$$\int _ { - 1 } ^ { 1 } d x = \ln x + C$$
+E122,$$\int _ { - 1 } ^ { 1 } x ^ { 3 } d x = 0$$,$$\int _ { - 1 } ^ { 1 } x ^ { 3 } d x = 0$$
+E123,$$\int _ { 0 } ^ { \infty } e ^ { - x } d x = 1$$,$$\int _ { 0 } ^ { \infty } e ^ { - x } d x = 1$$
+E124,"$$\int ( 2 x + 1 ) \, d x$$","$$\int ( 2 x + 1 ) \, d x$$"
+E125,$$\int _ { 0 } ^ { 2 } ( x ^ { 2 } + 1 ) d x$$,$$\int _ { 0 } ^ { 2 } ( x ^ { 2 } + 1 ) d x$$
+E126,$$\int _ { 1 } ^ { \infty } \frac { 1 } { x } d x$$,$$\int _ { 1 } ^ { \infty } \frac { 1 } { x } d x$$
+E127,"$$\int _ { D } f ( x , y ) d A$$","$$\int _ { D } f ( x , y ) d A$$"
+E128,$$f _ { c } F . d r$$,$$f _ { c } F . d r$$
+E129,$$\int _ { 0 } ^ { t } v ( s ) d s = x ( + )$$,$$\int _ { 0 } ^ { t } v ( s ) d s = x ( + )$$
+E130,"$$\int \sqrt x \, d x = \frac 2 3 x ^ { \frac 3 2 } + C$$","$$\int \sqrt x \, d x = \frac 2 3 x ^ { \frac 3 2 } + C$$"
+E131,$$\int _ { a } ^ { b } f ^ { \prime } ( x ) d x = f ( b ) - f ( a )$$,$$\int _ { a } ^ { b } f ^ { \prime } ( x ) d x = f ( b ) - f ( a )$$
+E132,$$\int _ { 0 } ^ { 1 } \frac { d x } { 1 + x ^ { 2 } }$$,$$\int _ { 0 } ^ { 1 } \frac { d x } { 1 + x ^ { 2 } }$$
+E133,$$\int u d v = u v - \int v d u$$,$$\int u d v = u v - \int v d u$$
+E134,$$\int _ { 0 } ^ { 2 \pi } \cos ^ { 2 } \theta d \theta$$,$$\int _ { 0 } ^ { 2 \pi } \cos ^ { 2 } \theta d \theta$$
+E135,$$\int _ { x _ { 0 } } ^ { x _ { 1 } } g ( x ) d x$$,$$\int _ { x _ { 0 } } ^ { x _ { 1 } } g ( x ) d x$$
+E136,$$\sum _ { n = 1 } ^ { \infty } i = \frac { n ( n + 1 ) } { 2 }$$,$$\sum _ { n = 1 } ^ { \infty } i = \frac { n ( n + 1 ) } { 2 }$$
+E137,$$\lim_{{k \to 0}} x ^ { k } = 0$$,$$\lim_{{k \to 0}} x ^ { k } = 0$$
+E138,$$\sum _ { n = 1 } ^ { 1 0 } n ^ { 2 }$$,$$\sum _ { n = 1 } ^ { 1 0 } n ^ { 2 }$$
+E139,$$\begin{array} { r l } { n } & { { } } \\ { a _ { i } } & { { } } \\ { i = 1 } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & {,$$\begin{array} { r l } { n } & { { } } \\ { a _ { i } } & { { } } \\ { i = 1 } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & { { } } \\ { } & {
+E140,$$\sum _ { i = 1 } ^ { m } x _ { i } y _ { i }$$,$$\sum _ { i = 1 } ^ { m } x _ { i } y _ { i }$$
+E141,$$\frac { N } { i = 0 } \frac { 1 } { 2 ^ { i } }$$,$$\frac { N } { i = 0 } \frac { 1 } { 2 ^ { i } }$$
+E142,$$\lim _ { x \to 0 } \frac { \sin x } { x } = 1$$,$$\lim _ { x \to 0 } \frac { \sin x } { x } = 1$$
+E143,$$\lim_ { n \to \infty } \frac { 1 } { n } = 0$$,$$\lim_ { n \to \infty } \frac { 1 } { n } = 0$$
+E144,$$\sum _ { k = 1 } ^ { n } k ^ { 3 }$$,$$\sum _ { k = 1 } ^ { n } k ^ { 3 }$$
+E145,"\[
+\frac{1}{n} \sum_{i=1}^{n} \frac{x_i}{i}
+\]","\[
+\frac{1}{n} \sum_{i=1}^{n} \frac{x_i}{i}
+\]"
+E146,$$\frac { 5 } { k } k = 1 2 0$$,$$\frac { 5 } { k } k = 1 2 0$$
+E147,$$\sum _ { n = 0 } ^ { \infty } \frac { n } { n ! }$$,$$\sum _ { n = 0 } ^ { \infty } \frac { n } { n ! }$$
+E148,$$\operatorname* { l i m } _ { x \to \infty } ( 1 + { \frac { 1 } { x } } ) ^ { x }$$,$$\operatorname* { l i m } _ { x \to \infty } ( 1 + { \frac { 1 } { x } } ) ^ { x }$$
+E149,"\[
+\begin{array}{c}
+\mathcal{E} \\
+\mathcal{W} \\
+\mathcal{I} \\
+\mathcal{E} \\
+\mathcal{S}
+\end{array}
+\]","\[
+\begin{array}{c}
+\mathcal{E} \\
+\mathcal{W} \\
+\mathcal{I} \\
+\mathcal{E} \\
+\mathcal{S}
+\end{array}
+\]"
+E150,$$\sum _ { t = 1 } ^ { T } \gamma _ { t } r _ { t }$$,$$\sum _ { t = 1 } ^ { T } \gamma _ { t } r _ { t }$$
+E151,$$\mathbf { n } \mathbf { U } \mathbf { A } _ { i } \mathbf { i = 1 }$$,$$\mathbf { n } \mathbf { U } \mathbf { A } _ { i } \mathbf { i = 1 }$$
+E152,$$\sum _ { k = 1 } ^ { \infty } \frac { 1 } { k ^ { 2 } } = \frac { \pi ^ { 2 } } { 6 }$$,$$\sum _ { k = 1 } ^ { \infty } \frac { 1 } { k ^ { 2 } } = \frac { \pi ^ { 2 } } { 6 }$$
+E153,$$\operatorname* { l i m } _ { h \to 0 } \frac { f ( x + h ) - f ( x ) } { h } .$$,$$\operatorname* { l i m } _ { h \to 0 } \frac { f ( x + h ) - f ( x ) } { h } .$$
+E154,$$\begin{array} { r l } { 4 } & { { } } \\ { \mathbf { N } } & { { } } \\ { \mathbf { B } } & { { } } \\ { i = 1 } & { { } } \\ { \mathbf { i } } & { { } } \\ { \mathbf { l } } & { { } } \\ { \mathbf { i } } & { { } } \\ { \mathbf { l } } & { { } } \\ { \mathbf { i } } & { { } } \\ { \mathbf { l } } & { { } } \\ { \mathbf { i } } & { { } } \\ { \mathbf { l } } & { { } } \\ { \mathbf { i } } & { { } } \\ { \mathbf { l } } & { { } } \\ { \mathbf { i } } & { { } } \\ { \mathbf { l } } & { { } } \\ { \mathbf { i } } & { { } } \\ { \mathbf { l } } & { { } } \\,$$\begin{array} { r l } { 4 } & { { } } \\ { \mathbf { N } } & { { } } \\ { \mathbf { B } } & { { } } \\ { i = 1 } & { { } } \\ { \mathbf { i } } & { { } } \\ { \mathbf { l } } & { { } } \\ { \mathbf { i } } & { { } } \\ { \mathbf { l } } & { { } } \\ { \mathbf { i } } & { { } } \\ { \mathbf { l } } & { { } } \\ { \mathbf { i } } & { { } } \\ { \mathbf { l } } & { { } } \\ { \mathbf { i } } & { { } } \\ { \mathbf { l } } & { { } } \\ { \mathbf { i } } & { { } } \\ { \mathbf { l } } & { { } } \\ { \mathbf { i } } & { { } } \\ { \mathbf { l } } & { { } } \\
+E155,"$$\sum _ { a } \sum _ { b } p ( a , b )$$","$$\sum _ { a } \sum _ { b } p ( a , b )$$"
+E156,$$( \begin{array} { l l } { 1 } & { 3 } \\ { 2 } & { 4 } \end{array} )$$,$$( \begin{array} { l l } { 1 } & { 3 } \\ { 2 } & { 4 } \end{array} )$$
+E157,$$\left( \begin{array} { c } { { 1 } } \\ { { 0 } } \end{array} \right) \left( \begin{array} { c } { { 0 } } \\ { { 1 } } \end{array} \right)$$,$$\left( \begin{array} { c } { { 1 } } \\ { { 0 } } \end{array} \right) \left( \begin{array} { c } { { 0 } } \\ { { 1 } } \end{array} \right)$$
+E158,$$\left[ \begin{array} { l l } { a } & { b } \\ { c } & { d } \end{array} \right]$$,$$\left[ \begin{array} { l l } { a } & { b } \\ { c } & { d } \end{array} \right]$$
+E159,$$\frac { 2 } { 5 } \frac { 1 } { 3 } = 1$$,$$\frac { 2 } { 5 } \frac { 1 } { 3 } = 1$$
+E160,"$$( x , y )$$","$$( x , y )$$"
+E161,"\[
+\begin{pmatrix}
+1 & 2 & 3 \\
+4 & 5 & 6
+\end{pmatrix}
+\]","\[
+\begin{pmatrix}
+1 & 2 & 3 \\
+4 & 5 & 6
+\end{pmatrix}
+\]"
+E162,$$A = \left( \begin{array} { l l } { 0 } & { 1 } \\ { 1 } & { 0 } \end{array} \right)$$,$$A = \left( \begin{array} { l l } { 0 } & { 1 } \\ { 1 } & { 0 } \end{array} \right)$$
+E163,$$\begin{bmatrix} a _ { 1 1 } & a _ { 1 2 } \\ a _ { 2 1 } & a _ { 2 2 } \end{bmatrix}$$,$$\begin{bmatrix} a _ { 1 1 } & a _ { 1 2 } \\ a _ { 2 1 } & a _ { 2 2 } \end{bmatrix}$$
+E164,"\[
+\begin{pmatrix}
+2 & 0 \\
+0 & 3
+\end{pmatrix}
+\begin{pmatrix}
+x \\
+y
+\end{pmatrix}
+\]","\[
+\begin{pmatrix}
+2 & 0 \\
+0 & 3
+\end{pmatrix}
+\begin{pmatrix}
+x \\
+y
+\end{pmatrix}
+\]"
+E165,$$\{ x | x > 0 \}$$,$$\{ x | x > 0 \}$$
+E166,"$$[ a , b )$$","$$[ a , b )$$"
+E167,"$$( a , b ) \cup [ c , d ]$$","$$( a , b ) \cup [ c , d ]$$"
+E168,"$$\{ 1 , 2 , 3 \}$$","$$\{ 1 , 2 , 3 \}$$"
+E169,$$( \begin{array} { l l } { 5 } & { - 1 } \\ { 2 } & { 7 } \end{array} )$$,$$( \begin{array} { l l } { 5 } & { - 1 } \\ { 2 } & { 7 } \end{array} )$$
+E170,"$$\langle u , v \rangle$$","$$\langle u , v \rangle$$"
+E171,$$\left[ \begin{array} { l } { { x } } \end{array} \right]$$,$$\left[ \begin{array} { l } { { x } } \end{array} \right]$$
+E172,$$| x - 3 | < 2$$,$$| x - 3 | < 2$$
+E173,$$\| v \| = \sqrt { v _ { 1 } ^ { 2 } + v _ { 2 } ^ { 2 } }$$,$$\| v \| = \sqrt { v _ { 1 } ^ { 2 } + v _ { 2 } ^ { 2 } }$$
+E174,$$\frac { 1 } { 2 } \frac { 2 } { 3 }$$,$$\frac { 1 } { 2 } \frac { 2 } { 3 }$$
+E175,$$\left[ \frac { m } { 2 } \right]$$,$$\left[ \frac { m } { 2 } \right]$$
+E176,$$\alpha + \beta = \gamma$$,$$\alpha + \beta = \gamma$$
+E177,"\[
+\triangle F = 0
+\]","\[
+\triangle F = 0
+\]"
+E178,"\begin{equation}
+\begin{split}
+VxER
+\end{split}
+\end{equation}","\begin{equation}
+\begin{split}
+VxER
+\end{split}
+\end{equation}"
+E179,"\begin{equation}
+E_nE_N
+\end{equation}","\begin{equation}
+E_nE_N
+\end{equation}"
+E180,"\documentclass{article}
+\usepackage{amsmath}
+
+\begin{document}
+
+\begin{equation}
+A + C \times B
+\end{equation}
+
+\end{document}","\documentclass{article}
+\usepackage{amsmath}
+
+\begin{document}
+
+\begin{equation}
+A + C \times B
+\end{equation}
+
+\end{document}"
+E181,$$A \cup B = B \cup A$$,$$A \cup B = B \cup A$$
+E182,$$y = w x + b$$,$$y = w x + b$$
+E183,$$V = a + b$$,$$V = a + b$$
+E184,\frac{\partial^2 u}{\partial t^2},\frac{\partial^2 u}{\partial t^2}
+E185,$$f : A \to B$$,$$f : A \to B$$
+E186,"\[
+\begin{array}{ccc}
+x & \rightarrow & x^2 \\
+\end{array}
+\]","\[
+\begin{array}{ccc}
+x & \rightarrow & x^2 \\
+\end{array}
+\]"
+E187,$$\omega = 2 \pi f$$,$$\omega = 2 \pi f$$
+E188,$$\Delta E = m c ^ { 2 }$$,$$\Delta E = m c ^ { 2 }$$
+E189,\[ P \Rightarrow Q \],\[ P \Rightarrow Q \]
+E190,$$\begin{array} { l l } { { p } } & { { } } \\ { { } } & { { } } \end{array} \qquad \begin{array} { l l } { { } } & { { } } \\ { { } } & { { } } \end{array} \qquad \begin{array} { l l } { { } } & { { } } \\ { { } } & { { } } \end{array}$$,$$\begin{array} { l l } { { p } } & { { } } \\ { { } } & { { } } \end{array} \qquad \begin{array} { l l } { { } } & { { } } \\ { { } } & { { } } \end{array} \qquad \begin{array} { l l } { { } } & { { } } \\ { { } } & { { } } \end{array}$$
+E191,$$\mu \pm \bigcirc$$,$$\mu \pm \bigcirc$$
+E192,"\[
+\begin{array}{ccc}
+\text{S} & \rightarrow & \text{E} \\
+\text{E} & \rightarrow & \text{O} \\
+\end{array}
+\]","\[
+\begin{array}{ccc}
+\text{S} & \rightarrow & \text{E} \\
+\text{E} & \rightarrow & \text{O} \\
+\end{array}
+\]"
+E193,"\begin{equation}
+\overline{AB}
+\end{equation}","\begin{equation}
+\overline{AB}
+\end{equation}"
+E194,"\[
+\theta = \frac{s}{r}
+\]","\[
+\theta = \frac{s}{r}
+\]"
+E195,$$\phi ( x ) = \frac { 1 } { \sqrt { 2 \pi } } e ^ { - \frac { x ^ { 2 } } { 2 } }$$,$$\phi ( x ) = \frac { 1 } { \sqrt { 2 \pi } } e ^ { - \frac { x ^ { 2 } } { 2 } }$$
+E196,$$A n B = \phi$$,$$A n B = \phi$$
+E197,$$\hat { x } = x - \mu$$,$$\hat { x } = x - \mu$$
+E198,$$\dot { x } = \frac { d x } { d t }$$,$$\dot { x } = \frac { d x } { d t }$$
+E199,$$\lambda _ { 1 } \neq \lambda _ { 2 }$$,$$\lambda _ { 1 } \neq \lambda _ { 2 }$$
+E200,"$$x \in ( 0 , 1 ) \Rightarrow x ^ { 2 } < x$$","$$x \in ( 0 , 1 ) \Rightarrow x ^ { 2 } < x$$"

@@ -1,0 +1,114 @@
+{
+  "name": "test_ablation_small_encoder",
+  "n_photos": 200,
+  "n_empty_predictions": 0,
+  "overall": {
+    "n": 200,
+    "ned": 0.32072329636158176,
+    "exact_match": 0.195
+  },
+  "breakdowns": {
+    "writer_id": {
+      "W1": {
+        "n": 50,
+        "ned": 0.2887399918871853,
+        "exact_match": 0.2
+      },
+      "W2": {
+        "n": 50,
+        "ned": 0.32030901978425197,
+        "exact_match": 0.22
+      },
+      "W3": {
+        "n": 50,
+        "ned": 0.36974221990548384,
+        "exact_match": 0.16
+      },
+      "W4": {
+        "n": 50,
+        "ned": 0.30410195386940575,
+        "exact_match": 0.2
+      }
+    },
+    "expression_type": {
+      "fraction": {
+        "n": 30,
+        "ned": 0.09291224651569246,
+        "exact_match": 0.4
+      },
+      "integral": {
+        "n": 20,
+        "ned": 0.26238785894309447,
+        "exact_match": 0.2
+      },
+      "linear": {
+        "n": 20,
+        "ned": 0.7271789321789321,
+        "exact_match": 0.0
+      },
+      "matrix_bracket": {
+        "n": 20,
+        "ned": 0.36659127426929283,
+        "exact_match": 0.15
+      },
+      "nested_fraction": {
+        "n": 15,
+        "ned": 0.13939070101496628,
+        "exact_match": 0.26666666666666666
+      },
+      "script": {
+        "n": 30,
+        "ned": 0.31075770634594163,
+        "exact_match": 0.13333333333333333
+      },
+      "sqrt": {
+        "n": 20,
+        "ned": 0.20145206243032332,
+        "exact_match": 0.35
+      },
+      "sum_limit": {
+        "n": 20,
+        "ned": 0.3088678100334279,
+        "exact_match": 0.1
+      },
+      "symbols": {
+        "n": 25,
+        "ned": 0.5045656565656566,
+        "exact_match": 0.12
+      }
+    },
+    "length_bucket": {
+      "1-10": {
+        "n": 77,
+        "ned": 0.4112385450047788,
+        "exact_match": 0.19480519480519481
+      },
+      "11-20": {
+        "n": 88,
+        "ned": 0.2567642065400122,
+        "exact_match": 0.23863636363636365
+      },
+      "21-40": {
+        "n": 35,
+        "ned": 0.28240117518363733,
+        "exact_match": 0.08571428571428572
+      }
+    }
+  },
+  "headline": "as_is",
+  "checkpoint": {
+    "file": "checkpoints/icrn/ckpt_icrn/ablation_small_encoder/best_model.pth",
+    "sha256": "7677ebbd6eb85236393588db5ed1995f7a2bd335b0d77b34e3ef935084d39ba5",
+    "run_name": "ablation_small_encoder",
+    "validation_metrics": {
+      "epoch": 15,
+      "type": "epoch",
+      "step": 10000,
+      "train_loss": 0.7745568573474884,
+      "val_loss": 0.9296085885730836,
+      "val_token_acc": 0.780439121756487
+    },
+    "device": "mps"
+  },
+  "no_ink_found": []
+}

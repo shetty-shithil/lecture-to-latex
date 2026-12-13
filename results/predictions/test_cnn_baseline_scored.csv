@@ -1,0 +1,201 @@
+image_id,writer_id,expression_type,lighting,camera_angle,ground_truth,prediction,ned,exact,gt_len,length_bucket
+E001,W1,linear,,,3x+7=22,3\chi+7=22,0.1429,0.0,7,1-10
+E002,W2,linear,,,5a-2b=14,5_{a}-2b=|4,0.3636,0.0,8,1-10
+E003,W3,linear,,,12-4y=3y+5,12-4_{y}=3_{y}+5,0.375,0.0,10,1-10
+E004,W4,linear,,,2(x+3)=5x-9,2(\chi+3)=5x-9,0.0909,0.0,11,11-20
+E005,W1,linear,,,8m+3n-6=0,8_{m+}3n-6=0,0.25,0.0,9,1-10
+E006,W2,linear,,,4(2t-1)+3=7t,4(2t-1)+3=7t,0.0,1.0,12,11-20
+E007,W3,linear,,,x+y+z=100,*+y+Z=100,0.2222,0.0,9,1-10
+E008,W4,linear,,,15\times4=60,15xA=.60.,0.4444,0.0,7,1-10
+E009,W1,linear,,,72\div9=8,72\frac{-}{.}9=8,0.5833,0.0,6,1-10
+E010,W2,linear,,,3.5+2.75=6.25,3\cdot5_{+2}\cdot75=6.25,0.3125,0.0,13,11-20
+E011,W3,linear,,,7p-3q+2r=0,7_{p}-3_{q}+zM=0,0.5,0.0,10,1-10
+E012,W4,linear,,,(x+2)(x+5)=0,(x+2)(x\cdot+5)\cdot=0,0.1429,0.0,12,11-20
+E013,W1,linear,,,5(k-4)<3k+8,5(k-4)<3k+8,0.0,1.0,11,11-20
+E014,W2,linear,,,a\ge2b+1,a\ge2b+|,0.1667,0.0,6,1-10
+E015,W3,linear,,,x\ne y,\chi\ne y,0.3333,0.0,3,1-10
+E016,W4,linear,,,9-3(w+1)=w,9-3\cdot(\omega+|)=\omega,0.3636,0.0,10,1-10
+E017,W1,linear,,,6x-4>2x+10,6\chi-4>2\chi+|0,0.3,0.0,10,1-10
+E018,W2,linear,,,u+v=w-1,u+\vee=w-|,0.2857,0.0,7,1-10
+E019,W3,linear,,,\pm3x=12,\pm3x=|2,0.1667,0.0,6,1-10
+E020,W4,linear,,,2x+5y\le40,2.x\cdot+b\cdot-y=<A0,0.6154,0.0,8,1-10
+E021,W1,script,,,x^{2}+y^{2}=r^{2},\chi^{2}+y^{2}=\approx2,0.2941,0.0,17,11-20
+E022,W2,script,,,a_{n+1}=a_{n}+d,a_{n+1}=a_{n}+d,0.0,1.0,15,11-20
+E023,W3,script,,,e^{-x^{2}},e^{-x^{2}},0.0,1.0,10,1-10
+E024,W4,script,,,x_{i}^{2},x.2i,0.7778,0.0,9,1-10
+E025,W1,script,,,(a+b)^{3},(a+b)^{3},0.0,1.0,9,1-10
+E026,W2,script,,,2^{n}-1,2^{n}-|,0.1429,0.0,7,1-10
+E027,W3,script,,,a^{2}+2ab+b^{2}=(a+b)^{2},a^{2}+2ab+b^{2}=ca+b)^{2},0.04,0.0,25,21-40
+E028,W4,script,,,x_{1}+x_{2}+x_{3},x\cdot\cdot l\cdot+x_{2}\cdot+x\cdot3,0.4706,0.0,17,11-20
+E029,W1,script,,,y=ax^{2}+bx+c,y=a\chi^{2}+b\chi+C,0.2308,0.0,13,11-20
+E030,W2,script,,,T_{n}=T_{n-1}+n,T_{n=T_{n}}-1^{+n},0.3333,0.0,15,11-20
+E031,W3,script,,,e^{i\pi}+1=0,e\cdot1\pi_{+|}=0,0.6364,0.0,10,1-10
+E032,W4,script,,,10^{-6},|0^{-6},0.1429,0.0,7,1-10
+E033,W1,script,,,x^{y^{z}},\chi^{y^{Z}},0.2222,0.0,9,1-10
+E034,W2,script,,,A_{ij}=B_{ji},A_{ij=}8_{ji},0.2308,0.0,13,11-20
+E035,W3,script,,,v^{2}=u^{2}+2as,V^{2}=u^{2}+2a3,0.1333,0.0,15,11-20
+E036,W4,script,,,\alpha_{k}\beta^{k},a_{K}\beta^{\kappa},0.3,0.0,10,1-10
+E037,W1,script,,,z^{*}=x-iy,Z^{*}=\chi-i_{y},0.3846,0.0,10,1-10
+E038,W2,script,,,f_{n}=f_{n-1}+f_{n-2},f_{n=f_{n}}-1^{+}f_{n}-2,0.3333,0.0,21,21-40
+E039,W3,script,,,P_{0}e^{rt},p_{0}e^{9^{t}},0.3571,0.0,11,11-20
+E040,W4,script,,,(x_{1}-x_{2})^{2},(x_{1}^{1}\cdot-x_{2})^{2},0.2273,0.0,17,11-20
+E041,W1,script,,,3^{x+1}=81,3^{x^{+1}}=81,0.2308,0.0,10,1-10
+E042,W2,script,,,a^{m}a^{n}=a^{m+n},a^{m}an=a^{m+n},0.1667,0.0,18,11-20
+E043,W3,script,,,b_{n}^{2}-4ac,b_{n}^{2}-4ac,0.0,1.0,13,11-20
+E044,W4,script,,,x^{2}-5x+6=(x-2)(x-3),X\cdot2-5x+G=(x-2)(x-3),0.2381,0.0,21,21-40
+E045,W1,script,,,\sigma^{2}=E(X^{2})-\mu^{2},\sigma_{=}^{2}E(X^{2})-u^{2},0.2609,0.0,20,11-20
+E046,W2,script,,,m_{1}v_{1}=m_{2}v_{2},m_{1}V_{1}=m_{2}V_{2},0.0952,0.0,21,21-40
+E047,W3,script,,,y_{t}=\beta_{0}+\beta_{1}x_{t},y_{t}=\beta_{0}+\beta_{1}x_{t},0.0,1.0,22,21-40
+E048,W4,script,,,2^{10}=1024,221o=|024\cdot,0.5455,0.0,11,11-20
+E049,W1,script,,,\theta_{n}^{m},\theta_{n}^{m}\cdot,0.1,0.0,9,1-10
+E050,W2,script,,,x^{2k+1},\chi^{2K+1},0.25,0.0,8,1-10
+E051,W3,fraction,,,\frac{1}{2}+\frac{1}{3}=\frac{5}{6},\frac{1}{2}^{+}\frac{1}{3}=\frac{5}{6},0.1154,0.0,23,21-40
+E052,W4,fraction,,,\frac{x+1}{x-1},\frac{x+1}{x-1},0.0,1.0,11,11-20
+E053,W1,fraction,,,\frac{a}{b}=\frac{c}{d},\frac{a}{b}=\frac{c}{d},0.0,1.0,15,11-20
+E054,W2,fraction,,,y=\frac{2x+3}{5},y=\frac{2_{x}+3}{s},0.2667,0.0,12,11-20
+E055,W3,fraction,,,\frac{dy}{dx},\frac{d_{y}}{4_{x}},0.4667,0.0,9,1-10
+E056,W4,fraction,,,\frac{\partial f}{\partial x},\frac{\partial f}{\partial x},0.0,1.0,9,1-10
+E057,W1,fraction,,,\frac{3}{4}\times\frac{2}{9},\frac{3}{4}x\frac{2}{9},0.0667,0.0,15,11-20
+E058,W2,fraction,,,\frac{x^{2}-1}{x+1}=x-1,\frac{x^{2}-1}{x+1}=x-1,0.0,1.0,19,11-20
+E059,W3,fraction,,,\frac{-b}{2a},\frac{-b}{22},0.1111,0.0,9,1-10
+E060,W4,fraction,,,\frac{\pi}{4},=i,1.0,0.0,7,1-10
+E061,W1,fraction,,,\frac{n(n+1)}{2},.\frac{ncn+)1}{2},0.3077,0.0,12,11-20
+E062,W2,fraction,,,\frac{1}{x}+\frac{1}{y}=\frac{x+y}{xy},\frac{1}{x}+\frac{1}{y}=\overline{xy}x+,0.1923,0.0,26,21-40
+E063,W3,fraction,,,\frac{a+b}{c+d},\frac{a^{+}b}{c+d},0.2143,0.0,11,11-20
+E064,W4,fraction,,,p=\frac{m}{V},p.=\frac{m}{\nu},0.2,0.0,9,1-10
+E065,W1,fraction,,,\frac{7}{8}-\frac{1}{4},\frac{7}{8}-\frac{1}{4},0.0,1.0,15,11-20
+E066,W2,fraction,,,\frac{sinx}{x},\frac{Si_{n}x}{x},0.3077,0.0,10,1-10
+E067,W3,fraction,,,\frac{\Delta y}{\Delta x},3\Delta\Delta_{x},0.5556,0.0,9,1-10
+E068,W4,fraction,,,\frac{x}{2}+\frac{x}{3}=5,\frac{x}{2}+\frac{x}{3}=5,0.0,1.0,17,11-20
+E069,W1,fraction,,,\frac{1}{2}mv^{2},\frac{1}{2}^{mv^{2}},0.1875,0.0,13,11-20
+E070,W2,fraction,,,\frac{a_{1}}{a_{2}},\frac{a_{1}}{a_{2}},0.0,1.0,15,11-20
+E071,W3,fraction,,,\frac{2\pi r}{360},\frac{2\pi9}{36O},0.1818,0.0,11,11-20
+E072,W4,fraction,,,\frac{q_{1}q_{2}}{r^{2}},\frac{q_{1}q_{2}}{r^{z}},0.05,0.0,20,11-20
+E073,W1,fraction,,,\frac{x-3}{4}=\frac{x+1}{2},\frac{\chi-3}{4}=\frac{\chi+1}{2},0.1053,0.0,19,11-20
+E074,W2,fraction,,,\frac{5}{x+2},\frac{5}{x+2},0.0,1.0,9,1-10
+E075,W3,fraction,,,\frac{u-v}{t},\frac{u-v}{t},0.0,1.0,9,1-10
+E076,W4,fraction,,,\frac{e^{x}+e^{-x}}{2},\frac{e^{x}+e^{-x}}{2},0.0,1.0,18,11-20
+E077,W1,fraction,,,\frac{\lambda}{\mu},\frac{\lambda}{u},0.1429,0.0,7,1-10
+E078,W2,fraction,,,\frac{1-x^{2}}{1+x^{2}},\frac{1-x^{2}}{1+x^{2}},0.0,1.0,19,11-20
+E079,W3,fraction,,,\frac{12}{18}=\frac{2}{3},\frac{12}{18}=\frac{2}{3},0.0,1.0,17,11-20
+E080,W4,fraction,,,\frac{ab}{c},\frac{ab}{c},0.0,1.0,8,1-10
+E081,W1,nested_fraction,,,\frac{1}{1+\frac{1}{x}},\frac{1}{1+\perp\chi},0.4667,0.0,15,11-20
+E082,W2,nested_fraction,,,\frac{\frac{a}{b}}{\frac{c}{d}},\frac{\frac{2}{b}}{j},0.4211,0.0,19,11-20
+E083,W3,nested_fraction,,,\frac{x}{\frac{y}{z}},\frac{x}{\frac{y}{z}},0.0,1.0,13,11-20
+E084,W4,nested_fraction,,,1+\frac{1}{1+\frac{1}{2}},I+\frac{1}{l++2},0.4706,0.0,17,11-20
+E085,W1,nested_fraction,,,\frac{1}{\frac{1}{a}+\frac{1}{b}},"\frac{1}{t^{+}\frac{,}{b}}",0.3333,0.0,21,21-40
+E086,W2,nested_fraction,,,\frac{\frac{1}{2}+\frac{1}{3}}{\frac{1}{4}},\frac{\frac{1}{2}+\frac{1}{3}}{-i},0.2593,0.0,27,21-40
+E087,W3,nested_fraction,,,\frac{a}{b+\frac{c}{d}},\frac{a}{b+\pi c},0.4,0.0,15,11-20
+E088,W4,nested_fraction,,,\frac{1}{\frac{x+1}{x-1}},\frac{1}{\frac{x+1}{x-1}},0.0,1.0,17,11-20
+E089,W1,nested_fraction,,,\frac{\frac{x}{2}-1}{\frac{x}{2}+1},\frac{\frac{\chi}{2}^{-1}}{z2^{+1}},0.4583,0.0,23,21-40
+E090,W2,nested_fraction,,,2+\frac{3}{4+\frac{5}{6}},2_{+}\frac{3}{4+E6},0.5294,0.0,17,11-20
+E091,W3,nested_fraction,,,\frac{\frac{dy}{dx}}{2},\frac{\frac{d_{y}}{dx}}{2},0.1667,0.0,15,11-20
+E092,W4,nested_fraction,,,\frac{1}{1-\frac{1}{1-\frac{1}{x}}},\frac{1}{1-\frac{1}{1-+x}},0.2609,0.0,23,21-40
+E093,W1,nested_fraction,,,\frac{p}{q}=\frac{\frac{p}{2}}{\frac{q}{2}},\frac{p}{q}=\frac{\frac{P}{2}}{22},0.2593,0.0,27,21-40
+E094,W2,nested_fraction,,,\frac{3}{\frac{x}{y}+1},\frac{3}{\frac{x}{y}+1},0.0,1.0,15,11-20
+E095,W3,nested_fraction,,,\frac{\frac{1}{x}-\frac{1}{y}}{x-y},\frac{\frac{1}{x}--1}{x^{-}\gamma},0.3478,0.0,23,21-40
+E096,W4,sqrt,,,\sqrt{2},\sqrt{2},0.0,1.0,4,1-10
+E097,W1,sqrt,,,\sqrt{x^{2}+y^{2}},\sqrt{\chi^{2}+y^{2}},0.0714,0.0,14,11-20
+E098,W2,sqrt,,,\sqrt{a^{2}+b^{2}}=c,\sqrt{a^{2}+b^{2}}=c,0.0,1.0,16,11-20
+E099,W3,sqrt,,,\sqrt{3}\times\sqrt{12}=6,\sqrt{3}x\sqrt{12}=6,0.0833,0.0,12,11-20
+E100,W4,sqrt,,,\sqrt[3]{27}=3,\sqrt{27}3\cdot=3,0.5,0.0,10,1-10
+E101,W1,sqrt,,,x=\sqrt{\frac{2h}{g}},\chi=\sqrt{\frac{2n}{g.}},0.2143,0.0,13,11-20
+E102,W2,sqrt,,,\sqrt{1-x^{2}},|1^{\sqrt{1-x^{2}}},0.3333,0.0,10,1-10
+E103,W3,sqrt,,,\sqrt{b^{2}-4ac},\sqrt{b^{2}-4ac},0.0,1.0,12,11-20
+E104,W4,sqrt,,,\frac{-b\pm\sqrt{b^{2}-4ac}}{2a},\frac{-b\pm\sqrt{b^{2}-Aac}}{2a},0.0455,0.0,22,21-40
+E105,W1,sqrt,,,\sqrt{\sqrt{x}+1},\sqrt{\sqrt{\chi}_{+1}},0.3333,0.0,9,1-10
+E106,W2,sqrt,,,\sqrt[n]{a^{n}}=a,n\sqrt{an}=a,0.4615,0.0,13,11-20
+E107,W3,sqrt,,,\sqrt{x+5}=7,\sqrt{x+s}=7\cdot\cdot,0.3,0.0,8,1-10
+E108,W4,sqrt,,,2\sqrt{18}=6\sqrt{2},2\sqrt{18}=G\sqrt{2},0.0833,0.0,12,11-20
+E109,W1,sqrt,,,\sqrt{\frac{a}{b}},\sqrt{\frac{a}{b}},0.0,1.0,10,1-10
+E110,W2,sqrt,,,\sqrt{x_{1}^{2}+x_{2}^{2}},\sqrt{x_{1}^{2}+x_{2}^{2}},0.0,1.0,22,21-40
+E111,W3,sqrt,,,\sqrt{5}+\sqrt{20},\sqrt{5}+\sqrt{20},0.0,1.0,10,1-10
+E112,W4,sqrt,,,d=\sqrt{(x_{2}-x_{1})^{2}+(y_{2}-y_{1})^{2}},d=\cdot\sqrt{x_{2}-x_{1})^{2}+(Y21-Y_{1})^{\Omega}}(,0.225,0.0,40,21-40
+E113,W1,sqrt,,,\sqrt[4]{16}=2,\sqrt{16}4=2,0.4,0.0,10,1-10
+E114,W2,sqrt,,,\sqrt{2\pi},\sqrt{2\pi},0.0,1.0,5,1-10
+E115,W3,sqrt,,,\sqrt{x}\ge0,\sqrt{x}\ge0,0.0,1.0,6,1-10
+E116,W4,integral,,,\int x^{2}dx,\int x^{2}dx,0.0,1.0,8,1-10
+E117,W1,integral,,,\int_{0}^{1}xdx,\cdot\int0^{1_{\chi}}\cdot,0.8333,0.0,12,11-20
+E118,W2,integral,,,\int_{a}^{b}f(x)dx,\int2b_{f(x)d_{x}},0.7333,0.0,15,11-20
+E119,W3,integral,,,\int e^{x}dx=e^{x}+C,\int_{e}xdx=e^{X}+c,0.375,0.0,16,11-20
+E120,W4,integral,,,\int_{0}^{\pi}sinxdx=2,\int0^{\pi_{Si_{n}xdx=2}},0.55,0.0,17,11-20
+E121,W1,integral,,,\int\frac{1}{x}dx=lnx+C,\int\perp x^{dx=ln\chi+C},0.5,0.0,16,11-20
+E122,W2,integral,,,\int_{-1}^{1}x^{3}dx=0,\cdot-j1^{x^{3}d_{x}=0},0.5789,0.0,19,11-20
+E123,W3,integral,,,\int_{0}^{\infty}e^{-x}dx=1,\int_{0}^{\infty}e^{-x}d_{x=}1,0.1364,0.0,19,11-20
+E124,W4,integral,,,\int(2x+1)dx,\int(2x.+|)dx,0.2,0.0,9,1-10
+E125,W1,integral,,,\int_{0}^{2}(x^{2}+1)dx,\int_{0}^{2}(\chi^{2}+)1dx,0.15,0.0,20,11-20
+E126,W2,integral,,,\int_{1}^{e}\frac{1}{x}dx,\int_{1}^{e}\frac{1}{x}dx,0.0,1.0,18,11-20
+E127,W3,integral,,,"\iint_{D}f(x,y)dA","\int\int_{D}fcx_{\prime}y,dA",0.4706,0.0,13,11-20
+E128,W4,integral,,,\oint_{C}F\cdot dr,\oint_{c}^{F}.d\Upsilon,0.5,0.0,9,1-10
+E129,W1,integral,,,\int_{0}^{t}v(s)ds=x(t),\int_{0}^{t}v(S)d3=\chi(+),0.2,0.0,20,11-20
+E130,W2,integral,,,\int\sqrt{x}dx=\frac{2}{3}x^{\frac{3}{2}}+C,\int\sqrt{x}d_{x}=\frac{2}{3}x\ge2_{+}c,0.4643,0.0,28,21-40
+E131,W3,integral,,,\int_{a}^{b}f^{\prime}(x)dx=f(b)-f(a),\int_{a}^{b}f^{1}cx)dx=fcb)-fc2),0.1724,0.0,29,21-40
+E132,W4,integral,,,\int_{0}^{1}\frac{dx}{1+x^{2}},\int_{0}^{1}\frac{dx}{1+x^{2}},0.0,1.0,23,21-40
+E133,W1,integral,,,\int udv=uv-\int vdu,\int Udv=Uv-\int vdu,0.1667,0.0,12,11-20
+E134,W2,integral,,,\int_{0}^{2\pi}cos^{2}\theta d\theta,\int_{0}^{2\pi}C0S^{2}\theta d\theta,0.15,0.0,20,11-20
+E135,W3,integral,,,\int_{x_{0}}^{x_{1}}g(x)dx,\int_{x_{0}g}^{x_{1}}cx).dx,0.1667,0.0,23,21-40
+E136,W4,sum_limit,,,\sum_{i=1}^{n}i=\frac{n(n+1)}{2},\sum_{t=1}^{n}i=\frac{ncn+1)}{2},0.08,0.0,25,21-40
+E137,W1,sum_limit,,,\sum_{k=0}^{\infty}x^{k},\infty_{\epsilon}k=0^{\chi^{k}},0.5,0.0,16,11-20
+E138,W2,sum_limit,,,\sum_{n=1}^{10}n^{2},\sum_{n_{-}^{-}1}^{10}n^{2},0.3333,0.0,17,11-20
+E139,W3,sum_limit,,,\prod_{i=1}^{n}a_{i},"\prod_{i=,}^{n}a_{1}\cdot",0.1765,0.0,16,11-20
+E140,W4,sum_limit,,,\sum_{i=1}^{m}x_{i}y_{i},\sum_{\dot{1}=1}^{m}xiy_{i},0.3333,0.0,21,21-40
+E141,W1,sum_limit,,,\sum_{j=0}^{N}\frac{1}{2^{j}},\sum_{j.0}^{N}\frac{1}{2^{j}},0.0455,0.0,22,21-40
+E142,W2,sum_limit,,,lim_{x\rightarrow0}\frac{sinx}{x}=1,1i_{m_{\chi\rightarrow0}\frac{Si_{n}x}{x}=1},0.3333,0.0,21,21-40
+E143,W3,sum_limit,,,lim_{n\rightarrow\infty}\frac{1}{n}=0,|i_{m_{n}}->\infty\frac{1}{n}=0,0.3636,0.0,18,11-20
+E144,W4,sum_limit,,,\sum_{k=1}^{n}k^{3},\sum_{\kappa=1}^{n}k^{3},0.0625,0.0,16,11-20
+E145,W1,sum_limit,,,\frac{1}{n}\sum_{i=1}^{n}x_{i},\frac{1}{n}\sum_{i=1}^{n}\chi i,0.1739,0.0,23,21-40
+E146,W2,sum_limit,,,\prod_{k=1}^{5}k=120,\prod_{K--1}^{5}K=120,0.2353,0.0,16,11-20
+E147,W3,sum_limit,,,\sum_{n=0}^{\infty}\frac{x^{n}}{n!},\sum_{n=0}^{\infty}\frac{x^{n}}{n.1},0.0833,0.0,23,21-40
+E148,W4,sum_limit,,,lim_{x\rightarrow\infty}(1+\frac{1}{x})^{x},1\dot{1}m_{\chi_{\vec}\infty}(1+\frac{1}{x})^{x},0.3333,0.0,24,21-40
+E149,W1,sum_limit,,,\sum_{i\in S}w_{i},\sum_{i\in S}\omega i,0.3333,0.0,12,11-20
+E150,W2,sum_limit,,,\sum_{t=1}^{T}\gamma^{t}r_{t},\sum_{t=1}^{T}\gamma^{t}r_{t},0.0,1.0,21,21-40
+E151,W3,sum_limit,,,\bigcup_{i=1}^{n}A_{i},i_{=1}^{n_{\cup A_{1}}}\cdot,0.45,0.0,16,11-20
+E152,W4,sum_limit,,,\sum_{k=1}^{\infty}\frac{1}{k^{2}}=\frac{\pi^{2}}{6},\sum_{k=1}^{\infty}+K=\frac{\pi^{2}}{G},0.3529,0.0,34,21-40
+E153,W1,sum_limit,,,lim_{h\rightarrow0}\frac{f(x+h)-f(x)}{h},l0_{m_{h\rightarrow}}\frac{-\chi}{0.h}f(\chi+hf(),0.6207,0.0,26,21-40
+E154,W2,sum_limit,,,\bigcap_{i=1}^{4}B_{i},i..\cdot1^{B_{i}},0.5625,0.0,16,11-20
+E155,W3,sum_limit,,,"\sum_{a}\sum_{b}p(a,b)","\sum_{a}\sum_{b}pca,b)",0.0625,0.0,16,11-20
+E156,W4,matrix_bracket,,,(\begin{matrix}1&2\\ 3&4\end{matrix}),(3142),0.7647,0.0,17,11-20
+E157,W1,matrix_bracket,,,(\begin{matrix}1&0\\ 0&1\end{matrix}),(0101^{)},0.6471,0.0,17,11-20
+E158,W2,matrix_bracket,,,[\begin{matrix}a&b\\ c&d\end{matrix}],[ca_{d}b],0.7647,0.0,17,11-20
+E159,W3,matrix_bracket,,,|\begin{matrix}2&1\\ 5&3\end{matrix}|=1,|_{53}^{21}|=1,0.6316,0.0,19,11-20
+E160,W4,matrix_bracket,,,(\begin{matrix}x\\ y\end{matrix}),(yx),0.7692,0.0,13,11-20
+E161,W1,matrix_bracket,,,(\begin{matrix}1&2&3\\ 4&5&6\end{matrix}),(4i_{5}2_{6}3_{)},0.8095,0.0,21,21-40
+E162,W2,matrix_bracket,,,A=(\begin{matrix}0&1\\ 1&0\end{matrix}),A=(0101),0.6316,0.0,19,11-20
+E163,W3,matrix_bracket,,,[\begin{matrix}a_{11}&a_{12}\\ a_{21}&a_{22}\end{matrix}],[a2_{211_{1^{2_{22}}}^{12}]}^{2},0.6216,0.0,37,21-40
+E164,W4,matrix_bracket,,,(\begin{matrix}2&0\\ 0&3\end{matrix})(\begin{matrix}x\\ y\end{matrix}),(2030)(yx),0.7333,0.0,30,21-40
+E165,W1,matrix_bracket,,,\{x|x>0\},\{\chi|\chi>0\},0.2857,0.0,7,1-10
+E166,W2,matrix_bracket,,,"[a,b)",[a_{)}6),0.625,0.0,5,1-10
+E167,W3,matrix_bracket,,,"(a,b)\cup[c,d]",ca_{/}b)U[c_{/}d],0.5882,0.0,11,11-20
+E168,W4,matrix_bracket,,,"\{1,2,3\}","\{1,2,3\}",0.0,1.0,7,1-10
+E169,W1,matrix_bracket,,,(\begin{matrix}5&-1\\ 2&7\end{matrix}),(25-71_{)},0.7222,0.0,18,11-20
+E170,W2,matrix_bracket,,,"\langle u,v\rangle",\langle u_{2}v\rangle,0.5,0.0,5,1-10
+E171,W3,matrix_bracket,,,\lfloor x\rfloor,\lfloor x\rfloor,0.0,1.0,3,1-10
+E172,W4,matrix_bracket,,,|x-3|<2,|x-3|<2,0.0,1.0,7,1-10
+E173,W1,matrix_bracket,,,\|v\|=\sqrt{v_{1}^{2}+v_{2}^{2}},||V||=\sqrt{V_{1}^{2}+v_{2}^{2}}\cdot,0.2414,0.0,26,21-40
+E174,W2,matrix_bracket,,,[\begin{matrix}1\\ 2\\ 3\end{matrix}],[321],0.8,0.0,15,11-20
+E175,W3,matrix_bracket,,,\lceil\frac{n}{2}\rceil,\Gamma\frac{m}{2}\rceil,0.2222,0.0,9,1-10
+E176,W4,symbols,,,\alpha+\beta=\gamma,\alpha+\beta=V,0.2,0.0,5,1-10
+E177,W1,symbols,,,\nabla\cdot F=0,\nabla1F=0,0.2,0.0,5,1-10
+E178,W2,symbols,,,\forall x\in\mathbb{R},\forall\chi\epsilon R,0.7143,0.0,7,1-10
+E179,W3,symbols,,,\exists n\in\mathbb{N},\exists n\in\mathbb{N},0.0,1.0,7,1-10
+E180,W4,symbols,,,A\subset B,AcB,0.3333,0.0,3,1-10
+E181,W1,symbols,,,A\cup B=B\cup A,A.iB=BuA,0.375,0.0,7,1-10
+E182,W2,symbols,,,\hat{y}=wx+b,y\wedge=\omega x+b,0.4444,0.0,9,1-10
+E183,W3,symbols,,,\vec{v}=\vec{a}+\vec{b},i_{=a+}^{\rangle->}\overline{b}>,0.7222,0.0,14,11-20
+E184,W4,symbols,,,\frac{\partial^{2}u}{\partial t^{2}},\frac{\partial^{z}u\cdot}{\partial t^{2}},0.1111,0.0,17,11-20
+E185,W1,symbols,,,f:A\rightarrow B,f.\cdot\cdot.A\rightarrow B,0.5,0.0,5,1-10
+E186,W2,symbols,,,x\mapsto x^{2},x\mapsto x-2,0.4286,0.0,7,1-10
+E187,W3,symbols,,,\omega=2\pi f,\omega=2\pi^{f},0.375,0.0,5,1-10
+E188,W4,symbols,,,\Delta E=mc^{2},\Delta E=mc^{2},0.0,1.0,9,1-10
+E189,W1,symbols,,,P\Rightarrow Q,P=>Q,0.5,0.0,3,1-10
+E190,W2,symbols,,,p\iff q,p.\iff q,0.25,0.0,3,1-10
+E191,W3,symbols,,,\mu\pm\sigma,\mu\pm\sigma,0.0,1.0,3,1-10
+E192,W4,symbols,,,\epsilon\rightarrow0,\sum\rightarrow0,0.3333,0.0,3,1-10
+E193,W1,symbols,,,\overline{AB},\pi B,0.8,0.0,5,1-10
+E194,W2,symbols,,,\theta=\frac{s}{r},\theta=\frac{S}{\sqrt},0.2222,0.0,9,1-10
+E195,W3,symbols,,,\phi(x)=\frac{1}{\sqrt{2\pi}}e^{-\frac{x^{2}}{2}},\Phi(x)=\frac{1}{\sqrt{2\pi}}e\frac{-x^{2}}{2},0.1562,0.0,32,21-40
+E196,W4,symbols,,,A\cap B=\emptyset,"A,\prod B=\emptyset",0.3333,0.0,5,1-10
+E197,W1,symbols,,,\tilde{x}=x-\mu,-k=\chi-u,0.75,0.0,8,1-10
+E198,W2,symbols,,,\dot{x}=\frac{dx}{dt},"x,=\frac{dx}{dt}",0.2143,0.0,14,11-20
+E199,W3,symbols,,,\lambda_{1}\ne\lambda_{2},\lambda\cdot1\ne\lambda_{2},0.2727,0.0,11,11-20
+E200,W4,symbols,,,"x\in(0,1)\Rightarrow x^{2}<x","x\epsilon^{(0}1,)\rightarrow-x^{3}<x",0.4211,0.0,15,11-20
