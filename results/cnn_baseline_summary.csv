@@ -1,0 +1,6 @@
+writer,n,exact_match_pct,mean_edit_distance_tokens,mean_normalized_edit_distance
+ALL,200,20.5,4.21,0.2775
+W1,50,10.0,4.52,0.314
+W2,50,24.0,4.34,0.2888
+W3,50,24.0,3.9,0.2351
+W4,50,24.0,4.1,0.2721

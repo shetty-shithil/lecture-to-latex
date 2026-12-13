@@ -1,0 +1,201 @@
+filename,writer,image_id,expression_type,latex
+W1/E001.jpg,W1,E001,linear,3x+7=22
+W2/E002.heic,W2,E002,linear,5a-2b=14
+W3/E003.jpg,W3,E003,linear,12-4y=3y+5
+W4/E004.jpg,W4,E004,linear,2(x+3)=5x-9
+W1/E005.jpg,W1,E005,linear,8m+3n-6=0
+W2/E006.heic,W2,E006,linear,4(2t-1)+3=7t
+W3/E007.jpg,W3,E007,linear,x+y+z=100
+W4/E008.jpg,W4,E008,linear,15\times4=60
+W1/E009.jpg,W1,E009,linear,72\div9=8
+W2/E010.heic,W2,E010,linear,3.5+2.75=6.25
+W3/E011.jpg,W3,E011,linear,7p-3q+2r=0
+W4/E012.jpg,W4,E012,linear,(x+2)(x+5)=0
+W1/E013.jpg,W1,E013,linear,5(k-4)<3k+8
+W2/E014.heic,W2,E014,linear,a\ge2b+1
+W3/E015.jpg,W3,E015,linear,x\ne y
+W4/E016.jpg,W4,E016,linear,9-3(w+1)=w
+W1/E017.jpg,W1,E017,linear,6x-4>2x+10
+W2/E018.heic,W2,E018,linear,u+v=w-1
+W3/E019.jpg,W3,E019,linear,\pm3x=12
+W4/E020.jpg,W4,E020,linear,2x+5y\le40
+W1/E021.jpg,W1,E021,script,x^{2}+y^{2}=r^{2}
+W2/E022.heic,W2,E022,script,a_{n+1}=a_{n}+d
+W3/E023.jpg,W3,E023,script,e^{-x^{2}}
+W4/E024.jpg,W4,E024,script,x_{i}^{2}
+W1/E025.jpg,W1,E025,script,(a+b)^{3}
+W2/E026.heic,W2,E026,script,2^{n}-1
+W3/E027.jpg,W3,E027,script,a^{2}+2ab+b^{2}=(a+b)^{2}
+W4/E028.jpg,W4,E028,script,x_{1}+x_{2}+x_{3}
+W1/E029.jpg,W1,E029,script,y=ax^{2}+bx+c
+W2/E030.heic,W2,E030,script,T_{n}=T_{n-1}+n
+W3/E031.jpg,W3,E031,script,e^{i\pi}+1=0
+W4/E032.jpg,W4,E032,script,10^{-6}
+W1/E033.jpg,W1,E033,script,x^{y^{z}}
+W2/E034.heic,W2,E034,script,A_{ij}=B_{ji}
+W3/E035.jpg,W3,E035,script,v^{2}=u^{2}+2as
+W4/E036.jpg,W4,E036,script,\alpha_{k}\beta^{k}
+W1/E037.jpg,W1,E037,script,z^{*}=x-iy
+W2/E038.heic,W2,E038,script,f_{n}=f_{n-1}+f_{n-2}
+W3/E039.jpg,W3,E039,script,P_{0}e^{rt}
+W4/E040.jpg,W4,E040,script,(x_{1}-x_{2})^{2}
+W1/E041.jpg,W1,E041,script,3^{x+1}=81
+W2/E042.heic,W2,E042,script,a^{m}a^{n}=a^{m+n}
+W3/E043.jpg,W3,E043,script,b_{n}^{2}-4ac
+W4/E044.jpg,W4,E044,script,x^{2}-5x+6=(x-2)(x-3)
+W1/E045.jpg,W1,E045,script,\sigma^{2}=E(X^{2})-\mu^{2}
+W2/E046.heic,W2,E046,script,m_{1}v_{1}=m_{2}v_{2}
+W3/E047.jpg,W3,E047,script,y_{t}=\beta_{0}+\beta_{1}x_{t}
+W4/E048.jpg,W4,E048,script,2^{10}=1024
+W1/E049.jpg,W1,E049,script,\theta_{n}^{m}
+W2/E050.heic,W2,E050,script,x^{2k+1}
+W3/E051.jpg,W3,E051,fraction,\frac{1}{2}+\frac{1}{3}=\frac{5}{6}
+W4/E052.jpg,W4,E052,fraction,\frac{x+1}{x-1}
+W1/E053.jpg,W1,E053,fraction,\frac{a}{b}=\frac{c}{d}
+W2/E054.heic,W2,E054,fraction,y=\frac{2x+3}{5}
+W3/E055.jpg,W3,E055,fraction,\frac{dy}{dx}
+W4/E056.jpg,W4,E056,fraction,\frac{\partial f}{\partial x}
+W1/E057.jpg,W1,E057,fraction,\frac{3}{4}\times\frac{2}{9}
+W2/E058.heic,W2,E058,fraction,\frac{x^{2}-1}{x+1}=x-1
+W3/E059.jpg,W3,E059,fraction,\frac{-b}{2a}
+W4/E060.jpg,W4,E060,fraction,\frac{\pi}{4}
+W1/E061.jpg,W1,E061,fraction,\frac{n(n+1)}{2}
+W2/E062.heic,W2,E062,fraction,\frac{1}{x}+\frac{1}{y}=\frac{x+y}{xy}
+W3/E063.jpg,W3,E063,fraction,\frac{a+b}{c+d}
+W4/E064.jpg,W4,E064,fraction,p=\frac{m}{V}
+W1/E065.jpg,W1,E065,fraction,\frac{7}{8}-\frac{1}{4}
+W2/E066.heic,W2,E066,fraction,\frac{sinx}{x}
+W3/E067.jpg,W3,E067,fraction,\frac{\Delta y}{\Delta x}
+W4/E068.jpg,W4,E068,fraction,\frac{x}{2}+\frac{x}{3}=5
+W1/E069.jpg,W1,E069,fraction,\frac{1}{2}mv^{2}
+W2/E070.heic,W2,E070,fraction,\frac{a_{1}}{a_{2}}
+W3/E071.jpg,W3,E071,fraction,\frac{2\pi r}{360}
+W4/E072.jpg,W4,E072,fraction,\frac{q_{1}q_{2}}{r^{2}}
+W1/E073.jpg,W1,E073,fraction,\frac{x-3}{4}=\frac{x+1}{2}
+W2/E074.heic,W2,E074,fraction,\frac{5}{x+2}
+W3/E075.jpg,W3,E075,fraction,\frac{u-v}{t}
+W4/E076.jpg,W4,E076,fraction,\frac{e^{x}+e^{-x}}{2}
+W1/E077.jpg,W1,E077,fraction,\frac{\lambda}{\mu}
+W2/E078.heic,W2,E078,fraction,\frac{1-x^{2}}{1+x^{2}}
+W3/E079.jpg,W3,E079,fraction,\frac{12}{18}=\frac{2}{3}
+W4/E080.jpg,W4,E080,fraction,\frac{ab}{c}
+W1/E081.jpg,W1,E081,nested_fraction,\frac{1}{1+\frac{1}{x}}
+W2/E082.heic,W2,E082,nested_fraction,\frac{\frac{a}{b}}{\frac{c}{d}}
+W3/E083.jpg,W3,E083,nested_fraction,\frac{x}{\frac{y}{z}}
+W4/E084.jpg,W4,E084,nested_fraction,1+\frac{1}{1+\frac{1}{2}}
+W1/E085.jpg,W1,E085,nested_fraction,\frac{1}{\frac{1}{a}+\frac{1}{b}}
+W2/E086.heic,W2,E086,nested_fraction,\frac{\frac{1}{2}+\frac{1}{3}}{\frac{1}{4}}
+W3/E087.jpg,W3,E087,nested_fraction,\frac{a}{b+\frac{c}{d}}
+W4/E088.jpg,W4,E088,nested_fraction,\frac{1}{\frac{x+1}{x-1}}
+W1/E089.jpg,W1,E089,nested_fraction,\frac{\frac{x}{2}-1}{\frac{x}{2}+1}
+W2/E090.heic,W2,E090,nested_fraction,2+\frac{3}{4+\frac{5}{6}}
+W3/E091.jpg,W3,E091,nested_fraction,\frac{\frac{dy}{dx}}{2}
+W4/E092.jpg,W4,E092,nested_fraction,\frac{1}{1-\frac{1}{1-\frac{1}{x}}}
+W1/E093.jpg,W1,E093,nested_fraction,\frac{p}{q}=\frac{\frac{p}{2}}{\frac{q}{2}}
+W2/E094.heic,W2,E094,nested_fraction,\frac{3}{\frac{x}{y}+1}
+W3/E095.jpg,W3,E095,nested_fraction,\frac{\frac{1}{x}-\frac{1}{y}}{x-y}
+W4/E096.jpg,W4,E096,sqrt,\sqrt{2}
+W1/E097.jpg,W1,E097,sqrt,\sqrt{x^{2}+y^{2}}
+W2/E098.heic,W2,E098,sqrt,\sqrt{a^{2}+b^{2}}=c
+W3/E099.jpg,W3,E099,sqrt,\sqrt{3}\times\sqrt{12}=6
+W4/E100.jpg,W4,E100,sqrt,\sqrt[3]{27}=3
+W1/E101.jpg,W1,E101,sqrt,x=\sqrt{\frac{2h}{g}}
+W2/E102.heic,W2,E102,sqrt,\sqrt{1-x^{2}}
+W3/E103.jpg,W3,E103,sqrt,\sqrt{b^{2}-4ac}
+W4/E104.jpg,W4,E104,sqrt,\frac{-b\pm\sqrt{b^{2}-4ac}}{2a}
+W1/E105.jpg,W1,E105,sqrt,\sqrt{\sqrt{x}+1}
+W2/E106.heic,W2,E106,sqrt,\sqrt[n]{a^{n}}=a
+W3/E107.jpg,W3,E107,sqrt,\sqrt{x+5}=7
+W4/E108.jpg,W4,E108,sqrt,2\sqrt{18}=6\sqrt{2}
+W1/E109.jpg,W1,E109,sqrt,\sqrt{\frac{a}{b}}
+W2/E110.heic,W2,E110,sqrt,\sqrt{x_{1}^{2}+x_{2}^{2}}
+W3/E111.jpg,W3,E111,sqrt,\sqrt{5}+\sqrt{20}
+W4/E112.jpg,W4,E112,sqrt,d=\sqrt{(x_{2}-x_{1})^{2}+(y_{2}-y_{1})^{2}}
+W1/E113.jpg,W1,E113,sqrt,\sqrt[4]{16}=2
+W2/E114.heic,W2,E114,sqrt,\sqrt{2\pi}
+W3/E115.jpg,W3,E115,sqrt,\sqrt{x}\ge0
+W4/E116.jpg,W4,E116,integral,\int x^{2}dx
+W1/E117.jpg,W1,E117,integral,\int_{0}^{1}xdx
+W2/E118.heic,W2,E118,integral,\int_{a}^{b}f(x)dx
+W3/E119.jpg,W3,E119,integral,\int e^{x}dx=e^{x}+C
+W4/E120.jpg,W4,E120,integral,\int_{0}^{\pi}sinxdx=2
+W1/E121.jpg,W1,E121,integral,\int\frac{1}{x}dx=lnx+C
+W2/E122.heic,W2,E122,integral,\int_{-1}^{1}x^{3}dx=0
+W3/E123.jpg,W3,E123,integral,\int_{0}^{\infty}e^{-x}dx=1
+W4/E124.jpg,W4,E124,integral,\int(2x+1)dx
+W1/E125.jpg,W1,E125,integral,\int_{0}^{2}(x^{2}+1)dx
+W2/E126.heic,W2,E126,integral,\int_{1}^{e}\frac{1}{x}dx
+W3/E127.jpg,W3,E127,integral,"\iint_{D}f(x,y)dA"
+W4/E128.jpg,W4,E128,integral,\oint_{C}F\cdot dr
+W1/E129.jpg,W1,E129,integral,\int_{0}^{t}v(s)ds=x(t)
+W2/E130.heic,W2,E130,integral,\int\sqrt{x}dx=\frac{2}{3}x^{\frac{3}{2}}+C
+W3/E131.jpg,W3,E131,integral,\int_{a}^{b}f^{\prime}(x)dx=f(b)-f(a)
+W4/E132.jpg,W4,E132,integral,\int_{0}^{1}\frac{dx}{1+x^{2}}
+W1/E133.jpg,W1,E133,integral,\int udv=uv-\int vdu
+W2/E134.heic,W2,E134,integral,\int_{0}^{2\pi}cos^{2}\theta d\theta
+W3/E135.jpg,W3,E135,integral,\int_{x_{0}}^{x_{1}}g(x)dx
+W4/E136.jpg,W4,E136,sum_limit,\sum_{i=1}^{n}i=\frac{n(n+1)}{2}
+W1/E137.jpg,W1,E137,sum_limit,\sum_{k=0}^{\infty}x^{k}
+W2/E138.heic,W2,E138,sum_limit,\sum_{n=1}^{10}n^{2}
+W3/E139.jpg,W3,E139,sum_limit,\prod_{i=1}^{n}a_{i}
+W4/E140.jpg,W4,E140,sum_limit,\sum_{i=1}^{m}x_{i}y_{i}
+W1/E141.jpg,W1,E141,sum_limit,\sum_{j=0}^{N}\frac{1}{2^{j}}
+W2/E142.heic,W2,E142,sum_limit,lim_{x\rightarrow0}\frac{sinx}{x}=1
+W3/E143.jpg,W3,E143,sum_limit,lim_{n\rightarrow\infty}\frac{1}{n}=0
+W4/E144.jpg,W4,E144,sum_limit,\sum_{k=1}^{n}k^{3}
+W1/E145.jpg,W1,E145,sum_limit,\frac{1}{n}\sum_{i=1}^{n}x_{i}
+W2/E146.heic,W2,E146,sum_limit,\prod_{k=1}^{5}k=120
+W3/E147.jpg,W3,E147,sum_limit,\sum_{n=0}^{\infty}\frac{x^{n}}{n!}
+W4/E148.jpg,W4,E148,sum_limit,lim_{x\rightarrow\infty}(1+\frac{1}{x})^{x}
+W1/E149.jpg,W1,E149,sum_limit,\sum_{i\in S}w_{i}
+W2/E150.heic,W2,E150,sum_limit,\sum_{t=1}^{T}\gamma^{t}r_{t}
+W3/E151.jpg,W3,E151,sum_limit,\bigcup_{i=1}^{n}A_{i}
+W4/E152.jpg,W4,E152,sum_limit,\sum_{k=1}^{\infty}\frac{1}{k^{2}}=\frac{\pi^{2}}{6}
+W1/E153.jpg,W1,E153,sum_limit,lim_{h\rightarrow0}\frac{f(x+h)-f(x)}{h}
+W2/E154.heic,W2,E154,sum_limit,\bigcap_{i=1}^{4}B_{i}
+W3/E155.jpg,W3,E155,sum_limit,"\sum_{a}\sum_{b}p(a,b)"
+W4/E156.jpg,W4,E156,matrix_bracket,(\begin{matrix}1&2\\ 3&4\end{matrix})
+W1/E157.jpg,W1,E157,matrix_bracket,(\begin{matrix}1&0\\ 0&1\end{matrix})
+W2/E158.heic,W2,E158,matrix_bracket,[\begin{matrix}a&b\\ c&d\end{matrix}]
+W3/E159.jpg,W3,E159,matrix_bracket,|\begin{matrix}2&1\\ 5&3\end{matrix}|=1
+W4/E160.jpg,W4,E160,matrix_bracket,(\begin{matrix}x\\ y\end{matrix})
+W1/E161.jpg,W1,E161,matrix_bracket,(\begin{matrix}1&2&3\\ 4&5&6\end{matrix})
+W2/E162.heic,W2,E162,matrix_bracket,A=(\begin{matrix}0&1\\ 1&0\end{matrix})
+W3/E163.jpg,W3,E163,matrix_bracket,[\begin{matrix}a_{11}&a_{12}\\ a_{21}&a_{22}\end{matrix}]
+W4/E164.jpg,W4,E164,matrix_bracket,(\begin{matrix}2&0\\ 0&3\end{matrix})(\begin{matrix}x\\ y\end{matrix})
+W1/E165.jpg,W1,E165,matrix_bracket,\{x|x>0\}
+W2/E166.heic,W2,E166,matrix_bracket,"[a,b)"
+W3/E167.jpg,W3,E167,matrix_bracket,"(a,b)\cup[c,d]"
+W4/E168.jpg,W4,E168,matrix_bracket,"\{1,2,3\}"
+W1/E169.jpg,W1,E169,matrix_bracket,(\begin{matrix}5&-1\\ 2&7\end{matrix})
+W2/E170.heic,W2,E170,matrix_bracket,"\langle u,v\rangle"
+W3/E171.jpg,W3,E171,matrix_bracket,\lfloor x\rfloor
+W4/E172.jpg,W4,E172,matrix_bracket,|x-3|<2
+W1/E173.jpg,W1,E173,matrix_bracket,\|v\|=\sqrt{v_{1}^{2}+v_{2}^{2}}
+W2/E174.heic,W2,E174,matrix_bracket,[\begin{matrix}1\\ 2\\ 3\end{matrix}]
+W3/E175.jpg,W3,E175,matrix_bracket,\lceil\frac{n}{2}\rceil
+W4/E176.jpg,W4,E176,symbols,\alpha+\beta=\gamma
+W1/E177.jpg,W1,E177,symbols,\nabla\cdot F=0
+W2/E178.heic,W2,E178,symbols,\forall x\in\mathbb{R}
+W3/E179.jpg,W3,E179,symbols,\exists n\in\mathbb{N}
+W4/E180.jpg,W4,E180,symbols,A\subset B
+W1/E181.jpg,W1,E181,symbols,A\cup B=B\cup A
+W2/E182.heic,W2,E182,symbols,\hat{y}=wx+b
+W3/E183.jpg,W3,E183,symbols,\vec{v}=\vec{a}+\vec{b}
+W4/E184.jpg,W4,E184,symbols,\frac{\partial^{2}u}{\partial t^{2}}
+W1/E185.jpg,W1,E185,symbols,f:A\rightarrow B
+W2/E186.heic,W2,E186,symbols,x\mapsto x^{2}
+W3/E187.jpg,W3,E187,symbols,\omega=2\pi f
+W4/E188.jpg,W4,E188,symbols,\Delta E=mc^{2}
+W1/E189.jpg,W1,E189,symbols,P\Rightarrow Q
+W2/E190.heic,W2,E190,symbols,p\iff q
+W3/E191.jpg,W3,E191,symbols,\mu\pm\sigma
+W4/E192.jpg,W4,E192,symbols,\epsilon\rightarrow0
+W1/E193.jpg,W1,E193,symbols,\overline{AB}
+W2/E194.heic,W2,E194,symbols,\theta=\frac{s}{r}
+W3/E195.jpg,W3,E195,symbols,\phi(x)=\frac{1}{\sqrt{2\pi}}e^{-\frac{x^{2}}{2}}
+W4/E196.jpg,W4,E196,symbols,A\cap B=\emptyset
+W1/E197.jpg,W1,E197,symbols,\tilde{x}=x-\mu
+W2/E198.heic,W2,E198,symbols,\dot{x}=\frac{dx}{dt}
+W3/E199.jpg,W3,E199,symbols,\lambda_{1}\ne\lambda_{2}
+W4/E200.jpg,W4,E200,symbols,"x\in(0,1)\Rightarrow x^{2}<x"
